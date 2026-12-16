@@ -1,0 +1,58 @@
+# Datenabruf: so funktioniert er
+
+Stand: 16.12.2026. Ein Befehl holt alle Daten und schreibt sie in `data/aktuell.json`.
+
+## Einmalig einrichten (Mac, Terminal im Ordner Liftler)
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
+```
+
+`venv` ist ein abgeschlossener Bereich nur für dieses Projekt, damit die Zusatzpakete nichts anderes am Mac verändern. Zusatzpakete: `beautifulsoup4` liest Webseiten aus, `pytest` führt die Tests aus.
+
+## Benutzen
+
+| Befehl | Was passiert |
+|---|---|
+| `python3 -m liftler` | holt alle Quellen, schreibt `data/aktuell.json`, zeigt eine Übersicht |
+| `python3 -m liftler --erzwingen` | wie oben, auch wenn der letzte Abruf weniger als eine Stunde her ist |
+| `python3 -m liftler --testdaten` | nutzt gespeicherte Antworten statt Internet, schreibt `data/test-aktuell.json` |
+| `python3 -m pytest` | prüft alle Bausteine mit den gespeicherten Antworten |
+
+Vorher jeweils `source .venv/bin/activate`.
+
+## Aufbau
+
+| Datei | Aufgabe |
+|---|---|
+| `liftler/netz.py` | Abruf mit bis zu vier Versuchen, Pause zwischen Anfragen an dieselbe Website, robots.txt |
+| `liftler/quellen/*.py` | je Quelle ein Baustein, der die Seite in Werte übersetzt |
+| `liftler/abruf.py` | führt alles zusammen, Hauptquelle vor Reserve, bei Ausfall letzter Wert als veraltet |
+| `liftler/empfehlung.py` | Punkte je Gebiet und Tag, Gewichte oben in der Datei |
+| `liftler/preise.py` | Ticketpreis passend zum Skitag aus `data/gebiete.json` |
+| `tests/` | Tests und gespeicherte Antworten vom 16.12.2026 |
+
+## Was in `data/aktuell.json` steht
+
+- `quellen`: je Quelle, ob der Abruf geklappt hat, und gegebenenfalls der Fehler
+- `gebiete`: je Gebiet `schnee`, `messungen`, `wetter` (morgen und übermorgen, 9 bis 16 Uhr), `lawine`, `lifte`, `pisten`, `tickets`
+- `empfehlung`: Rangliste je Tag mit Punkten und den Teilwerten dahinter
+
+Jeder Block nennt `quelle`, `abgerufen` und, wo vorhanden, `gemeldet`. `art` unterscheidet gemessen, vom Skigebiet gemeldet und Prognose. `veraltet: true` heißt: Die Quelle ist ausgefallen, es steht der letzte gültige Wert da. `hinweise` erklärt verworfene Werte.
+
+## Gesamtempfehlung (Vorschlag)
+
+Höchstens 100 Punkte:
+
+| Teil | Punkte | volle Punkte bei |
+|---|---|---|
+| Schnee am Berg | 30 | 150 cm |
+| Neuschnee | 25 | 20 cm (gemeldet, frisch, plus Prognose bis 9 Uhr) |
+| Sonne | 20 | 8 Stunden zwischen 9 und 16 Uhr |
+| Wind | 10 | Böen unter 40 km/h, halb bis 60 km/h |
+| offene Pisten | 15 | alle offen |
+| Regen | minus 10 | |
+
+Fehlt ein Wert, gibt es die halben Punkte und einen Hinweis. Liegen die ersten zwei Gebiete höchstens 3 Punkte auseinander, steht `knapp: true`.

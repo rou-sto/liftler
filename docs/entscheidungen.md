@@ -12,6 +12,7 @@
 | 15.12.2026 | Nur für zwei Personen, keine Anfragen an Anbieter |
 | 15.12.2026 | Erst Datenlage, dann Design |
 | 15.12.2026 | Arbeitstitel "Liftler" |
+| 16.12.2026 | Open-Meteo wird trotz Sperre in robots.txt genutzt (dokumentierte Schnittstelle), einzige Ausnahme |
 
 ## Offen (Rouven entscheidet)
 
