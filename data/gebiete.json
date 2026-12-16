@@ -1,0 +1,270 @@
+{
+  "stand": "2026-12-15",
+  "hinweis": "Wetterpunkt: Position der Messstation, Höhe auf Pistenniveau gesetzt. Lawinenregionen über die Lage der Messstationen zugeordnet, für Silvretta zusätzlich Verwall (Hochjoch).",
+  "gebiete": [
+    {
+      "id": "warth-schroecken",
+      "rang": 1,
+      "name": "Warth-Schröcken",
+      "wetterpunkt": {
+        "lat": 47.2558,
+        "lon": 10.1861,
+        "hoehe_m": 1800
+      },
+      "stationen": [
+        {
+          "id": "e943e68c-8490-48fc-83d4-a11c4060a508",
+          "name": "Warth",
+          "hoehe_m": 1478,
+          "lat": 47.2558,
+          "lon": 10.1861,
+          "misst": [
+            "schnee",
+            "temperatur",
+            "wind"
+          ]
+        },
+        {
+          "id": "784b3278-38df-4072-a84f-4e02482775ed",
+          "name": "Körbersee",
+          "hoehe_m": 1676,
+          "lat": 47.2551,
+          "lon": 10.1087,
+          "misst": [
+            "temperatur"
+          ]
+        }
+      ],
+      "lawinenregionen": [
+        "AT-08-03-02"
+      ],
+      "saison": {
+        "start": "2026-12-04",
+        "ende": "2027-04-11",
+        "quelle": "https://www.skiarlberg.at/de/warth-schroecken/tickets-saisonzeiten/saisonzeiten"
+      },
+      "preise": {
+        "art": "fix",
+        "waehrung": "EUR",
+        "person": "Erwachsene",
+        "hauptsaison": {
+          "von": "2026-12-19",
+          "bis": "2027-04-02",
+          "tag": 79.5,
+          "halbtag_ab_12": 61.0
+        },
+        "ermaessigt": {
+          "hinweis": "gilt bis 18.12.2026 und ab 03.04.2027, offizielle Beträge noch nicht bestätigt",
+          "tag": null,
+          "halbtag_ab_12": null
+        },
+        "quelle": "https://www.skiarlberg.at/de/warth-schroecken/tickets-saisonzeiten/preise-tickets-winter"
+      }
+    },
+    {
+      "id": "damuels-mellau-faschina",
+      "rang": 2,
+      "name": "Damüls-Mellau-Faschina",
+      "wetterpunkt": {
+        "lat": 47.2838,
+        "lon": 9.8828,
+        "hoehe_m": 1800
+      },
+      "stationen": [
+        {
+          "id": "3f9879bd-a725-4a84-8bfb-5a9e2159a81e",
+          "name": "Damüls Hertehof",
+          "hoehe_m": 1573,
+          "lat": 47.2838,
+          "lon": 9.8828,
+          "misst": [
+            "schnee",
+            "temperatur",
+            "wind"
+          ]
+        },
+        {
+          "id": "54682a40-9e1d-4c44-ac54-42fddb1d5383",
+          "name": "Faschina",
+          "hoehe_m": 1487,
+          "lat": 47.2724,
+          "lon": 9.9076,
+          "misst": [
+            "schnee",
+            "temperatur"
+          ]
+        }
+      ],
+      "lawinenregionen": [
+        "AT-08-01",
+        "AT-08-03-02"
+      ],
+      "saison": {
+        "start": "2026-12-04",
+        "ende": "2027-04-04",
+        "quelle": "https://www.bergfex.at/damuels/ (nur nachgelesen, keine laufende Datenquelle)"
+      },
+      "preise": {
+        "art": "fix",
+        "waehrung": "EUR",
+        "person": "Erwachsene",
+        "hauptsaison": {
+          "tag": 75.5,
+          "halbtag_ab_12": 58.0,
+          "tag_mit_faschina": 77.5
+        },
+        "quelle": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html"
+      }
+    },
+    {
+      "id": "silvretta-montafon",
+      "rang": 3,
+      "name": "Silvretta Montafon",
+      "wetterpunkt": {
+        "lat": 46.982,
+        "lon": 9.9912,
+        "hoehe_m": 1960
+      },
+      "stationen": [
+        {
+          "id": "7c618038-e3da-4289-9391-3c8291822473",
+          "name": "Silvretta Nova",
+          "hoehe_m": 1960,
+          "lat": 46.982,
+          "lon": 9.9912,
+          "misst": [
+            "schnee",
+            "temperatur",
+            "wind"
+          ]
+        }
+      ],
+      "lawinenregionen": [
+        "AT-08-06",
+        "AT-08-04"
+      ],
+      "saison": {
+        "start": "2026-11-27",
+        "ende": "2027-04-11",
+        "quelle": "https://www.silvretta-montafon.at/de/info-service/oeffnungszeiten"
+      },
+      "preise": {
+        "art": "dynamisch",
+        "waehrung": "EUR",
+        "person": "Erwachsene",
+        "hinweis": "Preis hängt von Skitag und Buchungszeitpunkt ab",
+        "shop": "https://www.silvretta-montafon.at/de/shop/tickets"
+      }
+    },
+    {
+      "id": "golm",
+      "rang": 4,
+      "name": "Golm",
+      "wetterpunkt": {
+        "lat": 47.0652,
+        "lon": 9.8425,
+        "hoehe_m": 1919
+      },
+      "stationen": [
+        {
+          "id": "25dff1a2-859e-4aec-bf8f-f228b8fd2384",
+          "name": "Golm Grüneck",
+          "hoehe_m": 1919,
+          "lat": 47.0652,
+          "lon": 9.8425,
+          "misst": [
+            "schnee",
+            "temperatur",
+            "wind"
+          ]
+        }
+      ],
+      "lawinenregionen": [
+        "AT-08-05-01"
+      ],
+      "saison": {
+        "start": "2026-12-05",
+        "ende": "2027-04-04",
+        "quelle": "https://www.golm.at/de/preise-service/oeffnungszeiten"
+      },
+      "preise": {
+        "art": "dynamisch",
+        "waehrung": "EUR",
+        "person": "Erwachsene",
+        "hinweis": "Tagespreis noch nicht ausgelesen",
+        "shop": "https://shop.gsl-tourismus.at/erlebnisberg-golm"
+      }
+    },
+    {
+      "id": "lech-zuers",
+      "rang": 5,
+      "name": "Lech-Zürs",
+      "wetterpunkt": {
+        "lat": 47.1736,
+        "lon": 10.1708,
+        "hoehe_m": 1920
+      },
+      "stationen": [
+        {
+          "id": "8b1eb5c2-1046-4b92-940a-80b3128dd88c",
+          "name": "Zürs Hexenboden",
+          "hoehe_m": 1920,
+          "lat": 47.1736,
+          "lon": 10.1708,
+          "misst": [
+            "schnee",
+            "temperatur",
+            "wind"
+          ]
+        },
+        {
+          "id": "07f1264d-33be-4073-81f6-5c0fd3f7b723",
+          "name": "Lech/Arlberg",
+          "hoehe_m": 1442,
+          "lat": 47.21,
+          "lon": 10.1408,
+          "misst": [
+            "schnee",
+            "temperatur",
+            "wind"
+          ]
+        }
+      ],
+      "lawinenregionen": [
+        "AT-08-03-01",
+        "AT-08-03-02"
+      ],
+      "saison": {
+        "start": "2026-12-02",
+        "ende": "2027-04-18",
+        "quelle": "https://www.skiarlberg.at/de/warth-schroecken/tickets-saisonzeiten/saisonzeiten"
+      },
+      "preise": {
+        "art": "fix",
+        "waehrung": "EUR",
+        "person": "Erwachsene",
+        "hauptsaison": {
+          "von": "2026-12-19",
+          "bis": "2027-04-02",
+          "tag": 85.0,
+          "halbtag_ab_12": 65.0
+        },
+        "ermaessigt": {
+          "zeitraeume": [
+            [
+              "2026-12-02",
+              "2026-12-18"
+            ],
+            [
+              "2027-04-03",
+              "2027-04-18"
+            ]
+          ],
+          "tag": 80.5,
+          "halbtag_ab_12": 65.0
+        },
+        "quelle": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Geheimnisse und lokale Einstellungen
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# System- und Editor-Dateien
+.DS_Store
+.vscode/
+.idea/
+
+# Abhängigkeiten und Build
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/

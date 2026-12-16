@@ -1,0 +1,370 @@
+{
+  "abgerufen": "2026-12-15T23:45:00+01:00",
+  "hinweis": "Echte Werte vom 15.12.2026, von Hand zusammengestellt. null heißt: nicht vorhanden oder nicht verlässlich. gemeldet=null heißt: Die Quelle nennt keine brauchbare Meldezeit. Neuschnee für Silvretta (70 cm) und Golm (5 cm) wurde verworfen, weil der letzte Schneefall mehr als einen Tag zurücklag.",
+  "gebiete": [
+    {
+      "id": "warth-schroecken",
+      "schnee": {
+        "berg_cm": 115,
+        "tal_cm": 100,
+        "neuschnee_cm": 5,
+        "letzter_schneefall": "2026-12-14",
+        "zustand": "Pulver",
+        "art": "vom Skigebiet gemeldet",
+        "quelle": "Ski Arlberg",
+        "gemeldet": null,
+        "veraltet": false
+      },
+      "messung": {
+        "station": "Warth",
+        "schnee_cm": 45,
+        "veraenderung_24h_cm": -7,
+        "veraenderung_72h_cm": -3,
+        "temperatur_c": -0.8,
+        "gemessen": "2026-12-15T23:10:00+01:00",
+        "art": "gemessen"
+      },
+      "wetter_morgen": {
+        "datum": "2026-12-16",
+        "stunden": "09-16",
+        "temp_min_c": 4.5,
+        "temp_max_c": 7.6,
+        "sonne_h": 6.7,
+        "boeen_max_kmh": 13.0,
+        "wetter_codes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          3
+        ],
+        "art": "Prognose",
+        "quelle": "Open-Meteo, GeoSphere Austria"
+      },
+      "lawine": {
+        "stufen": [
+          {
+            "stufe": 2,
+            "bereich": "unter 2000 m"
+          },
+          {
+            "stufe": 3,
+            "bereich": "über 2000 m"
+          }
+        ],
+        "gueltig_bis": "2026-12-16T17:00:00+01:00"
+      },
+      "lifte": {
+        "offen": 14,
+        "gesamt": 15,
+        "quelle": "Ski Arlberg",
+        "gemeldet": "2026-12-15T16:15:00+01:00"
+      },
+      "pisten": {
+        "offen": 25,
+        "gesamt": 46,
+        "quelle": "Ski Arlberg",
+        "gemeldet": "2026-12-15T16:30:00+01:00"
+      },
+      "ticket": {
+        "tag": null,
+        "hinweis": "ermäßigter Preis bis 18.12., Betrag offen"
+      }
+    },
+    {
+      "id": "damuels-mellau-faschina",
+      "schnee": {
+        "berg_cm": 80,
+        "tal_cm": 50,
+        "neuschnee_cm": 0,
+        "letzter_schneefall": "2026-12-14",
+        "zustand": "griffig",
+        "art": "vom Skigebiet gemeldet",
+        "quelle": "Bregenzerwald Tourismus",
+        "gemeldet": "2026-12-15T17:03:00+01:00",
+        "veraltet": false
+      },
+      "messung": {
+        "station": "Damüls Hertehof",
+        "schnee_cm": 84,
+        "veraenderung_24h_cm": -9,
+        "veraenderung_72h_cm": 7,
+        "temperatur_c": 8.7,
+        "gemessen": "2026-12-15T23:10:00+01:00",
+        "art": "gemessen"
+      },
+      "wetter_morgen": {
+        "datum": "2026-12-16",
+        "stunden": "09-16",
+        "temp_min_c": 4.9,
+        "temp_max_c": 7.4,
+        "sonne_h": 7.1,
+        "boeen_max_kmh": 22.7,
+        "wetter_codes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          3
+        ],
+        "art": "Prognose",
+        "quelle": "Open-Meteo, GeoSphere Austria"
+      },
+      "lawine": {
+        "stufen": [
+          {
+            "stufe": 2,
+            "bereich": "alle Höhen"
+          }
+        ],
+        "gueltig_bis": "2026-12-16T17:00:00+01:00"
+      },
+      "lifte": {
+        "offen": 17,
+        "gesamt": 21,
+        "hinweis": "ohne Faschina",
+        "quelle": "Damüls-Mellau",
+        "gemeldet": "2026-12-15T17:00:37+01:00"
+      },
+      "pisten": {
+        "offen": 27,
+        "gesamt": 52,
+        "offen_km": 51,
+        "gesamt_km": 98,
+        "quelle": "Damüls-Mellau",
+        "gemeldet": "2026-12-15T17:00:37+01:00"
+      },
+      "ticket": {
+        "tag": 75.5,
+        "halbtag_ab_12": 58.0,
+        "art": "fix"
+      }
+    },
+    {
+      "id": "silvretta-montafon",
+      "schnee": {
+        "berg_cm": 115,
+        "tal_cm": 10,
+        "neuschnee_cm": null,
+        "letzter_schneefall": "2026-12-12",
+        "zustand": null,
+        "art": "vom Skigebiet gemeldet",
+        "quelle": "Silvretta Montafon",
+        "gemeldet": null,
+        "veraltet": false
+      },
+      "messung": {
+        "station": "Silvretta Nova",
+        "schnee_cm": 105,
+        "veraenderung_24h_cm": -6,
+        "veraenderung_72h_cm": -14,
+        "temperatur_c": 11.3,
+        "gemessen": "2026-12-15T23:10:00+01:00",
+        "art": "gemessen"
+      },
+      "wetter_morgen": {
+        "datum": "2026-12-16",
+        "stunden": "09-16",
+        "temp_min_c": 3.4,
+        "temp_max_c": 7.7,
+        "sonne_h": 6.2,
+        "boeen_max_kmh": 34.9,
+        "wetter_codes": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          2
+        ],
+        "art": "Prognose",
+        "quelle": "Open-Meteo, GeoSphere Austria"
+      },
+      "lawine": {
+        "stufen": [
+          {
+            "stufe": 2,
+            "bereich": "unter 2000 m"
+          },
+          {
+            "stufe": 3,
+            "bereich": "über 2000 m"
+          }
+        ],
+        "gueltig_bis": "2026-12-16T17:00:00+01:00"
+      },
+      "lifte": {
+        "offen": 16,
+        "gesamt": 36,
+        "quelle": "Silvretta Montafon",
+        "gemeldet": null
+      },
+      "pisten": {
+        "offen": 41,
+        "gesamt": 93,
+        "offen_km": 69,
+        "quelle": "Silvretta Montafon",
+        "gemeldet": null
+      },
+      "ticket": {
+        "tag_ab": 61.5,
+        "art": "dynamisch",
+        "abgerufen": "2026-12-15"
+      }
+    },
+    {
+      "id": "golm",
+      "schnee": {
+        "berg_cm": 70,
+        "tal_cm": 10,
+        "neuschnee_cm": null,
+        "letzter_schneefall": "2026-12-12",
+        "zustand": null,
+        "art": "vom Skigebiet gemeldet",
+        "quelle": "Golm",
+        "gemeldet": null,
+        "veraltet": false
+      },
+      "messung": {
+        "station": "Golm Grüneck",
+        "schnee_cm": 61,
+        "veraenderung_24h_cm": -3,
+        "veraenderung_72h_cm": -1,
+        "temperatur_c": 8.7,
+        "gemessen": "2026-12-15T23:10:00+01:00",
+        "art": "gemessen"
+      },
+      "wetter_morgen": {
+        "datum": "2026-12-16",
+        "stunden": "09-16",
+        "temp_min_c": 6.3,
+        "temp_max_c": 7.8,
+        "sonne_h": 7.0,
+        "boeen_max_kmh": 35.6,
+        "wetter_codes": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "art": "Prognose",
+        "quelle": "Open-Meteo, GeoSphere Austria"
+      },
+      "lawine": {
+        "stufen": [
+          {
+            "stufe": 2,
+            "bereich": "unter 2000 m"
+          },
+          {
+            "stufe": 3,
+            "bereich": "über 2000 m"
+          }
+        ],
+        "gueltig_bis": "2026-12-16T17:00:00+01:00"
+      },
+      "lifte": {
+        "offen": 9,
+        "gesamt": 9,
+        "quelle": "Golm",
+        "gemeldet": null
+      },
+      "pisten": {
+        "offen": 8,
+        "gesamt": 17,
+        "quelle": "Golm",
+        "gemeldet": null
+      },
+      "ticket": {
+        "tag_ab": null,
+        "art": "dynamisch",
+        "hinweis": "noch nicht ausgelesen"
+      }
+    },
+    {
+      "id": "lech-zuers",
+      "schnee": {
+        "berg_cm": 160,
+        "tal_cm": 60,
+        "neuschnee_cm": 0,
+        "letzter_schneefall": "2026-12-14",
+        "zustand": "Pulver",
+        "art": "vom Skigebiet gemeldet",
+        "quelle": "Ski Arlberg",
+        "gemeldet": null,
+        "veraltet": false
+      },
+      "messung": {
+        "station": "Zürs Hexenboden",
+        "schnee_cm": 89,
+        "veraenderung_24h_cm": -6,
+        "veraenderung_72h_cm": -3,
+        "temperatur_c": 7.2,
+        "gemessen": "2026-12-15T23:10:00+01:00",
+        "art": "gemessen"
+      },
+      "wetter_morgen": {
+        "datum": "2026-12-16",
+        "stunden": "09-16",
+        "temp_min_c": 3.9,
+        "temp_max_c": 6.4,
+        "sonne_h": 5.8,
+        "boeen_max_kmh": 12.6,
+        "wetter_codes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          3
+        ],
+        "art": "Prognose",
+        "quelle": "Open-Meteo, GeoSphere Austria"
+      },
+      "lawine": {
+        "stufen": [
+          {
+            "stufe": 2,
+            "bereich": "unter 2000 m"
+          },
+          {
+            "stufe": 3,
+            "bereich": "über 2000 m"
+          }
+        ],
+        "gueltig_bis": "2026-12-16T17:00:00+01:00"
+      },
+      "lifte": {
+        "offen": 29,
+        "gesamt": 32,
+        "quelle": "Ski Arlberg",
+        "gemeldet": "2026-12-15T16:15:00+01:00"
+      },
+      "pisten": {
+        "offen": 37,
+        "gesamt": 77,
+        "quelle": "Ski Arlberg",
+        "gemeldet": "2026-12-15T16:30:00+01:00"
+      },
+      "ticket": {
+        "tag": 80.5,
+        "halbtag_ab_12": 65.0,
+        "art": "fix, ermäßigt bis 18.12.2026"
+      }
+    }
+  ]
+}
