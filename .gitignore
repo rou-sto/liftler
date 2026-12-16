@@ -16,3 +16,7 @@ dist/
 __pycache__/
 *.pyc
 .venv/
+
+# Ergebnis des Testlaufs mit gespeicherten Antworten
+data/test-aktuell.json
+.pytest_cache/

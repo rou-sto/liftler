@@ -141,3 +141,15 @@ Silvretta und Golm haben eigene Webcams, dorthin nur verlinken.
 | bergfex | Die AGB verbieten die Weiterverwendung der Daten ohne Rücksprache |
 | intermaps (Pistenkarten) | robots.txt schließt diese Adressen für automatische Abrufe aus |
 | wetterring.at | Die AGB erlauben nur private Kopien, keine Weiterverarbeitung oder öffentliche Wiedergabe. Höchstens verlinken |
+
+## Neue Erkenntnisse beim Bau des Abrufs (16.12.2026, nachts)
+
+- **Erreichbarkeit aus der Cloud:** Alle Quellen oben sind von einem Server abrufbar, nachdem die Adressen in der Cloud-Umgebung freigegeben wurden.
+- **Stations-IDs haben sich geändert:** Die IDs in `data/gebiete.json` kommen in der Stationsdatei nicht mehr vor. Der Abruf sucht die Stationen deshalb über den genauen Namen (nur Vorarlberg, `AT-08`) und prüft den Abstand zur erwarteten Lage.
+- **Ski Arlberg, Uhrzeit der Lift- und Pistenlisten:** Um 1:45 Uhr stand dort "Status quo from 16.12.2026 16:15", also eine Zeit in der Zukunft. Das ist offenbar eine Plan-Uhrzeit und keine Meldezeit. Liegt die Zeit nach dem Abruf, wird sie verworfen.
+- **Golm:** Die Kopfleiste nennt "Berg: 70 cm Tal: 10 cm" mit Beschriftung. Das ist sicherer als die unbeschrifteten Zahlen im Schneebericht. Neuschnee und letzter Schneefall stehen in `.winter-report--snow-info` (Schreibweise auf der Seite: "Letzer Schneefall").
+- **Bregenzerwald:** Die Überschrift für Warth lautet "Skigebiet Warth-Schröcken Ski Arlberg". "Letzter Schneefall" steht als "Vor 2 Tagen", bezogen auf die Meldezeit.
+- **Open-Meteo, Bewölkung und Sonne:** Am 18.12. meldet das Modell für Warth 90 % Bewölkung, aber volle Sonnenstunden. Vermutlich Hochnebel unter dem Wetterpunkt. Der Wettercode zeigt dann "bedeckt". Für das Wettersymbol zählen deshalb die Sonnenstunden, nicht der Code.
+- **Open-Meteo, reines GeoSphere-Modell:** Mit `models=geosphere_arome_austria` kamen nur leere Werte. `geosphere_seamless` liefert alle drei Tage und weicht von ICON und ECMWF ab. Welche Stunden aus dem 1-km-Modell stammen, ist nicht geprüft.
+- **Open-Meteo, robots.txt:** `api.open-meteo.com/robots.txt` sperrt alles (`Disallow: /`), obwohl die API für genau solche Abrufe angeboten wird. Offen, wie wir damit umgehen.
+- **Open-Meteo, Verbindungsabbrüche:** Aus der Cloud brach die Verbindung mehrmals ab. Die Wiederholungen im Abruf fangen das ab.

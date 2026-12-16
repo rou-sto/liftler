@@ -1,0 +1,148 @@
+"""Tests mit gespeicherten Antworten vom 16.12.2026 gegen 1:45 Uhr. Kein Internet nötig.
+
+Start: python -m pytest
+"""
+
+import json
+from datetime import date, datetime
+from pathlib import Path
+
+import pytest
+
+from liftler import abruf, preise
+from liftler.quellen import (arlberg_live, arlberg_schnee, bregenzerwald, damuels, golm, lawine,
+                             openmeteo, silvretta, stationen)
+from liftler.werte import schnee_block
+from liftler.zeit import WIEN
+
+WURZEL = Path(__file__).resolve().parent.parent
+FIX = WURZEL / "tests" / "fixtures"
+STAMM = json.loads((WURZEL / "data" / "gebiete.json").read_text(encoding="utf-8"))
+ABRUF = datetime(2026, 12, 16, 1, 45, tzinfo=WIEN)
+
+
+def texte(modul):
+    return {datei: (FIX / datei).read_text(encoding="utf-8") for _, datei in modul.abrufe(STAMM)}
+
+
+def test_arlberg_schnee():
+    d = arlberg_schnee.lesen(texte(arlberg_schnee), STAMM, ABRUF)
+    warth = d["warth-schroecken"]["schnee"]
+    assert (warth["berg_cm"], warth["tal_cm"], warth["zustand"]) == (115, 100, "Pulver")
+    assert warth["letzter_schneefall"] == "2026-12-14"   # "Montag"
+    assert warth["neuschnee_cm"] is None                 # 5 cm, aber zwei Tage alt
+    lech = d["lech-zuers"]["schnee"]
+    assert (lech["berg_cm"], lech["tal_cm"], lech["neuschnee_cm"]) == (160, 60, 0)
+
+
+def test_arlberg_live_zukunftszeit_ist_keine_meldezeit():
+    d = arlberg_live.lesen(texte(arlberg_live), STAMM, ABRUF)
+    assert (d["warth-schroecken"]["lifte"]["offen"], d["warth-schroecken"]["lifte"]["gesamt"]) == (14, 15)
+    assert (d["lech-zuers"]["pisten"]["offen"], d["lech-zuers"]["pisten"]["gesamt"]) == (37, 77)
+    # Seite sagt "16.12.2026 16:15", abgerufen wurde um 1:45 Uhr
+    assert d["lech-zuers"]["lifte"]["gemeldet"] is None
+    assert "Plan-Uhrzeit" in d["lech-zuers"]["lifte"]["hinweis"]
+
+
+def test_bregenzerwald():
+    d = bregenzerwald.lesen(texte(bregenzerwald), STAMM, ABRUF)
+    s = d["damuels-mellau-faschina"]["schnee"]
+    assert (s["berg_cm"], s["tal_cm"], s["zustand"]) == (80, 50, "griffig")
+    assert s["gemeldet"] == "2026-12-15T17:03:00+01:00"
+    assert s["letzter_schneefall"] == "2026-12-13"       # "Vor 2 Tagen" ab 15.12.
+    assert s["neuschnee_cm"] is None                     # "Keine Meldung"
+    assert d["damuels-mellau-faschina"]["lifte"]["offen"] == 17
+    assert d["warth-schroecken"]["schnee"]["berg_cm"] == 115
+
+
+def test_damuels():
+    d = damuels.lesen(texte(damuels), STAMM, ABRUF)["damuels-mellau-faschina"]
+    assert (d["lifte"]["offen"], d["lifte"]["gesamt"]) == (17, 21)
+    assert (d["pisten"]["offen_km"], d["pisten"]["gesamt_km"]) == (51, 98)
+    assert d["lifte"]["gemeldet"] == "2026-12-15T17:00:37+01:00"
+
+
+def test_silvretta_ohne_meldezeit():
+    d = silvretta.lesen(texte(silvretta), STAMM, ABRUF)["silvretta-montafon"]
+    assert (d["schnee"]["berg_cm"], d["schnee"]["tal_cm"]) == (115, 10)
+    assert d["schnee"]["gemeldet"] is None
+    assert d["lifte"]["offen"] == 16 and d["pisten"]["offen_km"] == 69
+
+
+def test_golm():
+    d = golm.lesen(texte(golm), STAMM, ABRUF)["golm"]
+    assert (d["schnee"]["berg_cm"], d["schnee"]["tal_cm"]) == (70, 10)
+    assert d["schnee"]["neuschnee_cm"] is None           # letzter Schneefall 12.12.
+    assert (d["lifte"]["offen"], d["lifte"]["gesamt"]) == (9, 9)
+    assert (d["pisten"]["offen"], d["pisten"]["gesamt"]) == (8, 17)
+
+
+def test_stationen_nach_name_und_sensorausfall():
+    d = stationen.lesen(texte(stationen), STAMM, ABRUF)
+    warth = d["warth-schroecken"]["messungen"][0]
+    assert warth["station"] == "Warth" and warth["schnee_cm"] == 45
+    assert warth["temperatur_c"] == pytest.approx(1.5, abs=0.1)
+    assert warth["gemessen"] == "2026-12-16T01:30:00+01:00"
+    # Kriegerhorn-Fall künstlich nachstellen
+    fake = {"type": "FeatureCollection", "features": [{
+        "id": "x", "geometry": {"coordinates": [10.1861, 47.2558, 1478]},
+        "properties": {"name": "Warth", "microRegionID": "AT-08-03-02", "date": "2026-12-16T00:30:00Z", "HS": 0}}]}
+    d = stationen.lesen({"stationen.geojson": json.dumps(fake)}, STAMM, ABRUF)
+    assert d["warth-schroecken"]["messungen"][0]["schnee_cm"] is None
+
+
+def test_lawine():
+    d = lawine.lesen(texte(lawine), STAMM, ABRUF)
+    stufen = d["warth-schroecken"]["lawine"]["stufen"]
+    assert {(s["stufe"], s["bereich"]) for s in stufen} == {(2, "unter 2000 m"), (3, "über 2000 m")}
+    assert d["warth-schroecken"]["lawine"]["gueltig_bis"] == "2026-12-16T17:00:00+01:00"
+
+
+def test_openmeteo():
+    d = openmeteo.lesen(texte(openmeteo), STAMM, ABRUF)
+    tage = d["lech-zuers"]["wetter"]
+    assert [t["datum"] for t in tage] == ["2026-12-17", "2026-12-18"]
+    assert all(t["stunden_mit_daten"] == 8 for t in tage)
+    assert tage[1]["symbol"] == "sonnig"
+
+
+def test_schnee_plausibilitaet():
+    s = schnee_block(berg=20, tal=80, neuschnee=None, letzter_schneefall=None, zustand=None,
+                     quelle="x", url="x", gemeldet=None, abgerufen=ABRUF)
+    assert s["berg_cm"] is None and s["tal_cm"] is None and s["hinweise"]
+    s = schnee_block(berg=100, tal=50, neuschnee=10, letzter_schneefall=date(2026, 12, 15), zustand=None,
+                     quelle="x", url="x", gemeldet=None, abgerufen=ABRUF)
+    assert s["neuschnee_cm"] == 10
+
+
+def test_preise():
+    lech = next(g for g in STAMM["gebiete"] if g["id"] == "lech-zuers")
+    assert preise.preis_fuer(lech, date(2026, 12, 17))["tag"] == 80.5
+    assert preise.preis_fuer(lech, date(2026, 12, 20))["tag"] == 85.0
+    golm_ = next(g for g in STAMM["gebiete"] if g["id"] == "golm")
+    assert preise.preis_fuer(golm_, date(2026, 12, 17))["art"] == "dynamisch"
+
+
+def test_ausfall_behaelt_letzten_wert_als_veraltet():
+    vorher = {"gebiete": [{"id": "golm", "schnee": {"berg_cm": 70, "veraltet": False}}]}
+    erg = {"golm": {}}  # Quelle Golm ausgefallen
+    gebiete = abruf.zusammenfuehren(erg, STAMM, vorher, ABRUF)
+    g = next(x for x in gebiete if x["id"] == "golm")
+    assert g["schnee"] == {"berg_cm": 70, "veraltet": True}
+    assert g["lifte"] is None   # nie erfunden
+
+
+def test_ersatzquelle_warth():
+    erg = {"arlberg_schnee": {}, "bregenzerwald": bregenzerwald.lesen(texte(bregenzerwald), STAMM, ABRUF)}
+    gebiete = abruf.zusammenfuehren(erg, STAMM, None, ABRUF)
+    warth = gebiete[0]
+    assert warth["schnee"]["quelle"] == "Bregenzerwald Tourismus" and warth["schnee"]["ersatzquelle"]
+
+
+def test_gesamtlauf_offline(tmp_path):
+    (tmp_path / "gebiete.json").write_text((WURZEL / "data" / "gebiete.json").read_text(encoding="utf-8"),
+                                           encoding="utf-8")
+    daten = abruf.ausfuehren(tmp_path, offline=FIX, log=lambda *_: None)
+    assert all(q["ok"] for q in daten["quellen"])
+    assert len(daten["gebiete"]) == 5
+    assert daten["empfehlung"]["tage"][0]["rangliste"][0]["platz"] == 1
