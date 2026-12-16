@@ -151,5 +151,5 @@ Silvretta und Golm haben eigene Webcams, dorthin nur verlinken.
 - **Bregenzerwald:** Die Überschrift für Warth lautet "Skigebiet Warth-Schröcken Ski Arlberg". "Letzter Schneefall" steht als "Vor 2 Tagen", bezogen auf die Meldezeit.
 - **Open-Meteo, Bewölkung und Sonne:** Am 18.12. meldet das Modell für Warth 90 % Bewölkung, aber volle Sonnenstunden. Vermutlich Hochnebel unter dem Wetterpunkt. Der Wettercode zeigt dann "bedeckt". Für das Wettersymbol zählen deshalb die Sonnenstunden, nicht der Code.
 - **Open-Meteo, reines GeoSphere-Modell:** Mit `models=geosphere_arome_austria` kamen nur leere Werte. `geosphere_seamless` liefert alle drei Tage und weicht von ICON und ECMWF ab. Welche Stunden aus dem 1-km-Modell stammen, ist nicht geprüft.
-- **Open-Meteo, robots.txt:** `api.open-meteo.com/robots.txt` sperrt alles (`Disallow: /`), obwohl die API für genau solche Abrufe angeboten wird. Offen, wie wir damit umgehen.
+- **Open-Meteo, robots.txt:** `api.open-meteo.com/robots.txt` sperrt alles (`Disallow: /`), obwohl die API für genau solche Abrufe angeboten wird. Entscheidung Rouven 16.12.2026: Open-Meteo trotzdem nutzen, im Skript als einzige Ausnahme eingetragen (`AUSNAHMEN_ROBOTS` in `liftler/netz.py`).
 - **Open-Meteo, Verbindungsabbrüche:** Aus der Cloud brach die Verbindung mehrmals ab. Die Wiederholungen im Abruf fangen das ab.

@@ -17,6 +17,11 @@ VERSUCHE = 4
 PAUSEN_S = [3, 10, 30]          # Wartezeit vor dem 2., 3. und 4. Versuch
 PAUSE_GLEICHE_SITE_S = 2        # Abstand zwischen Anfragen an dieselbe Website
 
+# Dokumentierte Schnittstellen, die ausdrücklich für Abrufe durch Programme angeboten werden.
+# api.open-meteo.com sperrt in robots.txt alles; Rouven hat am 16.12.2026 entschieden,
+# Open-Meteo trotzdem zu nutzen, weil robots.txt sich an Crawler richtet.
+AUSNAHMEN_ROBOTS = {"api.open-meteo.com"}
+
 
 class AbrufFehler(Exception):
     pass
@@ -41,6 +46,8 @@ class Abrufer:
     def _erlaubt(self, url: str) -> bool:
         teile = urlsplit(url)
         host = teile.netloc
+        if host in AUSNAHMEN_ROBOTS:
+            return True
         if host not in self._robots:
             rp = urllib.robotparser.RobotFileParser()
             try:
