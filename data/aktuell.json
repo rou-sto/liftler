@@ -1,0 +1,572 @@
+{
+  "abgerufen": "2026-12-16T01:56:16+01:00",
+  "zeitzone": "Europe/Vienna",
+  "hinweis": "null heißt: nicht vorhanden oder nicht verlässlich. gemeldet=null heißt: die Quelle nennt keine brauchbare Meldezeit. veraltet=true heißt: Quelle ausgefallen, letzter gültiger Wert.",
+  "quellen": [
+    {
+      "quelle": "Open-Meteo",
+      "ok": false,
+      "teilweise": false,
+      "fehler": [
+        "robots.txt erlaubt https://api.open-meteo.com/v1/forecast?latitude=47.2558,47.2838,46.982,47.0652,47.1736&longitude=10.1861,9.8828,9.9912,9.8425,10.1708&elevation=1800,1800,1960,1919,1920&hourly=temperature_2m,weather_code,snowfall,precipitation,cloud_cover,sunshine_duration,wind_speed_10m,wind_gusts_10m&models=geosphere_seamless&timezone=Europe/Vienna&forecast_days=3 nicht"
+      ],
+      "dauer_s": 0.4
+    },
+    {
+      "quelle": "Messstationen",
+      "ok": true,
+      "teilweise": false,
+      "fehler": [],
+      "dauer_s": 5.0
+    },
+    {
+      "quelle": "Lawinenwarndienst",
+      "ok": true,
+      "teilweise": false,
+      "fehler": [],
+      "dauer_s": 3.2
+    },
+    {
+      "quelle": "Ski Arlberg Schneebericht",
+      "ok": true,
+      "teilweise": false,
+      "fehler": [],
+      "dauer_s": 7.1
+    },
+    {
+      "quelle": "Ski Arlberg Lifte und Pisten",
+      "ok": true,
+      "teilweise": false,
+      "fehler": [],
+      "dauer_s": 6.9
+    },
+    {
+      "quelle": "Bregenzerwald Schneebericht",
+      "ok": true,
+      "teilweise": false,
+      "fehler": [],
+      "dauer_s": 5.8
+    },
+    {
+      "quelle": "Damüls-Mellau",
+      "ok": true,
+      "teilweise": false,
+      "fehler": [],
+      "dauer_s": 3.4
+    },
+    {
+      "quelle": "Silvretta Montafon",
+      "ok": true,
+      "teilweise": false,
+      "fehler": [],
+      "dauer_s": 3.1
+    },
+    {
+      "quelle": "Golm",
+      "ok": true,
+      "teilweise": false,
+      "fehler": [],
+      "dauer_s": 4.0
+    }
+  ],
+  "gebiete": [
+    {
+      "id": "warth-schroecken",
+      "name": "Warth-Schröcken",
+      "schnee": {
+        "berg_cm": 115,
+        "tal_cm": 100,
+        "neuschnee_cm": null,
+        "letzter_schneefall": "2026-12-14",
+        "zustand": "Pulver",
+        "art": "vom Skigebiet gemeldet",
+        "quelle": "Ski Arlberg",
+        "url": "https://www.skiarlberg.at/de/warth-schroecken/live-infos/schnee-lawinenwarnbericht",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweise": [
+          "gemeldeter Neuschnee 5 cm verworfen, letzter Schneefall 2026-12-14 liegt mehr als einen Tag zurück"
+        ]
+      },
+      "messungen": [
+        {
+          "station": "Warth",
+          "station_id": "1fefefd8-76c6-4831-a18b-ef238372907c",
+          "hoehe_m": 1478,
+          "schnee_cm": 45,
+          "veraenderung_24h_cm": -7,
+          "veraenderung_72h_cm": -3,
+          "temperatur_c": 1.5,
+          "wind_kmh": 4.7,
+          "boeen_kmh": 15.1,
+          "gemessen": "2026-12-16T01:30:00+01:00",
+          "art": "gemessen",
+          "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
+          "abgerufen": "2026-12-16T01:56:16+01:00",
+          "hinweise": []
+        },
+        {
+          "station": "Körbersee",
+          "station_id": "8e540ab1-8952-4278-bd99-5a419a36d3b8",
+          "hoehe_m": 1676,
+          "schnee_cm": null,
+          "veraenderung_24h_cm": null,
+          "veraenderung_72h_cm": null,
+          "temperatur_c": 6.4,
+          "wind_kmh": null,
+          "boeen_kmh": null,
+          "gemessen": "2026-12-16T01:30:00+01:00",
+          "art": "gemessen",
+          "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
+          "abgerufen": "2026-12-16T01:56:16+01:00",
+          "hinweise": []
+        }
+      ],
+      "wetter": null,
+      "lawine": {
+        "stufen": [
+          {
+            "stufe": 2,
+            "bereich": "unter 2000 m"
+          },
+          {
+            "stufe": 3,
+            "bereich": "über 2000 m"
+          }
+        ],
+        "gueltig_von": "2026-12-15T17:00:00+01:00",
+        "gueltig_bis": "2026-12-16T17:00:00+01:00",
+        "quelle": "Lawinenwarndienst Vorarlberg",
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false
+      },
+      "lifte": {
+        "offen": 14,
+        "gesamt": 15,
+        "quelle": "Ski Arlberg",
+        "url": "https://www.skiarlberg.at/en/_affiliates-en/affiliate-cable-cars-lifts-skiarlberg-warth-schroecken",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweis": "angegebene Zeit 16.12. 16:15 liegt nach dem Abruf, vermutlich eine Plan-Uhrzeit; nicht als Meldezeit verwendet"
+      },
+      "pisten": {
+        "offen": 25,
+        "gesamt": 46,
+        "quelle": "Ski Arlberg",
+        "url": "https://www.skiarlberg.at/en/_affiliates-en/affiliate-ski-runs-skiarlberg-lechzuers",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweis": "angegebene Zeit 16.12. 16:30 liegt nach dem Abruf, vermutlich eine Plan-Uhrzeit; nicht als Meldezeit verwendet"
+      },
+      "tickets": [
+        {
+          "datum": "2026-12-17",
+          "waehrung": "EUR",
+          "person": "Erwachsene",
+          "quelle": "https://www.skiarlberg.at/de/warth-schroecken/tickets-saisonzeiten/preise-tickets-winter",
+          "art": "fix",
+          "tag": 79.5,
+          "halbtag_ab_12": 61.0,
+          "hinweis": "außerhalb der Hauptsaison; ermäßigter Preis möglich, Betrag nicht bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "damuels-mellau-faschina",
+      "name": "Damüls-Mellau-Faschina",
+      "schnee": {
+        "berg_cm": 80,
+        "tal_cm": 50,
+        "neuschnee_cm": null,
+        "letzter_schneefall": "2026-12-13",
+        "zustand": "griffig",
+        "art": "vom Skigebiet gemeldet",
+        "quelle": "Bregenzerwald Tourismus",
+        "url": "https://www.bregenzerwald.at/berichte/schneebericht/",
+        "gemeldet": "2026-12-15T17:03:00+01:00",
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweise": []
+      },
+      "messungen": [
+        {
+          "station": "Damüls Hertehof",
+          "station_id": "bfaf2b3c-0594-45b7-856d-9a8d722781e6",
+          "hoehe_m": 1573,
+          "schnee_cm": 83,
+          "veraenderung_24h_cm": -12,
+          "veraenderung_72h_cm": 6,
+          "temperatur_c": 9.4,
+          "wind_kmh": 6.8,
+          "boeen_kmh": 17.3,
+          "gemessen": "2026-12-16T01:30:00+01:00",
+          "art": "gemessen",
+          "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
+          "abgerufen": "2026-12-16T01:56:16+01:00",
+          "hinweise": []
+        },
+        {
+          "station": "Faschina",
+          "station_id": "edc38542-52b6-4986-8305-13ed0932a6c3",
+          "hoehe_m": 1487,
+          "schnee_cm": 72,
+          "veraenderung_24h_cm": -1,
+          "veraenderung_72h_cm": 3,
+          "temperatur_c": 7.0,
+          "wind_kmh": null,
+          "boeen_kmh": null,
+          "gemessen": "2026-12-16T01:30:00+01:00",
+          "art": "gemessen",
+          "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
+          "abgerufen": "2026-12-16T01:56:16+01:00",
+          "hinweise": []
+        }
+      ],
+      "wetter": null,
+      "lawine": {
+        "stufen": [
+          {
+            "stufe": 2,
+            "bereich": "unter 2000 m"
+          },
+          {
+            "stufe": 3,
+            "bereich": "über 2000 m"
+          }
+        ],
+        "gueltig_von": "2026-12-15T17:00:00+01:00",
+        "gueltig_bis": "2026-12-16T17:00:00+01:00",
+        "quelle": "Lawinenwarndienst Vorarlberg",
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false
+      },
+      "lifte": {
+        "offen": 17,
+        "gesamt": 21,
+        "quelle": "Damüls-Mellau",
+        "url": "https://www.damuels-mellau.at/SkigebieteManager/Micado.SkigebieteManager.Plugin.PropertyApi/ListProperties.api?client=http://ski.damuels-mellau.at&region=damuels-mellau&lang=de",
+        "gemeldet": "2026-12-15T17:00:37+01:00",
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweis": "ohne Faschina"
+      },
+      "pisten": {
+        "offen": 27,
+        "gesamt": 52,
+        "quelle": "Damüls-Mellau",
+        "url": "https://www.damuels-mellau.at/SkigebieteManager/Micado.SkigebieteManager.Plugin.PropertyApi/ListProperties.api?client=http://ski.damuels-mellau.at&region=damuels-mellau&lang=de",
+        "gemeldet": "2026-12-15T17:00:37+01:00",
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "offen_km": 51,
+        "gesamt_km": 98,
+        "hinweis": "ohne Faschina"
+      },
+      "tickets": [
+        {
+          "datum": "2026-12-17",
+          "waehrung": "EUR",
+          "person": "Erwachsene",
+          "quelle": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html",
+          "art": "fix",
+          "tag": 75.5,
+          "halbtag_ab_12": 58.0,
+          "tag_mit_faschina": 77.5
+        }
+      ]
+    },
+    {
+      "id": "silvretta-montafon",
+      "name": "Silvretta Montafon",
+      "schnee": {
+        "berg_cm": 115,
+        "tal_cm": 10,
+        "neuschnee_cm": null,
+        "letzter_schneefall": null,
+        "zustand": null,
+        "art": "vom Skigebiet gemeldet",
+        "quelle": "Silvretta Montafon",
+        "url": "https://www.silvretta-montafon.at/api/vue/liveinfo/de/content_area",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweise": [
+          "Quelle nennt keinen Neuschnee, keinen Schneezustand und keine Meldezeit"
+        ]
+      },
+      "messungen": [
+        {
+          "station": "Silvretta Nova",
+          "station_id": "92c57115-dc01-4f0c-be5f-c7a1c4b8be43",
+          "hoehe_m": 1960,
+          "schnee_cm": 104,
+          "veraenderung_24h_cm": -7,
+          "veraenderung_72h_cm": -14,
+          "temperatur_c": 11.0,
+          "wind_kmh": 4.0,
+          "boeen_kmh": 15.5,
+          "gemessen": "2026-12-16T01:30:00+01:00",
+          "art": "gemessen",
+          "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
+          "abgerufen": "2026-12-16T01:56:16+01:00",
+          "hinweise": []
+        }
+      ],
+      "wetter": null,
+      "lawine": {
+        "stufen": [
+          {
+            "stufe": 2,
+            "bereich": "unter 2000 m"
+          },
+          {
+            "stufe": 3,
+            "bereich": "über 2000 m"
+          }
+        ],
+        "gueltig_von": "2026-12-15T17:00:00+01:00",
+        "gueltig_bis": "2026-12-16T17:00:00+01:00",
+        "quelle": "Lawinenwarndienst Vorarlberg",
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false
+      },
+      "lifte": {
+        "offen": 16,
+        "gesamt": null,
+        "quelle": "Silvretta Montafon",
+        "url": "https://www.silvretta-montafon.at/api/vue/liveinfo/de/content_area",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweis": "Gesamtzahl nicht in der Quelle"
+      },
+      "pisten": {
+        "offen": null,
+        "gesamt": null,
+        "quelle": "Silvretta Montafon",
+        "url": "https://www.silvretta-montafon.at/api/vue/liveinfo/de/content_area",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "offen_km": 69,
+        "gesamt_km": null,
+        "hinweis": "nur offene Kilometer in der Quelle"
+      },
+      "tickets": [
+        {
+          "datum": "2026-12-17",
+          "waehrung": "EUR",
+          "person": "Erwachsene",
+          "quelle": "https://www.silvretta-montafon.at/de/shop/tickets",
+          "art": "dynamisch",
+          "tag_ca": null,
+          "richtwert_stand": null,
+          "shop": "https://www.silvretta-montafon.at/de/shop/tickets",
+          "hinweis": "Preis hängt von Skitag und Buchungszeitpunkt ab, im Shop prüfen"
+        }
+      ]
+    },
+    {
+      "id": "golm",
+      "name": "Golm",
+      "schnee": {
+        "berg_cm": 70,
+        "tal_cm": 10,
+        "neuschnee_cm": null,
+        "letzter_schneefall": "2026-12-12",
+        "zustand": null,
+        "art": "vom Skigebiet gemeldet",
+        "quelle": "Golm",
+        "url": "https://www.golm.at/de/aktuelles",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweise": [
+          "gemeldeter Neuschnee 5 cm verworfen, letzter Schneefall 2026-12-12 liegt mehr als einen Tag zurück"
+        ]
+      },
+      "messungen": [
+        {
+          "station": "Golm Grüneck",
+          "station_id": "11062ca7-a103-419c-ad83-d930b3f02e2f",
+          "hoehe_m": 1919,
+          "schnee_cm": 61,
+          "veraenderung_24h_cm": -3,
+          "veraenderung_72h_cm": -1,
+          "temperatur_c": 8.8,
+          "wind_kmh": 4.3,
+          "boeen_kmh": 20.5,
+          "gemessen": "2026-12-16T01:30:00+01:00",
+          "art": "gemessen",
+          "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
+          "abgerufen": "2026-12-16T01:56:16+01:00",
+          "hinweise": []
+        }
+      ],
+      "wetter": null,
+      "lawine": {
+        "stufen": [
+          {
+            "stufe": 2,
+            "bereich": "unter 2000 m"
+          },
+          {
+            "stufe": 3,
+            "bereich": "über 2000 m"
+          }
+        ],
+        "gueltig_von": "2026-12-15T17:00:00+01:00",
+        "gueltig_bis": "2026-12-16T17:00:00+01:00",
+        "quelle": "Lawinenwarndienst Vorarlberg",
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false
+      },
+      "lifte": {
+        "offen": 9,
+        "gesamt": 9,
+        "quelle": "Golm",
+        "url": "https://www.golm.at/de/aktuelles",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false
+      },
+      "pisten": {
+        "offen": 8,
+        "gesamt": 17,
+        "quelle": "Golm",
+        "url": "https://www.golm.at/de/aktuelles",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweis": "zählt Pisten, Skirouten und Übungshänge"
+      },
+      "tickets": [
+        {
+          "datum": "2026-12-17",
+          "waehrung": "EUR",
+          "person": "Erwachsene",
+          "quelle": "https://shop.gsl-tourismus.at/erlebnisberg-golm",
+          "art": "dynamisch",
+          "tag_ca": null,
+          "richtwert_stand": null,
+          "shop": "https://shop.gsl-tourismus.at/erlebnisberg-golm",
+          "hinweis": "Preis hängt von Skitag und Buchungszeitpunkt ab, im Shop prüfen"
+        }
+      ]
+    },
+    {
+      "id": "lech-zuers",
+      "name": "Lech-Zürs",
+      "schnee": {
+        "berg_cm": 160,
+        "tal_cm": 60,
+        "neuschnee_cm": 0,
+        "letzter_schneefall": "2026-12-14",
+        "zustand": "Pulver",
+        "art": "vom Skigebiet gemeldet",
+        "quelle": "Ski Arlberg",
+        "url": "https://www.skiarlberg.at/de/lech-zuers/live-infos/schnee-lawinenwarnbericht",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweise": []
+      },
+      "messungen": [
+        {
+          "station": "Zürs Hexenboden",
+          "station_id": "c1a618e9-62f1-4ee0-8c8a-d2026497d662",
+          "hoehe_m": 1920,
+          "schnee_cm": 89,
+          "veraenderung_24h_cm": -6,
+          "veraenderung_72h_cm": -2,
+          "temperatur_c": 8.0,
+          "wind_kmh": 20.2,
+          "boeen_kmh": 32.0,
+          "gemessen": "2026-12-16T01:30:00+01:00",
+          "art": "gemessen",
+          "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
+          "abgerufen": "2026-12-16T01:56:16+01:00",
+          "hinweise": []
+        },
+        {
+          "station": "Lech/Arlberg",
+          "station_id": "868855d7-dceb-41b0-ac38-e07aff88dc02",
+          "hoehe_m": 1442,
+          "schnee_cm": 58,
+          "veraenderung_24h_cm": -4,
+          "veraenderung_72h_cm": -2,
+          "temperatur_c": -3.8,
+          "wind_kmh": 1.1,
+          "boeen_kmh": 8.6,
+          "gemessen": "2026-12-16T01:30:00+01:00",
+          "art": "gemessen",
+          "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
+          "abgerufen": "2026-12-16T01:56:16+01:00",
+          "hinweise": []
+        }
+      ],
+      "wetter": null,
+      "lawine": {
+        "stufen": [
+          {
+            "stufe": 2,
+            "bereich": "unter 2000 m"
+          },
+          {
+            "stufe": 3,
+            "bereich": "über 2000 m"
+          }
+        ],
+        "gueltig_von": "2026-12-15T17:00:00+01:00",
+        "gueltig_bis": "2026-12-16T17:00:00+01:00",
+        "quelle": "Lawinenwarndienst Vorarlberg",
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false
+      },
+      "lifte": {
+        "offen": 29,
+        "gesamt": 32,
+        "quelle": "Ski Arlberg",
+        "url": "https://www.skiarlberg.at/en/_affiliates-en/affiliate-cable-cars-lifts-skiarlberg-warth-schroecken",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweis": "angegebene Zeit 16.12. 16:15 liegt nach dem Abruf, vermutlich eine Plan-Uhrzeit; nicht als Meldezeit verwendet"
+      },
+      "pisten": {
+        "offen": 37,
+        "gesamt": 77,
+        "quelle": "Ski Arlberg",
+        "url": "https://www.skiarlberg.at/en/_affiliates-en/affiliate-ski-runs-skiarlberg-lechzuers",
+        "gemeldet": null,
+        "abgerufen": "2026-12-16T01:56:16+01:00",
+        "veraltet": false,
+        "hinweis": "angegebene Zeit 16.12. 16:30 liegt nach dem Abruf, vermutlich eine Plan-Uhrzeit; nicht als Meldezeit verwendet"
+      },
+      "tickets": [
+        {
+          "datum": "2026-12-17",
+          "waehrung": "EUR",
+          "person": "Erwachsene",
+          "quelle": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter",
+          "art": "fix, ermäßigt",
+          "tag": 80.5,
+          "halbtag_ab_12": 65.0
+        }
+      ]
+    }
+  ],
+  "empfehlung": {
+    "gewichte": {
+      "schnee_berg": 30,
+      "neuschnee": 25,
+      "sonne": 20,
+      "wind": 10,
+      "pisten": 15
+    },
+    "tage": []
+  }
+}
