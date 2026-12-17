@@ -102,7 +102,9 @@
       "saison": {
         "start": "2026-12-04",
         "ende": "2027-04-04",
-        "quelle": "https://www.bergfex.at/damuels/ (nur nachgelesen, keine laufende Datenquelle)"
+        "quelle": "https://www.bergfex.at/damuels/ (nur nachgelesen, keine laufende Datenquelle)",
+        "liftbeginn": "09:00",
+        "liftbeginn_quelle": "https://www.damuels-mellau.at/de/betriebs-fahrzeiten.html (Fahrzeiten 9-16 Uhr; Mellaubahn ab 8:30)"
       },
       "preise": {
         "art": "fix",
@@ -146,7 +148,9 @@
       "saison": {
         "start": "2026-11-27",
         "ende": "2027-04-11",
-        "quelle": "https://www.silvretta-montafon.at/de/info-service/oeffnungszeiten"
+        "quelle": "https://www.silvretta-montafon.at/de/info-service/oeffnungszeiten",
+        "liftbeginn": "08:30",
+        "liftbeginn_quelle": "https://www.silvretta-montafon.at/de/info-service/oeffnungszeiten (Hochjoch, Kapell, Grasjoch 8:30; Zamang 8:00, Valisera 8:15)"
       },
       "preise": {
         "art": "dynamisch",
@@ -185,7 +189,9 @@
       "saison": {
         "start": "2026-12-05",
         "ende": "2027-04-04",
-        "quelle": "https://www.golm.at/de/preise-service/oeffnungszeiten"
+        "quelle": "https://www.golm.at/de/preise-service/oeffnungszeiten",
+        "liftbeginn": "08:15",
+        "liftbeginn_quelle": "https://www.golm.at/de/preise-service/oeffnungszeiten (Golmerbahn Bergfahrt 8:15, Wintersportanlagen 8:30)"
       },
       "preise": {
         "art": "dynamisch",

@@ -63,3 +63,24 @@ def test_datei_schreiben(tmp_path):
     text = ziel.read_text(encoding="utf-8")
     assert text.startswith("//") and "window.LIFTLER = " in text
     json.loads(text.split("window.LIFTLER = ", 1)[1].rstrip().rstrip(";"))
+
+
+def test_pisten_nach_farbe_und_flocken(tmp_path):
+    seite = ansicht.bauen(_daten(tmp_path))
+    for a in seite["areas"]:
+        p = a["pistes"]
+        assert set(p["by_color"]) == {"blue", "red", "black"}
+        assert sum(f["total"] for f in p["by_color"].values()) == p["total"]
+        assert sum(f["open"] for f in p["by_color"].values()) == p["open"]
+        assert p["without_ski_routes"] is True
+        for tag in a["days"].values():
+            assert tag["flakes"] == ansicht.flocken(tag["score"])
+    golm = next(a for a in seite["areas"] if a["id"] == "golm")
+    assert golm["pistes"]["color_source"].startswith("feste Zuordnung")
+
+
+def test_ohne_sonnenuntergang_kein_prognose_satz(tmp_path):
+    # die gespeicherte Open-Meteo-Antwort vom 16.12. hat noch keine Tageswerte
+    seite = ansicht.bauen(_daten(tmp_path))
+    tag = next(iter(seite["areas"][0]["days"].values()))
+    assert tag["forecast_text"] is None and tag["forecast_source"] is None
