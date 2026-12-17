@@ -101,9 +101,9 @@ def test_lawine():
 def test_openmeteo():
     d = openmeteo.lesen(texte(openmeteo), STAMM, ABRUF)
     tage = d["lech-zuers"]["wetter"]
-    assert [t["datum"] for t in tage] == ["2026-12-17", "2026-12-18"]
+    assert [t["datum"] for t in tage] == ["2026-12-16", "2026-12-17", "2026-12-18"]
     assert all(t["stunden_mit_daten"] == 8 for t in tage)
-    assert tage[1]["symbol"] == "sonnig"
+    assert tage[2]["symbol"] == "sonnig"
 
 
 def test_schnee_plausibilitaet():

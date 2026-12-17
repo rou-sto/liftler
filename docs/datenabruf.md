@@ -1,6 +1,6 @@
 # Datenabruf: so funktioniert er
 
-Stand: 16.12.2026. Ein Befehl holt alle Daten und schreibt sie in `data/aktuell.json`.
+Stand: 17.12.2026. Ein Befehl holt alle Daten und schreibt sie in `data/aktuell.json`.
 
 ## Einmalig einrichten (Mac, Terminal im Ordner Liftler)
 
@@ -16,7 +16,8 @@ pip install -r requirements.txt -r requirements-dev.txt
 
 | Befehl | Was passiert |
 |---|---|
-| `python3 -m liftler` | holt alle Quellen, schreibt `data/aktuell.json`, zeigt eine Übersicht |
+| `python3 -m liftler` | holt alle Quellen, schreibt `data/aktuell.json` und `web/daten.js` für die Seite, zeigt eine Übersicht |
+| `python3 -m liftler --nur-seite` | ruft nichts ab, schreibt nur `web/daten.js` aus `data/aktuell.json` neu |
 | `python3 -m liftler --erzwingen` | wie oben, auch wenn der letzte Abruf weniger als eine Stunde her ist |
 | `python3 -m liftler --testdaten` | nutzt gespeicherte Antworten statt Internet, schreibt `data/test-aktuell.json` |
 | `python3 -m pytest` | prüft alle Bausteine mit den gespeicherten Antworten |
@@ -32,12 +33,13 @@ Vorher jeweils `source .venv/bin/activate`.
 | `liftler/abruf.py` | führt alles zusammen, Hauptquelle vor Reserve, bei Ausfall letzter Wert als veraltet |
 | `liftler/empfehlung.py` | Punkte je Gebiet und Tag, Gewichte oben in der Datei |
 | `liftler/preise.py` | Ticketpreis passend zum Skitag aus `data/gebiete.json` |
+| `liftler/ansicht.py` | Werte für die Seite, siehe `docs/app.md` |
 | `tests/` | Tests und gespeicherte Antworten vom 16.12.2026 |
 
 ## Was in `data/aktuell.json` steht
 
 - `quellen`: je Quelle, ob der Abruf geklappt hat, und gegebenenfalls der Fehler
-- `gebiete`: je Gebiet `schnee`, `messungen`, `wetter` (morgen und übermorgen, 9 bis 16 Uhr), `lawine`, `lifte`, `pisten`, `tickets`
+- `gebiete`: je Gebiet `schnee`, `messungen`, `wetter` (heute, morgen und übermorgen, 9 bis 16 Uhr), `lawine`, `lifte`, `pisten`, `tickets`
 - `empfehlung`: Rangliste je Tag mit Punkten und den Teilwerten dahinter
 
 Jeder Block nennt `quelle`, `abgerufen` und, wo vorhanden, `gemeldet`. `art` unterscheidet gemessen, vom Skigebiet gemeldet und Prognose. `veraltet: true` heißt: Die Quelle ist ausgefallen, es steht der letzte gültige Wert da. `hinweise` erklärt verworfene Werte.
@@ -49,7 +51,7 @@ Höchstens 100 Punkte:
 | Teil | Punkte | volle Punkte bei |
 |---|---|---|
 | Schnee am Berg | 30 | 150 cm |
-| Neuschnee | 25 | 20 cm (gemeldet, frisch, plus Prognose bis 9 Uhr) |
+| Neuschnee | 25 | 20 cm (gemeldet, frisch, plus Prognose bis 9 Uhr; gemeldeter Teil zählt übermorgen halb) |
 | Sonne | 20 | 8 Stunden zwischen 9 und 16 Uhr |
 | Wind | 10 | Böen unter 40 km/h, halb bis 60 km/h |
 | offene Pisten | 15 | alle offen |

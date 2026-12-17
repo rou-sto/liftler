@@ -34,6 +34,13 @@ def von_gesamt(text: str | None) -> tuple[int | None, int | None]:
     return (int(m.group(1)), int(m.group(2))) if m else (None, None)
 
 
+def _zustand(text) -> str | None:
+    """Pistenzustand; 'Keine Meldung' oder leer heißt: unbekannt."""
+    if not isinstance(text, str) or not text.strip() or text.strip().lower() == "keine meldung":
+        return None
+    return text.strip()
+
+
 def schnee_block(*, berg, tal, neuschnee, letzter_schneefall: date | None, zustand,
                  quelle, url, gemeldet: datetime | None, abgerufen: datetime,
                  bezugstag: date | None = None) -> dict:
@@ -74,7 +81,7 @@ def schnee_block(*, berg, tal, neuschnee, letzter_schneefall: date | None, zusta
         "tal_cm": tal,
         "neuschnee_cm": neuschnee,
         "letzter_schneefall": letzter_schneefall.isoformat() if letzter_schneefall else None,
-        "zustand": zustand.strip() if isinstance(zustand, str) and zustand.strip() else None,
+        "zustand": _zustand(zustand),
         "art": GEMELDET,
         "quelle": quelle,
         "url": url,

@@ -13,11 +13,15 @@
 | 15.12.2026 | Erst Datenlage, dann Design |
 | 15.12.2026 | Arbeitstitel "Liftler" |
 | 16.12.2026 | Open-Meteo wird trotz Sperre in robots.txt genutzt (dokumentierte Schnittstelle), einzige Ausnahme |
+| 17.12.2026 | Design 14b "Every place its print" (Holzschnitt) für V1, App auf Englisch |
+| 17.12.2026 | V1 als statische Seite, erst lokal; Hosting später mit GitHub Actions (Abruf) und Cloudflare Pages (Seite) |
+| 17.12.2026 | Abruf viermal täglich: 7:00, 12:00, 17:30, 20:00 |
+| 17.12.2026 | Startwerte: Bewertung = Punkte/10; Schneelage gut ab 130 cm oder 15 cm neu, mittel ab 90 cm oder 5 cm. Nach ein paar Tagen prüfen |
 
 ## Offen (Rouven entscheidet)
 
 ### 1. Was heißt "bester Schnee"?
-Davon hängt die Reihung ab. Mögliche Zutaten: Schneehöhe am Berg, frischer Schnee, Temperatur und Frost in der Nacht, Sonne, Wind, offene Pisten.
+Startwerte sind seit 17.12.2026 festgelegt (siehe oben). Offen: nach einigen Tagen mit echten Daten prüfen und nachschärfen.
 
 ### 2. Pistenzustand, wo es keine offizielle Angabe gibt
 Betrifft Silvretta und Golm. Vorschlag: eine einfache Schätzung in Worten, klar als Schätzung markiert. Die Regeln sind noch nicht festgelegt.
@@ -31,7 +35,7 @@ Alternative: GitHub Actions (führt Skripte nach Zeitplan aus) sammelt die Daten
 - GitHub Pages ist im Gratis-Tarif nur mit öffentlichem Repository möglich. Code und gesammelte Daten wären dann für alle sichtbar.
 - Mit privatem Repository bräuchte es ein anderes Hosting für die Website.
 
-Entscheiden, sobald der Datenabruf lokal funktioniert.
+Am 17.12.2026 entschieden: GitHub Actions plus Cloudflare Pages, umgesetzt nach V1. Das Cloudflare-Konto legt Rouven selbst an.
 
 ### 4. Damüls und Mellau getrennt anzeigen?
 Wetter und Anfahrt unterscheiden sich, Schnee und Lifte werden gemeinsam gemeldet.

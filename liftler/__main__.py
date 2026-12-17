@@ -1,10 +1,13 @@
-"""Aufruf: python -m liftler [--erzwingen] [--testdaten]"""
+"""Aufruf: python -m liftler [--erzwingen] [--testdaten] [--nur-seite]"""
 
 import argparse
 import sys
 from datetime import datetime
 from pathlib import Path
 
+import json
+
+from . import ansicht
 from .abruf import ausfuehren
 from .zeit import jetzt
 
@@ -69,8 +72,15 @@ def main(argv=None) -> int:
     p.add_argument("--erzwingen", action="store_true", help="auch abrufen, wenn der letzte Abruf jünger als 1 h ist")
     p.add_argument("--testdaten", action="store_true",
                    help="gespeicherte Antworten aus tests/fixtures statt Internet; schreibt data/test-aktuell.json")
+    p.add_argument("--nur-seite", action="store_true",
+                   help="nichts abrufen, nur web/daten.js aus data/aktuell.json neu schreiben")
     a = p.parse_args(argv)
     daten_ordner = WURZEL / "data"
+    seite = WURZEL / "web" / "daten.js"
+    if a.nur_seite:
+        daten = json.loads((daten_ordner / "aktuell.json").read_text(encoding="utf-8"))
+        print(f"{ansicht.schreiben(daten, seite)} geschrieben (Daten vom {daten['abgerufen']}).")
+        return 0
     if a.testdaten:
         daten = ausfuehren(daten_ordner, offline=WURZEL / "tests" / "fixtures",
                            ausgabe=daten_ordner / "test-aktuell.json")
@@ -78,6 +88,8 @@ def main(argv=None) -> int:
         daten = ausfuehren(daten_ordner, erzwingen=a.erzwingen)
     if daten is None:
         return 1
+    if not a.testdaten:
+        ansicht.schreiben(daten, seite)
     print(uebersicht(daten))
     fehler = [q for q in daten["quellen"] if not q["ok"]]
     print(f"\n{len(daten['quellen']) - len(fehler)} von {len(daten['quellen'])} Quellen ok. "
