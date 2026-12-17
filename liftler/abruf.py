@@ -17,6 +17,7 @@ VORRANG = {
     ("damuels-mellau-faschina", "lifte"): ["damuels", "bregenzerwald"],
 }
 MIN_ABSTAND = timedelta(minutes=60)
+TAGE = (0, 1, 2)  # heute, morgen, übermorgen
 
 
 def _kurzname(modul) -> str:
@@ -82,10 +83,10 @@ def zusammenfuehren(ergebnisse: dict, stamm: dict, vorher: dict | None, abgerufe
             if wert is None:
                 alt = vorher_je_gebiet.get(gid, {}).get(block)
                 if block == "wetter" and alt:
-                    alt = [w for w in alt if date.fromisoformat(w["datum"]) > abgerufen.date()] or None
+                    alt = [w for w in alt if date.fromisoformat(w["datum"]) >= abgerufen.date()] or None
                 wert = _als_veraltet(alt) if alt else None
             eintrag[block] = wert
-        tage = [abgerufen.date() + timedelta(days=n) for n in (1, 2)]
+        tage = [abgerufen.date() + timedelta(days=n) for n in TAGE]
         eintrag["tickets"] = [preise.preis_fuer(g, t) for t in tage]
         gebiete.append(eintrag)
     return gebiete
@@ -124,7 +125,7 @@ def ausfuehren(datenordner: Path, offline: Path | None = None, erzwingen: bool =
         "empfehlung": {
             "gewichte": empfehlung.GEWICHTE,
             "tage": empfehlung.bewerten(gebiete, namen, [
-                (abgerufen.date() + timedelta(days=n)).isoformat() for n in (1, 2)]),
+                (abgerufen.date() + timedelta(days=n)).isoformat() for n in TAGE]),
         },
     }
     ziel.write_text(json.dumps(daten, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

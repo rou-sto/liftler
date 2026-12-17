@@ -39,8 +39,8 @@ def _schnee_berg(g):
 
 def _neuschnee(g, tag_index, wetter):
     gemeldet = (g.get("schnee") or {}).get("neuschnee_cm") or 0
-    # gemeldeter Neuschnee zählt morgen voll, übermorgen nur noch halb
-    gemeldet_zaehlt = gemeldet if tag_index == 0 else gemeldet / 2
+    # gemeldeter Neuschnee zählt heute und morgen voll, übermorgen nur noch halb
+    gemeldet_zaehlt = gemeldet if tag_index <= 1 else gemeldet / 2
     prognose = (wetter or {}).get("neuschnee_bis_9uhr_cm") or 0
     summe = gemeldet_zaehlt + prognose
     teile = []
@@ -95,7 +95,7 @@ def _regen(wetter):
 
 
 def bewerten(gebiete: list[dict], namen: dict[str, str], tage: list[str]) -> list[dict]:
-    """tage: ISO-Daten, z. B. morgen und übermorgen. Fehlt das Wetter, gibt es halbe Punkte."""
+    """tage: ISO-Daten, ab heute (heute, morgen, übermorgen). Fehlt das Wetter, gibt es halbe Punkte."""
     if not gebiete:
         return []
     ergebnis = []

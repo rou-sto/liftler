@@ -12,7 +12,7 @@ QUELLE = "Open-Meteo, GeoSphere Austria (CC BY 4.0)"
 GROESSEN = ["temperature_2m", "weather_code", "snowfall", "precipitation", "cloud_cover",
             "sunshine_duration", "wind_speed_10m", "wind_gusts_10m"]
 SKITAG_STUNDEN = range(9, 17)  # 9:00 bis 16:00, 8 Werte
-TAGE_VORAUS = 2                 # morgen und übermorgen
+TAGE_VORAUS = 2                 # heute, morgen und übermorgen
 
 
 def _url(stamm) -> str:
@@ -116,7 +116,7 @@ def lesen(texte, stamm, abgerufen):
     if len(daten) != len(gebiete):
         raise ValueError(f"{len(daten)} Orte erhalten, {len(gebiete)} erwartet")
     heute = abgerufen.date()
-    tage = [heute + timedelta(days=n) for n in range(1, TAGE_VORAUS + 1)]
+    tage = [heute + timedelta(days=n) for n in range(0, TAGE_VORAUS + 1)]
     ergebnis = {}
     for gebiet, ort in zip(gebiete, daten):
         stunden = ort["hourly"]

@@ -1,0 +1,87 @@
+/* Liftler V1, Design 14b "Every place its print" (Holzschnitt). Farben siehe README des Designs. */
+:root {
+  --papier: #efe6d2;
+  --karte: #f7f0e0;
+  --tinte: #1b1512;
+  --kobalt: #22408c;
+  --tiefblau: #142a57;
+  --krapp: #7e1b28;
+  --krapp-hell: #a63239;
+  --gelb: #e8b52a;
+  --schnee: #e7eef1;
+  --graugruen: #5f6b5c;
+  --braun: #6b4a3a;
+  --zahl: 'Yanone Kaffeesatz', 'Arial Narrow', sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--tinte); }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--tinte);
+  font-family: Grenze, Georgia, serif;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--krapp); }
+a:hover { color: #4a0f17; }
+
+.app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--papier); }
+.kopf { display: block; width: 100%; height: 96px; object-fit: cover; }
+
+/* Tage */
+.tage { display: flex; gap: 8px; padding: 10px 12px 4px; }
+.tag {
+  flex: 1; border: 0; min-height: 42px; padding: 2px 6px;
+  background: var(--tinte); color: var(--papier);
+  font-family: var(--zahl); font-weight: 700; font-size: 22px; line-height: 1.05;
+  clip-path: polygon(3% 8%, 52% 0, 97% 6%, 100% 55%, 96% 96%, 40% 100%, 2% 92%, 0 40%);
+}
+.tag[aria-pressed="true"] { background: var(--gelb); color: var(--tinte); }
+.tag small { display: block; font-size: 13px; font-weight: 500; opacity: .8; }
+
+/* Karten */
+.liste { padding: 6px 12px 0; display: flex; flex-direction: column; gap: 10px; }
+.karte {
+  background: var(--karte); color: var(--tinte);
+  clip-path: polygon(0 3%, 30% 0, 70% 2%, 100% 0, 99% 50%, 100% 98%, 64% 100%, 28% 97%, 0 100%, 1% 48%);
+  --mut: var(--krapp);
+}
+.karte.beste { background: var(--kobalt); color: var(--papier); --mut: var(--gelb); }
+.karte > button {
+  width: 100%; border: 0; background: transparent; text-align: left; padding: 10px;
+  display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; align-items: stretch;
+}
+.bild { position: relative; width: 118px; height: 92px; display: block; }
+.bild svg { display: block; width: 100%; height: 100%; }
+.rang {
+  position: absolute; left: -2px; top: -2px; background: var(--tinte); color: var(--papier);
+  font-family: var(--zahl); font-weight: 700; font-size: 20px; line-height: 1; padding: 2px 7px 3px;
+}
+.text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kopfzeile { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.name { font-family: var(--zahl); font-weight: 700; font-size: 27px; line-height: 1; }
+.wert { font-family: var(--zahl); font-weight: 700; font-size: 20px; color: var(--mut); }
+.zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 2px; }
+.zahlen > span { display: flex; flex-direction: column; min-width: 0; }
+.zahlen b { font-family: var(--zahl); font-weight: 700; font-size: 25px; line-height: 1; }
+.zahlen b small { font-size: 15px; }
+.zahlen i { font-style: normal; font-size: 13px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unter { font-size: 14px; margin-top: auto; }
+.warn { font-size: 14px; font-weight: 700; color: var(--mut); }
+
+/* Details */
+.details {
+  margin: 0 14px 14px; padding: 14px 14px 10px; background: #f6efdf; border: 2px solid var(--tinte);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; font-size: 15px; color: var(--tinte);
+  clip-path: polygon(0 2%, 4% 0, 37% 1%, 61% 0, 100% 2%, 99% 48%, 100% 97%, 71% 100%, 33% 98%, 0 100%, 1% 52%);
+}
+.details > div > span:first-child { color: var(--braun); }
+.details .breit { grid-column: 1 / -1; }
+.details .klein { font-size: 13px; color: var(--braun); }
+.details .links { display: flex; gap: 18px; font-weight: 700; padding: 6px 0; }
+
+.fuss { padding: 14px 14px 28px; font-size: 14px; color: var(--braun); line-height: 1.35; }
+.fuss p { margin: 0 0 8px; }
+.fuss .alt { color: var(--krapp); font-weight: 700; }
+.leer { padding: 24px 14px; font-size: 16px; }
