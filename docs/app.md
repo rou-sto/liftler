@@ -35,11 +35,33 @@ Am schönsten auf dem Handy oder im schmalen Browserfenster. Die Schriften komme
 
 Ein `*` hinter der Schneehöhe heißt: Wert von einer Messstation, weil das Skigebiet keinen meldet. Fehlende Werte stehen als "n/a" oder "–" da, nie als 0.
 
+## Neue Felder für Design V1.1 (in `web/daten.js`, noch nicht angezeigt)
+
+Je Gebiet unter `pistes`:
+- `open`, `total`: offene und alle Pisten ohne Skirouten, für alle fünf Gebiete (vorher Silvretta nur km)
+- `by_color`: `{"blue": {"open", "total"}, "red": …, "black": …}`; `null`, wenn die Quelle ausfällt
+- `color_source`: nur bei Golm, Herkunft der festen Farbzuordnung
+- `without_ski_routes`, `source`, `time`, `time_kind`, `stale` wie bisher
+
+Je Gebiet und Tag unter `days[Datum]`:
+- `flakes`: 0 bis 4 in halben Schritten, `Math.max(0, Math.min(4, Math.round(score / 2.5 * 2) / 2))`
+- `forecast_text`: englischer Satz, höchstens 70 Zeichen, zum Beispiel "Partly cloudy until 2 pm, then sunny till sunset."; `null`, wenn Werte fehlen
+- `forecast_from`, `forecast_to`: ausgewerteter Zeitraum (volle Stunden von Liftbeginn bis Sonnenuntergang); `forecast_source`, `forecast_fetched`; `sunset`
+
+### Regeln für den Prognose-Satz (`liftler/prognose.py`)
+
+- Jede Stunde: Schnee ab 0,3 cm, Regen ab 0,3 mm, sonst nach Sonnenminuten: sonnig ab 45, teils bewölkt ab 15, sonst bewölkt. Sonnenminuten statt Wolkendecke wegen Hochnebel (siehe `docs/datenquellen.md`).
+- Gleiche Stunden werden zusammengefasst, eine einzelne abweichende Stunde zählt zum längeren Nachbarn. Bis drei Abschnitte werden ausgeschrieben, sonst "Mix of sun and cloud." (oder "Snow showers on and off.", "Showers on and off.").
+- Davor "12 cm overnight.", wenn ab 17 Uhr am Vortag bis Liftbeginn mindestens 1 cm Schnee vorhergesagt ist. Danach "Gusts 52 km/h.", wenn Böen ab 35 km/h vorhergesagt sind.
+- Wird der Satz zu lang, fällt zuerst "till sunset" und die Schneemenge weg, dann die Böen, zuletzt der Neuschnee-Vorsatz.
+- Heute: nur die Stunden, die noch kommen.
+
 ## Startwerte (17.12.2026 von Rouven bestätigt, nach ein paar Tagen prüfen)
 
 - Bewertung 0 bis 10 = Punkte aus `liftler/empfehlung.py` geteilt durch 10
 - Schneelage gut: ab 130 cm am Berg oder ab 15 cm Neuschnee; mittel: ab 90 cm oder ab 5 cm; sonst schlecht (`SCHNEELAGE` in `liftler/ansicht.py`)
 - Warnung ab Böen 35 km/h, Lift-Hinweis unter 60 % offen
+- Prognose-Satz: Schwellen oben in `liftler/prognose.py`
 
 ## Noch nicht drin
 
