@@ -59,6 +59,53 @@
           "halbtag_ab_12": null
         },
         "quelle": "https://www.skiarlberg.at/de/warth-schroecken/tickets-saisonzeiten/preise-tickets-winter"
+      },
+      "links": {
+        "website": {
+          "titel": "Warth-Schröcken (Ski Arlberg)",
+          "url": "https://www.skiarlberg.at/de/warth-schroecken"
+        },
+        "pistenkarte": null,
+        "pistenkarte_hinweis": "Nur Ausgabe 2025/26 gefunden, bewusst leer gelassen (keine alten Daten).",
+        "webcams": [
+          {
+            "titel": "Warth, Wartherhorn-Express (2.050 m)",
+            "url": "https://www.skiarlberg.at/de/warth-schroecken/live-infos/webcams",
+            "favorit": true,
+            "hinweis": "feratel, nur über die offizielle Webcam-Seite"
+          },
+          {
+            "titel": "Schröcken, Salober Berg (Saloberjet, 360°)",
+            "url": "https://warth-schroecken.panomax.com/berg",
+            "favorit": false
+          },
+          {
+            "titel": "Schröcken, Körbersee (1.772 m)",
+            "url": "https://www.foto-webcam.eu/webcam/koerbersee/",
+            "favorit": false
+          }
+        ],
+        "einstiege": [
+          {
+            "ort": "Warth",
+            "station": "Steffisalp-Express",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.260015%2C10.175538"
+          },
+          {
+            "ort": "Hochkrumbach",
+            "station": "Jägeralp-Express",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.266822%2C10.14915"
+          },
+          {
+            "ort": "Schröcken (Hochtannberg)",
+            "station": "Saloberjet",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.265241%2C10.130013"
+          }
+        ],
+        "geprueft_am": "2026-12-17"
       }
     },
     {
@@ -114,6 +161,57 @@
           "tag_mit_faschina": 77.5
         },
         "quelle": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html"
+      },
+      "links": {
+        "website": {
+          "titel": "Schneereich Damüls-Mellau",
+          "url": "https://www.damuels-mellau.at/"
+        },
+        "pistenkarte": {
+          "titel": "Pistenplan Damüls-Mellau-Faschina",
+          "url": "https://vcdn.bergfex.at/images/resized/f4/de85b31b256ac9f4_56398d2053eedad3@2x.jpg",
+          "quelle": "bergfex, nur als Link erlaubt (Ausnahme Rouven 17.12.2026)",
+          "hinweis": "Offizielle Karte des Skigebiets, Lifte am 17.12.2026 mit der Liftliste abgeglichen"
+        },
+        "webcams": [
+          {
+            "titel": "Damüls, Hasenbühel (1.900 m)",
+            "url": "https://www.foto-webcam.eu/webcam/hasenbuehel/",
+            "favorit": true
+          },
+          {
+            "titel": "Mellau, Gipfelbahn Nord (1.924 m)",
+            "url": "https://www.damuels-mellau.at/de/webcams-damuels-mellau.html",
+            "favorit": false
+          },
+          {
+            "titel": "Damüls, Uga Berg (1.825 m)",
+            "url": "https://www.damuels-mellau.at/de/webcams-damuels-mellau.html",
+            "favorit": false,
+            "hinweis": "Bildserver hatte am 17.12.2026 ein abgelaufenes Zertifikat"
+          }
+        ],
+        "einstiege": [
+          {
+            "ort": "Damüls",
+            "station": "Uga",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.286439%2C9.887808"
+          },
+          {
+            "ort": "Mellau",
+            "station": "Mellaubahn",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.34608%2C9.888389"
+          },
+          {
+            "ort": "Faschina",
+            "station": "Panoramabahn Stafelalpe",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.272831%2C9.906743"
+          }
+        ],
+        "geprueft_am": "2026-12-17"
       }
     },
     {
@@ -154,6 +252,56 @@
         "person": "Erwachsene",
         "hinweis": "Preis hängt von Skitag und Buchungszeitpunkt ab",
         "shop": "https://www.silvretta-montafon.at/de/shop/tickets"
+      },
+      "links": {
+        "website": {
+          "titel": "Silvretta Montafon",
+          "url": "https://www.silvretta-montafon.at/de"
+        },
+        "pistenkarte": {
+          "titel": "Pistenplan Silvretta Montafon",
+          "url": "https://vcdn.bergfex.at/images/resized/cf/b5a2e94502d56ccf_fffaee669a025a53.jpg",
+          "quelle": "bergfex, nur als Link erlaubt (Ausnahme Rouven 17.12.2026)",
+          "hinweis": "Lifte am 17.12.2026 mit der Liftliste abgeglichen, Ausgabejahr nicht erkennbar"
+        },
+        "webcams": [
+          {
+            "titel": "Nova Stoba (2.000 m, 360°)",
+            "url": "https://silvretta-montafon.panomax.com/nova-stoba",
+            "favorit": true
+          },
+          {
+            "titel": "Panorama Bahn (2.375 m, Hochjoch, 360°)",
+            "url": "https://silvretta-montafon.panomax.com/panoramabahn",
+            "favorit": false
+          },
+          {
+            "titel": "Valisera Bahn (2.104 m, 360°)",
+            "url": "https://silvretta-montafon.panomax.com/valisera",
+            "favorit": false
+          }
+        ],
+        "einstiege": [
+          {
+            "ort": "Schruns",
+            "station": "Hochjochbahn",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.079635%2C9.923401"
+          },
+          {
+            "ort": "St. Gallenkirch",
+            "station": "Valiserabahn",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.02207%2C9.9645"
+          },
+          {
+            "ort": "Gaschurn",
+            "station": "Versettla-Bahn",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=46.984054%2C10.024404"
+          }
+        ],
+        "geprueft_am": "2026-12-17"
       }
     },
     {
@@ -193,6 +341,49 @@
         "person": "Erwachsene",
         "hinweis": "Tagespreis noch nicht ausgelesen",
         "shop": "https://shop.gsl-tourismus.at/erlebnisberg-golm"
+      },
+      "links": {
+        "website": {
+          "titel": "Erlebnisberg Golm",
+          "url": "https://www.golm.at/de"
+        },
+        "pistenkarte": {
+          "titel": "Winterfolder Golm 2026/27 (PDF, Seite 2)",
+          "url": "https://www.golm.at/gsl/pdfs/gsl/prospekte/golm-winter.pdf",
+          "quelle": "golm.at"
+        },
+        "webcams": [
+          {
+            "titel": "Golm, Bergstation Grüneck",
+            "url": "https://www.golm.at/de/aktuelles#webcam",
+            "favorit": true
+          },
+          {
+            "titel": "Golm, Mittelstation Matschwitz",
+            "url": "https://www.golm.at/de/aktuelles#webcam",
+            "favorit": false
+          },
+          {
+            "titel": "Golm, Schlepplift Sücka",
+            "url": "https://www.golm.at/de/aktuelles#webcam",
+            "favorit": false
+          }
+        ],
+        "einstiege": [
+          {
+            "ort": "Vandans",
+            "station": "Golmerbahn",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.089424%2C9.868892"
+          },
+          {
+            "ort": "Latschau",
+            "station": "Golmerbahn",
+            "ziel": "Mittelstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.075487%2C9.871706"
+          }
+        ],
+        "geprueft_am": "2026-12-17"
       }
     },
     {
@@ -264,6 +455,63 @@
           "halbtag_ab_12": 65.0
         },
         "quelle": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter"
+      },
+      "links": {
+        "website": {
+          "titel": "Lech Zürs (Ski Arlberg)",
+          "url": "https://www.skiarlberg.at/de/lech-zuers"
+        },
+        "pistenkarte": {
+          "titel": "Pistenplan Ski Arlberg (gesamt)",
+          "url": "https://vcdn.bergfex.at/images/resized/6d/1b3d1d63a838be6d_a4cfed5b1d00e9f5@2x.jpg",
+          "quelle": "bergfex, nur als Link erlaubt (Ausnahme Rouven 17.12.2026)",
+          "hinweis": "Gesamtkarte, keine eigene Karte für Lech-Zürs gefunden"
+        },
+        "webcams": [
+          {
+            "titel": "Lech, Rüfikopf (2.350 m)",
+            "url": "https://www.foto-webcam.eu/webcam/ruefikopf/",
+            "favorit": true
+          },
+          {
+            "titel": "Lech, Kriegerhorn (2.070 m, 360°)",
+            "url": "https://lech.panomax.com/kriegerhorn",
+            "favorit": false
+          },
+          {
+            "titel": "Zürs, Trittkopf (2.423 m)",
+            "url": "https://www.skiarlberg.at/de/lech-zuers/live-infos/webcams",
+            "favorit": false,
+            "hinweis": "feratel, nur über die offizielle Webcam-Seite"
+          }
+        ],
+        "einstiege": [
+          {
+            "ort": "Lech",
+            "station": "Rüfikopf",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.207991%2C10.142418"
+          },
+          {
+            "ort": "Lech",
+            "station": "Schlegelkopf",
+            "ziel": "Tagesparkplatz Schlosskopf",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.212628%2C10.145994"
+          },
+          {
+            "ort": "Zürs",
+            "station": "Trittkopf",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.168053%2C10.164622"
+          },
+          {
+            "ort": "Zürs",
+            "station": "Seekopf",
+            "ziel": "Talstation",
+            "maps": "https://www.google.com/maps/search/?api=1&query=47.176005%2C10.161622"
+          }
+        ],
+        "geprueft_am": "2026-12-17"
       }
     }
   ]

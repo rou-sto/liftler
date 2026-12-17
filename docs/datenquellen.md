@@ -138,7 +138,7 @@ Silvretta und Golm haben eigene Webcams, dorthin nur verlinken.
 
 | Quelle | Grund |
 |---|---|
-| bergfex | Die AGB verbieten die Weiterverwendung der Daten ohne Rücksprache |
+| bergfex | Die AGB verbieten die Weiterverwendung der Daten ohne Rücksprache. Einzige Ausnahme: Pistenkarten als reiner Link (siehe unten) |
 | intermaps (Pistenkarten) | robots.txt schließt diese Adressen für automatische Abrufe aus |
 | wetterring.at | Die AGB erlauben nur private Kopien, keine Weiterverarbeitung oder öffentliche Wiedergabe. Höchstens verlinken |
 
@@ -153,3 +153,11 @@ Silvretta und Golm haben eigene Webcams, dorthin nur verlinken.
 - **Open-Meteo, reines GeoSphere-Modell:** Mit `models=geosphere_arome_austria` kamen nur leere Werte. `geosphere_seamless` liefert alle drei Tage und weicht von ICON und ECMWF ab. Welche Stunden aus dem 1-km-Modell stammen, ist nicht geprüft.
 - **Open-Meteo, robots.txt:** `api.open-meteo.com/robots.txt` sperrt alles (`Disallow: /`), obwohl die API für genau solche Abrufe angeboten wird. Entscheidung Rouven 16.12.2026: Open-Meteo trotzdem nutzen, im Skript als einzige Ausnahme eingetragen (`AUSNAHMEN_ROBOTS` in `liftler/netz.py`).
 - **Open-Meteo, Verbindungsabbrüche:** Aus der Cloud brach die Verbindung mehrmals ab. Die Wiederholungen im Abruf fangen das ab.
+
+## Links je Gebiet (17.12.2026)
+
+In `data/gebiete.json` steht je Gebiet ein Block `links`: Website, Pistenkarte, Webcams (eine als Favorit) und Einstiege. Alle Links am 17.12.2026 einzeln geprüft.
+
+- **Einstiege:** Google-Maps-Link nur mit dem Ziel als Koordinate (`maps/search/?api=1&query=Breite,Länge`). Mit dem Stationsnamen landete Google teils bei der Bergstation. Keine Startadressen, keine Fahrzeiten.
+- **Pistenkarten:** Eine aktuelle offizielle Datei gibt es nur für Golm (Folder 2026/27). Damüls, Silvretta und Lech haben auf der eigenen Website nur intermaps. **Entscheidung Rouven 17.12.2026:** Für diese drei die Kartenbilder von bergfex verlinken, nur als Link, nicht einbetten oder kopieren. Die Adressen enthalten Prüfsummen und können sich ändern. Warth bleibt leer: Es gibt nur die Ausgabe 2025/26, und alte Daten sollen nicht rein.
+- **Webcams:** Die feratel-Kameras von Ski Arlberg haben keine eigene Seite, dort führt der Link zur Webcam-Seite des Gebiets. Der Bildserver der Uga-Webcam (Damüls) hatte ein abgelaufenes Zertifikat.
