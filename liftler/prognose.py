@@ -19,6 +19,8 @@ REGEN_AB_MM = 0.3           # Niederschlag pro Stunde, der nicht als Schnee fäl
 BOEEN_AB_KMH = 35           # gleiche Schwelle wie die Warnung in ansicht.py
 NACHT_AB_UHR = 17           # Neuschnee "overnight": ab 17 Uhr am Vortag bis Liftbeginn
 NACHT_AB_CM = 1
+RAND_NACHBAR_H = 3          # siehe _glaetten
+WECHSELHAFT_AB = 6          # so viele Abschnitte vor dem Glätten: "Mix of sun and cloud."
 
 WORT = {"sun": "sunny", "partly": "partly cloudy", "cloud": "cloudy", "snow": "snow", "rain": "rain"}
 AEHNLICH = {"sun": "partly", "cloud": "partly", "partly": None}
@@ -55,34 +57,41 @@ def _abschnitte(stunden: list[tuple[int, str]]) -> list[list]:
     return teile
 
 
+def _zusammenlegen(teile: list[list]) -> list[list]:
+    ergebnis = []
+    for t in teile:
+        if ergebnis and ergebnis[-1][0] == t[0]:
+            ergebnis[-1][2] += t[2]
+        else:
+            ergebnis.append(t)
+    return ergebnis
+
+
 def _glaetten(teile: list[list]) -> list[list]:
-    """Einzelne Stunden zwischen zwei Abschnitten dem längeren Nachbarn zuschlagen."""
+    """Einzelne abweichende Stunden dem längeren Nachbarn zuschlagen.
+
+    Zuerst Stunden in der Mitte, dann am Rand. Eine Randstunde fällt nur weg, wenn ihr Nachbar
+    mindestens RAND_NACHBAR_H Stunden lang ist (eine Wolkenstunde nach sechs Sonnenstunden ist
+    keine eigene Wetterlage; zwei gleich lange Hälften bleiben stehen).
+    """
     teile = [t[:] for t in teile]
-    while len(teile) > 2:
-        kurz = [i for i, t in enumerate(teile) if t[2] == 1]
-        if not kurz:
-            break
-        i = kurz[0]
-        if i == 0:
-            ziel = 1
-        elif i == len(teile) - 1:
-            ziel = i - 1
-        else:
+    while len(teile) > 1:
+        innen = [i for i in range(1, len(teile) - 1) if teile[i][2] == 1]
+        rand = [i for i in (0, len(teile) - 1) if teile[i][2] == 1
+                and teile[1 if i == 0 else i - 1][2] >= RAND_NACHBAR_H]
+        if innen:
+            i = innen[0]
             ziel = i - 1 if teile[i - 1][2] >= teile[i + 1][2] else i + 1
-        if ziel < i:
-            teile[ziel][2] += 1
+        elif rand:
+            i = rand[0]
+            ziel = 1 if i == 0 else i - 1
         else:
+            break
+        if ziel > i:
             teile[ziel][1] = teile[i][1]
-            teile[ziel][2] += 1
+        teile[ziel][2] += teile[i][2]
         del teile[i]
-        # gleiche Nachbarn zusammenlegen
-        zusammen = []
-        for t in teile:
-            if zusammen and zusammen[-1][0] == t[0]:
-                zusammen[-1][2] += t[2]
-            else:
-                zusammen.append(t)
-        teile = zusammen
+        teile = _zusammenlegen(teile)
     return teile
 
 
@@ -91,7 +100,7 @@ def _gross(text: str) -> str:
 
 
 def _kern(teile: list[list], schnee_je_teil: list[float]) -> list[str]:
-    """Mögliche Sätze für den Tagesverlauf, vom genauesten zum kürzesten."""
+    """Mögliche Sätze für den Tagesverlauf, vom genauesten zum kürzesten (ohne Sammelsatz)."""
     def wort(i, mit_menge):
         w = WORT[teile[i][0]]
         if mit_menge and teile[i][0] == "snow" and schnee_je_teil[i] >= 1:
@@ -109,14 +118,15 @@ def _kern(teile: list[list], schnee_je_teil: list[float]) -> list[str]:
         elif len(teile) == 3:
             saetze.append(f"{_gross(wort(0, menge))} until {uhr(teile[1][1])}, {wort(1, menge)} "
                           f"until {uhr(teile[2][1])}, then {wort(2, menge)}.")
-    arten = {t[0] for t in teile}
-    if "snow" in arten:
-        saetze.append("Snow showers on and off.")
-    elif "rain" in arten:
-        saetze.append("Showers on and off.")
-    else:
-        saetze.append("Mix of sun and cloud.")
     return saetze
+
+
+def _sammelsatz(arten: set) -> str:
+    if "snow" in arten:
+        return "Snow showers on and off."
+    if "rain" in arten:
+        return "Showers on and off."
+    return "Mix of sun and cloud."
 
 
 def satz(stunden: list[dict], nacht_schnee_cm: float | None, boeen_max_kmh: float | None) -> str | None:
@@ -125,11 +135,14 @@ def satz(stunden: list[dict], nacht_schnee_cm: float | None, boeen_max_kmh: floa
                   for s in stunden]
     if len(eingestuft) < 2 or any(a is None for _, a in eingestuft):
         return None
-    teile = _glaetten(_abschnitte(eingestuft))
+    roh = _abschnitte(eingestuft)
+    teile = _glaetten(roh)
     schnee_je_teil = []
     for art, erste, anzahl in teile:
         schnee_je_teil.append(sum(s.get("schnee_cm") or 0 for s in stunden
                                   if erste <= s["stunde"] < erste + anzahl))
+    kerne = [] if len(roh) >= WECHSELHAFT_AB else _kern(teile, schnee_je_teil)
+    sammel = _sammelsatz({a for _, a in eingestuft})
 
     vorne = []
     if nacht_schnee_cm is not None and nacht_schnee_cm >= NACHT_AB_CM:
@@ -139,29 +152,29 @@ def satz(stunden: list[dict], nacht_schnee_cm: float | None, boeen_max_kmh: floa
     if boeen_max_kmh is not None and boeen_max_kmh >= BOEEN_AB_KMH:
         hinten.insert(0, f" Gusts {round(boeen_max_kmh)} km/h.")
 
-    # genauester Satz, der passt: erst wird der Tagesverlauf kürzer, dann fallen die Böen,
-    # zuletzt der Neuschnee-Vorsatz weg
-    for v in vorne:
-        for h in hinten:
-            for k in _kern(teile, schnee_je_teil):
-                text = v + k + h
-                if len(text) <= MAX_ZEICHEN:
-                    return text
-    return None
+    # genauester Satz, der passt: erst wird der Tagesverlauf kürzer, dann fallen die Böen weg,
+    # dann der Neuschnee-Vorsatz; erst danach der Sammelsatz ("Mix of sun and cloud.")
+    kandidaten = [v + k + h for v in vorne for h in hinten for k in kerne]
+    kandidaten += [v + sammel + h for v in vorne for h in hinten]
+    return next((t for t in kandidaten if len(t) <= MAX_ZEICHEN), None)
 
 
 def stunden_fuer_tag(stunden: dict, zeiten: list[datetime], datum, beginn: datetime,
                      ende: datetime, nicht_vor: datetime) -> list[dict]:
     """Stunden-Abschnitte [Start, Start + 1 h) von Liftbeginn bis Sonnenuntergang.
 
-    Der erste Abschnitt beginnt zur vollen Stunde vor dem Liftbeginn (8:15 -> 8 Uhr), der
-    letzte endet spätestens eine halbe Stunde nach Sonnenuntergang. Schon vergangene Stunden
+    Nur volle Stunden, die ganz zwischen Liftbeginn und Sonnenuntergang liegen (Liftbeginn 8:15,
+    Sonnenuntergang 16:30 -> 9 bis 16 Uhr). Die angebrochenen Randstunden zeigen kurz nach
+    Sonnenaufgang und vor Sonnenuntergang kaum Sonnenminuten, auch bei klarem Himmel, und
+    würden sonst "then cloudy" erzeugen (Probelauf 18.12.2026). Schon vergangene Stunden
     (vor `nicht_vor`) fallen weg.
     """
     index = {t: i for i, t in enumerate(zeiten)}
     start = beginn.replace(minute=0, second=0, microsecond=0)
+    if start < beginn:
+        start += timedelta(hours=1)
     ergebnis = []
-    while start + timedelta(hours=1) <= ende + timedelta(minutes=30):
+    while start + timedelta(hours=1) <= ende:
         i = index.get(start + timedelta(hours=1))
         if start.date() == datum and start + timedelta(hours=1) > nicht_vor and i is not None:
             ergebnis.append({"stunde": start.hour, "sonne_s": stunden["sunshine_duration"][i],

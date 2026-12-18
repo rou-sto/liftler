@@ -50,10 +50,11 @@ Je Gebiet und Tag unter `days[Datum]`:
 
 ### Regeln für den Prognose-Satz (`liftler/prognose.py`)
 
+- Zeitraum: nur volle Stunden, die ganz zwischen Liftbeginn und Sonnenuntergang liegen (meist 9 bis 16 Uhr). Die angebrochenen Randstunden haben kurz nach Sonnenaufgang und vor Sonnenuntergang kaum Sonnenminuten und hätten fast immer "then cloudy" erzeugt.
 - Jede Stunde: Schnee ab 0,3 cm, Regen ab 0,3 mm, sonst nach Sonnenminuten: sonnig ab 45, teils bewölkt ab 15, sonst bewölkt. Sonnenminuten statt Wolkendecke wegen Hochnebel (siehe `docs/datenquellen.md`).
-- Gleiche Stunden werden zusammengefasst, eine einzelne abweichende Stunde zählt zum längeren Nachbarn. Bis drei Abschnitte werden ausgeschrieben, sonst "Mix of sun and cloud." (oder "Snow showers on and off.", "Showers on and off.").
+- Gleiche Stunden werden zusammengefasst. Eine einzelne abweichende Stunde in der Mitte zählt zum längeren Nachbarn, am Rand nur, wenn der Nachbar mindestens 3 Stunden lang ist. Bis drei Abschnitte werden ausgeschrieben. Wechselt das Wetter sechsmal oder öfter, heißt es "Mix of sun and cloud." (oder "Snow showers on and off.", "Showers on and off.").
 - Davor "12 cm overnight.", wenn ab 17 Uhr am Vortag bis Liftbeginn mindestens 1 cm Schnee vorhergesagt ist. Danach "Gusts 52 km/h.", wenn Böen ab 35 km/h vorhergesagt sind.
-- Wird der Satz zu lang, fällt zuerst "till sunset" und die Schneemenge weg, dann die Böen, zuletzt der Neuschnee-Vorsatz.
+- Wird der Satz zu lang, wird zuerst der Tagesverlauf kürzer ("till sunset" und Schneemenge fallen weg), dann fallen die Böen weg, dann der Neuschnee-Vorsatz. Erst danach kommt der Sammelsatz.
 - Heute: nur die Stunden, die noch kommen.
 
 ## Startwerte (17.12.2026 von Rouven bestätigt, nach ein paar Tagen prüfen)

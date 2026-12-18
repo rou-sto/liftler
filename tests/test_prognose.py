@@ -87,8 +87,8 @@ def test_zeitraum_liftbeginn_bis_sonnenuntergang():
     st, zeiten, taeglich = _open_meteo_tag(tag, sonne_bis=11)
     golm = {"saison": {"liftbeginn": "08:15"}}
     p = openmeteo.prognose_auswerten(st, zeiten, taeglich, tag, datetime(2026, 12, 18, 20, tzinfo=WIEN), golm)
-    assert p["prognose_von"] == "2026-12-19T08:00:00+01:00"     # Stunde 8 bis 9 enthält 8:15
-    assert p["prognose_bis"] == "2026-12-19T17:00:00+01:00"     # Sonnenuntergang 16:38
+    assert p["prognose_von"] == "2026-12-19T09:00:00+01:00"     # erste volle Stunde nach 8:15
+    assert p["prognose_bis"] == "2026-12-19T16:00:00+01:00"     # letzte volle Stunde vor 16:38
     assert p["liftbeginn_offiziell"] is True
     assert p["prognose_text"] == "Cloudy until 11 am, then sunny till sunset."
 
@@ -114,3 +114,21 @@ def test_flocken():
         [0, 0, 0.5, 1.0, 1.5, 3.0, 3.5, 4.0, 4.0]
     assert ansicht.flocken(0.625) == 0.5        # genau auf der Hälfte: aufrunden wie Math.round
     assert ansicht.flocken(None) is None
+
+
+def test_echte_antwort_vom_18_dezember():
+    """Open-Meteo-Antwort vom 18.12.2026 1:12 Uhr, mit Sonnenauf- und -untergang."""
+    import json
+    from pathlib import Path
+    wurzel = Path(__file__).resolve().parent.parent
+    stamm = json.loads((wurzel / "data" / "gebiete.json").read_text(encoding="utf-8"))
+    text = (wurzel / "tests" / "fixtures" / "openmeteo_tageswerte.json").read_text(encoding="utf-8")
+    d = openmeteo.lesen({"openmeteo.json": text}, stamm, datetime(2026, 12, 18, 1, 12, tzinfo=WIEN))
+    saetze = {(g, t["datum"]): t["prognose_text"] for g, v in d.items() for t in v["wetter"]}
+    assert all(s and len(s) <= prognose.MAX_ZEICHEN for s in saetze.values())
+    assert saetze[("lech-zuers", "2026-12-19")] == "Cloudy until 11 am, then sunny till sunset."
+    assert saetze[("golm", "2026-12-19")] == "Cloudy all day. Gusts 72 km/h."
+    assert saetze[("damuels-mellau-faschina", "2026-12-18")] == "Mix of sun and cloud. Gusts 52 km/h."
+    golm = d["golm"]["wetter"][1]
+    assert (golm["prognose_von"], golm["prognose_bis"]) == ("2026-12-19T09:00:00+01:00", "2026-12-19T16:00:00+01:00")
+    assert golm["sonnenuntergang"] == "2026-12-19T16:30:00+01:00"
