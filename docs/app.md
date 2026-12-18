@@ -11,6 +11,14 @@ Am schönsten auf dem Handy oder im schmalen Browserfenster. Die Schriften komme
 
 `python3 -m liftler --nur-seite` schreibt `web/daten.js` neu, ohne etwas abzurufen.
 
+## Automatischer Abruf
+
+`.github/workflows/abruf.yml` holt die Daten täglich um 7:15 und 17:15 Uhr Wiener Zeit (Entscheidung Rouven 18.12.2026), speichert `data/aktuell.json` und `web/daten.js` auf `main` und veröffentlicht die Seite neu. Von Hand starten: auf GitHub unter "Actions", "Daten abrufen", "Run workflow".
+
+- GitHub startet geplante Läufe oft ein paar Minuten, manchmal über 30 Minuten später.
+- Fällt eine Quelle aus, läuft der Abruf trotzdem durch, der letzte Wert bleibt als veraltet stehen.
+- Open-Meteo kann für die gemeinsam genutzten Adressen von GitHub ein Tageslimit melden. Dann bleibt das Wetter vom letzten Lauf stehen (rot markiert in der Fußzeile).
+
 ## Aufbau
 
 | Datei | Aufgabe |
@@ -66,6 +74,5 @@ Je Gebiet und Tag unter `days[Datum]`:
 
 ## Noch nicht drin
 
-- Hosting und automatischer Abruf (geplant: GitHub Actions um 7:00, 12:00, 17:30, 20:00, Seite bei Cloudflare Pages)
 - Pistenzustand für Silvretta und Golm (die Quellen nennen keinen, es wird nichts geschätzt)
 - Skiverleih

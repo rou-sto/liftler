@@ -24,6 +24,8 @@ pip install -r requirements.txt -r requirements-dev.txt
 
 Vorher jeweils `source .venv/bin/activate`.
 
+Automatisch: zweimal täglich über GitHub Actions, siehe `docs/app.md`.
+
 ## Aufbau
 
 | Datei | Aufgabe |
