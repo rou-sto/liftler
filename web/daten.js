@@ -21,7 +21,29 @@ window.LIFTLER = {
    "name": "Warth-Schröcken",
    "short": "Warth",
    "region": "Arlberg",
-   "directions": "https://www.google.com/maps/dir/?api=1&destination=Warth,+Vorarlberg",
+   "links": {
+    "website": "https://www.skiarlberg.at/de/warth-schroecken",
+    "map": null,
+    "webcam": "https://www.skiarlberg.at/de/warth-schroecken/live-infos/webcams",
+    "webcam_title": "Warth, Wartherhorn-Express (2.050 m)",
+    "entries": [
+     {
+      "label": "Warth · Steffisalp-Express",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.260015%2C10.175538"
+     },
+     {
+      "label": "Hochkrumbach · Jägeralp-Express",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.266822%2C10.14915"
+     },
+     {
+      "label": "Schröcken (Hochtannberg) · Saloberjet",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.265241%2C10.130013"
+     }
+    ]
+   },
    "snow_source": "Ski Arlberg",
    "snow_time": null,
    "snow_stale": false,
@@ -64,7 +86,7 @@ window.LIFTLER = {
     "time_kind": "fetched",
     "stale": false
    },
-   "avalanche": "2 alle Höhen",
+   "avalanche": "2 all elevations",
    "days": {
     "2026-12-18": {
      "rank": 3,
@@ -250,7 +272,29 @@ window.LIFTLER = {
    "name": "Damüls-Mellau-Faschina",
    "short": "Damüls",
    "region": "Bregenzerwald",
-   "directions": "https://www.google.com/maps/dir/?api=1&destination=Damüls,+Vorarlberg",
+   "links": {
+    "website": "https://www.damuels-mellau.at/",
+    "map": "https://vcdn.bergfex.at/images/resized/f4/de85b31b256ac9f4_56398d2053eedad3@2x.jpg",
+    "webcam": "https://www.foto-webcam.eu/webcam/hasenbuehel/",
+    "webcam_title": "Damüls, Hasenbühel (1.900 m)",
+    "entries": [
+     {
+      "label": "Damüls · Uga",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.286439%2C9.887808"
+     },
+     {
+      "label": "Mellau · Mellaubahn",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.34608%2C9.888389"
+     },
+     {
+      "label": "Faschina · Panoramabahn Stafelalpe",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.272831%2C9.906743"
+     }
+    ]
+   },
    "snow_source": "Bregenzerwald Tourismus",
    "snow_time": "2026-12-17T17:01+01:00",
    "snow_stale": false,
@@ -293,7 +337,7 @@ window.LIFTLER = {
     "time_kind": "reported",
     "stale": false
    },
-   "avalanche": "2 alle Höhen",
+   "avalanche": "2 all elevations",
    "days": {
     "2026-12-18": {
      "rank": 4,
@@ -483,7 +527,29 @@ window.LIFTLER = {
    "name": "Silvretta Montafon",
    "short": "Silvretta",
    "region": "Montafon",
-   "directions": "https://www.google.com/maps/dir/?api=1&destination=St.+Gallenkirch,+Vorarlberg",
+   "links": {
+    "website": "https://www.silvretta-montafon.at/de",
+    "map": "https://vcdn.bergfex.at/images/resized/cf/b5a2e94502d56ccf_fffaee669a025a53.jpg",
+    "webcam": "https://silvretta-montafon.panomax.com/nova-stoba",
+    "webcam_title": "Nova Stoba (2.000 m, 360°)",
+    "entries": [
+     {
+      "label": "Schruns · Hochjochbahn",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.079635%2C9.923401"
+     },
+     {
+      "label": "St. Gallenkirch · Valiserabahn",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.02207%2C9.9645"
+     },
+     {
+      "label": "Gaschurn · Versettla-Bahn",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=46.984054%2C10.024404"
+     }
+    ]
+   },
    "snow_source": "Silvretta Montafon",
    "snow_time": null,
    "snow_stale": false,
@@ -716,7 +782,24 @@ window.LIFTLER = {
    "name": "Golm",
    "short": "Golm",
    "region": "Montafon",
-   "directions": "https://www.google.com/maps/dir/?api=1&destination=Vandans,+Golm",
+   "links": {
+    "website": "https://www.golm.at/de",
+    "map": "https://www.golm.at/gsl/pdfs/gsl/prospekte/golm-winter.pdf",
+    "webcam": "https://www.golm.at/de/aktuelles#webcam",
+    "webcam_title": "Golm, Bergstation Grüneck",
+    "entries": [
+     {
+      "label": "Vandans · Golmerbahn",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.089424%2C9.868892"
+     },
+     {
+      "label": "Latschau · Golmerbahn",
+      "target": "Mittelstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.075487%2C9.871706"
+     }
+    ]
+   },
    "snow_source": "Golm",
    "snow_time": null,
    "snow_stale": false,
@@ -951,7 +1034,34 @@ window.LIFTLER = {
    "name": "Lech-Zürs",
    "short": "Lech",
    "region": "Arlberg",
-   "directions": "https://www.google.com/maps/dir/?api=1&destination=Lech+am+Arlberg",
+   "links": {
+    "website": "https://www.skiarlberg.at/de/lech-zuers",
+    "map": "https://vcdn.bergfex.at/images/resized/6d/1b3d1d63a838be6d_a4cfed5b1d00e9f5@2x.jpg",
+    "webcam": "https://www.foto-webcam.eu/webcam/ruefikopf/",
+    "webcam_title": "Lech, Rüfikopf (2.350 m)",
+    "entries": [
+     {
+      "label": "Lech · Rüfikopf",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.207991%2C10.142418"
+     },
+     {
+      "label": "Lech · Schlegelkopf",
+      "target": "Tagesparkplatz Schlosskopf",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.212628%2C10.145994"
+     },
+     {
+      "label": "Zürs · Trittkopf",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.168053%2C10.164622"
+     },
+     {
+      "label": "Zürs · Seekopf",
+      "target": "Talstation",
+      "maps": "https://www.google.com/maps/search/?api=1&query=47.176005%2C10.161622"
+     }
+    ]
+   },
    "snow_source": "Ski Arlberg",
    "snow_time": null,
    "snow_stale": false,
@@ -994,7 +1104,7 @@ window.LIFTLER = {
     "time_kind": "fetched",
     "stale": false
    },
-   "avalanche": "2 alle Höhen",
+   "avalanche": "2 all elevations",
    "days": {
     "2026-12-18": {
      "rank": 1,
