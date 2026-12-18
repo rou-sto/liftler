@@ -84,3 +84,27 @@ def test_ohne_sonnenuntergang_kein_prognose_satz(tmp_path):
     seite = ansicht.bauen(_daten(tmp_path))
     tag = next(iter(seite["areas"][0]["days"].values()))
     assert tag["forecast_text"] is None and tag["forecast_source"] is None
+
+
+def test_links_aus_gebiete_json(tmp_path):
+    daten = _daten(tmp_path)
+    stamm = json.loads((WURZEL / "data" / "gebiete.json").read_text(encoding="utf-8"))
+    seite = ansicht.bauen(daten, stamm)
+    je_id = {a["id"]: a["links"] for a in seite["areas"]}
+    lech = je_id["lech-zuers"]
+    assert lech["website"].startswith("https://")
+    assert lech["webcam"] == "https://www.foto-webcam.eu/webcam/ruefikopf/"   # der Favorit
+    assert lech["entries"][0]["label"] == "Lech · Rüfikopf"
+    assert all(e["maps"].startswith("https://www.google.com/maps/") for e in lech["entries"])
+    assert je_id["warth-schroecken"]["map"] is None                           # Warth bewusst ohne Karte
+
+
+def test_ohne_stammdaten_keine_links(tmp_path):
+    seite = ansicht.bauen(_daten(tmp_path))
+    for a in seite["areas"]:
+        assert a["links"] == {"website": None, "map": None, "webcam": None, "webcam_title": None, "entries": []}
+
+
+def test_lawine_englisch():
+    lw = {"stufen": [{"stufe": 2, "bereich": "alle Höhen"}, {"stufe": 3, "bereich": "über 2000 m"}]}
+    assert ansicht._lawine(lw) == "2 all elevations · 3 above 2000 m"

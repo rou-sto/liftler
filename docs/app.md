@@ -1,6 +1,6 @@
 # Die App (V1): so funktioniert sie
 
-Stand: 17.12.2026. Design 14b "Every place its print" (Holzschnitt), Entwurf und Spezifikation in den Projektdateien unter `design/14b-woodcut/`.
+Stand: 18.12.2026. Design V1.1 (Holzschnitt "Every place its print", überarbeitet), Übergabe in den Projektdateien unter `design/v1.1/README.md`; Grundlage 14b unter `design/14b-woodcut/`.
 
 ## Ansehen
 
@@ -23,27 +23,33 @@ Am schönsten auf dem Handy oder im schmalen Browserfenster. Die Schriften komme
 
 | Datei | Aufgabe |
 |---|---|
-| `liftler/ansicht.py` | rechnet `data/aktuell.json` in die Werte der Seite um (englisch), schreibt `web/daten.js` |
+| `liftler/ansicht.py` | rechnet `data/aktuell.json` in die Werte der Seite um (englisch), holt die Links aus `data/gebiete.json`, schreibt `web/daten.js` |
 | `web/index.html` | Gerüst der Seite |
-| `web/stil.css` | Farben, Schriften, gezackte Kanten |
-| `web/app.js` | baut Tage, Karten, Holzschnitt-Bildchen und Details aus `daten.js` |
-| `web/kopf.svg` | Holzschnitt-Streifen oben |
+| `web/stil.css` | Farben, Schriften, Kartenkanten |
+| `web/app.js` | baut Tage, Karten und Details aus `daten.js` |
+| `web/kopf.svg` | Kopfbild B2 (Morgenlicht), animiert; steht still bei "Bewegung reduzieren" |
+| `web/drucke/` | Holzschnitt-Druck je Gebiet, Wetter und Schneelage (100 SVGs) |
+| `werkzeuge/drucke.py` | erzeugt `web/drucke/` neu: `python3 werkzeuge/drucke.py web/drucke` |
 
 `daten.js` statt einer JSON-Datei, weil Browser beim Öffnen per Doppelklick keine JSON-Dateien nachladen dürfen.
 
-## Was die Seite zeigt
+## Was die Seite zeigt (V1.1)
 
-- Tabs: heute, morgen, übermorgen. Tage, die schon vorbei sind, blendet sie aus.
-- Karten nach Bewertung sortiert, die beste kobaltblau.
-- Bildchen: Himmel = Wetter zwischen 9 und 16 Uhr (sonnig, teils sonnig, bewölkt, Schneefall, Regen; ohne Prognose ein leerer, heller Himmel). Weiß = Schneelage in drei Stufen. Ohne bekannten Schnee: brauner Boden, keine Stufe.
-- Zahlen: Schnee am Berg, Neuschnee (gemeldet plus Prognose bis 9 Uhr des Skitags), Höchsttemperatur.
-- Warnungen: Böen ab 35 km/h, weniger als 60 % der Lifte offen, Regen möglich, veraltete Daten.
-- Details: Berg/Tal, Neuschnee, Pistenzustand, Sonne und Böen, Preise, Lifte mit Uhrzeit, Lawinenstufe, Teilpunkte der Bewertung, Links zu Route und Tickets.
-- Fußzeile: Abrufzeit (rot ab 6 Stunden alt) und nicht erreichte Quellen.
+- Ganze Seite englisch. Tage nur als Wort (Today, Tomorrow, Wochentag), der aktive mit feinem gelben Strich. Vergangene Tage blendet sie aus.
+- Karten nach Bewertung sortiert. Nr. 1 ist blau und zeigt die Detailansicht immer offen. Die anderen klappen beim Antippen auf.
+- Druck je Gebiet: Himmel = Wetter zwischen 9 und 16 Uhr (sun, partly, cloud, snow; Regen zeigt den bewölkten Druck plus Warnung; ohne Prognose heller, leerer Himmel). Weiß = Schneelage 3/2/1, ohne bekannten Schnee brauner Boden (Stufe 0). Antippen öffnet die Lieblings-Webcam.
+- Name antippen öffnet die offizielle Website.
+- Flocken 0 bis 4 in halben Schritten (`flakes`), Liste hellblau, Nr. 1 creme.
+- Kopf der Karte: Schnee am Berg, Neuschnee (gemeldet plus Prognose bis 9 Uhr des Skitags), Höchsttemperatur, darunter "Preis · Slopes offen/gesamt" und Warnungen in Krapprot (Böen ab 35 km/h, weniger als 60 % der Lifte offen, Regen möglich, veraltete Daten).
+- Detailansicht: Prognose-Satz, Pisten blau/rot/schwarz offen/gesamt mit "open map" (Pistenkarte, nur Link; Warth ohne Karte), Raster Snow / Fresh / Conditions / Weather / Ticket / Lifts, Lawinenstufe, Einstiege (Google Maps, nur Ziel), Links Webcam / Website / Tickets, Quellenzeile.
+- Fehlt ein Wert, steht "n/a" oder "–", oder der Bereich fehlt ganz (zum Beispiel kein Prognose-Satz, keine Pistenfarben, kein Link). Nie 0, nie ein Beispielwert.
+- Fußzeile: Stand ("Updated …, all sources ok"; ab 6 Stunden Alter oder bei Ausfall rot), Legende, Quellen.
 
-Ein `*` hinter der Schneehöhe heißt: Wert von einer Messstation, weil das Skigebiet keinen meldet. Fehlende Werte stehen als "n/a" oder "–" da, nie als 0.
+Ein `*` hinter der Schneehöhe heißt: Wert von einer Messstation, weil das Skigebiet keinen meldet.
 
-## Neue Felder für Design V1.1 (in `web/daten.js`, noch nicht angezeigt)
+## Felder für Design V1.1 (in `web/daten.js`)
+
+Je Gebiet unter `links` (aus `data/gebiete.json`): `website`, `map` (Pistenkarte, `null` bei Warth), `webcam` (Favorit) und `webcam_title`, `entries` (Einstiege mit `label`, `target`, `maps`).
 
 Je Gebiet unter `pistes`:
 - `open`, `total`: offene und alle Pisten ohne Skirouten, für alle fünf Gebiete (vorher Silvretta nur km)

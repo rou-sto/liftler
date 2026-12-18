@@ -25,13 +25,13 @@ SCHNEELAGE = {3: (130, 15), 2: (90, 5)}
 WARN_BOEEN_KMH = 35
 WARN_LIFTE_ANTEIL = 0.6
 
-# Kurzname, Region und Ziel für den Routen-Link je Gebiet
+# Kurzname und Region je Gebiet
 GEBIET = {
-    "warth-schroecken": ("Warth", "Arlberg", "Warth, Vorarlberg"),
-    "damuels-mellau-faschina": ("Damüls", "Bregenzerwald", "Damüls, Vorarlberg"),
-    "silvretta-montafon": ("Silvretta", "Montafon", "St. Gallenkirch, Vorarlberg"),
-    "golm": ("Golm", "Montafon", "Vandans, Golm"),
-    "lech-zuers": ("Lech", "Arlberg", "Lech am Arlberg"),
+    "warth-schroecken": ("Warth", "Arlberg"),
+    "damuels-mellau-faschina": ("Damüls", "Bregenzerwald"),
+    "silvretta-montafon": ("Silvretta", "Montafon"),
+    "golm": ("Golm", "Montafon"),
+    "lech-zuers": ("Lech", "Arlberg"),
 }
 
 WETTER = {"sonnig": "sun", "teils sonnig": "partly", "bewölkt": "cloud", "Schneefall": "snow", "Regen": "rain"}
@@ -137,7 +137,8 @@ def _lawine(lw: dict | None) -> str | None:
         return None
     teile = []
     for s in lw["stufen"]:
-        bereich = (s.get("bereich") or "").replace("unter", "below").replace("über", "above")
+        bereich = (s.get("bereich") or "").replace("alle Höhen", "all elevations")
+        bereich = bereich.replace("unter", "below").replace("über", "above")
         teile.append(f"{s['stufe']} {bereich}".strip())
     return " · ".join(teile)
 
@@ -213,19 +214,40 @@ def gebiet_tag(g: dict, eintrag: dict, tag_index: int, datum: str) -> dict:
     }
 
 
-def bauen(daten: dict) -> dict:
+def links(stamm_gebiet: dict | None) -> dict:
+    """Links eines Gebiets aus data/gebiete.json ("links"), so wie die Seite sie braucht.
+
+    Webcam = die als Favorit markierte. Einstiege führen nur zum Ziel (Google Maps, Koordinate).
+    Fehlt etwas, steht None oder eine leere Liste: die Seite blendet den Link dann aus.
+    """
+    roh = (stamm_gebiet or {}).get("links") or {}
+    cams = roh.get("webcams") or []
+    cam = next((c for c in cams if c.get("favorit")), cams[0] if cams else None)
+    return {
+        "website": (roh.get("website") or {}).get("url"),
+        "map": (roh.get("pistenkarte") or {}).get("url"),
+        "webcam": (cam or {}).get("url"),
+        "webcam_title": (cam or {}).get("titel"),
+        "entries": [{"label": f"{e['ort']} · {e['station']}", "target": e.get("ziel"), "maps": e["maps"]}
+                    for e in roh.get("einstiege") or [] if e.get("maps")],
+    }
+
+
+def bauen(daten: dict, stamm: dict | None = None) -> dict:
+    """stamm: Inhalt von data/gebiete.json, für die Links. Ohne stamm bleiben die Links leer."""
     abgerufen = daten["abgerufen"]
     tage = daten["empfehlung"]["tage"]
+    stamm_je_id = {g["id"]: g for g in (stamm or {}).get("gebiete", [])}
     gebiete = []
     for g in daten["gebiete"]:
-        kurz, region, ziel = GEBIET.get(g["id"], (g["name"], "", g["name"]))
+        kurz, region = GEBIET.get(g["id"], (g["name"], ""))
         s = g.get("schnee") or {}
         gebiete.append({
             "id": g["id"],
             "name": g["name"],
             "short": kurz,
             "region": region,
-            "directions": "https://www.google.com/maps/dir/?api=1&destination=" + ziel.replace(" ", "+"),
+            "links": links(stamm_je_id.get(g["id"])),
             "snow_source": s.get("quelle"),
             "snow_time": _zeit(s.get("gemeldet")),
             "snow_stale": bool(s.get("veraltet")),
@@ -247,8 +269,8 @@ def bauen(daten: dict) -> dict:
     }
 
 
-def schreiben(daten: dict, ziel: Path) -> Path:
-    ansicht = bauen(daten)
+def schreiben(daten: dict, ziel: Path, stamm: dict | None = None) -> Path:
+    ansicht = bauen(daten, stamm)
     text = ("// Erzeugt von python3 -m liftler aus data/aktuell.json. Nicht von Hand ändern.\n"
             "window.LIFTLER = " + json.dumps(ansicht, ensure_ascii=False, indent=1) + ";\n")
     ziel.parent.mkdir(parents=True, exist_ok=True)

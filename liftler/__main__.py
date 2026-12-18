@@ -77,9 +77,10 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     daten_ordner = WURZEL / "data"
     seite = WURZEL / "web" / "daten.js"
+    stamm = json.loads((daten_ordner / "gebiete.json").read_text(encoding="utf-8"))
     if a.nur_seite:
         daten = json.loads((daten_ordner / "aktuell.json").read_text(encoding="utf-8"))
-        print(f"{ansicht.schreiben(daten, seite)} geschrieben (Daten vom {daten['abgerufen']}).")
+        print(f"{ansicht.schreiben(daten, seite, stamm)} geschrieben (Daten vom {daten['abgerufen']}).")
         return 0
     if a.testdaten:
         daten = ausfuehren(daten_ordner, offline=WURZEL / "tests" / "fixtures",
@@ -89,7 +90,7 @@ def main(argv=None) -> int:
     if daten is None:
         return 1
     if not a.testdaten:
-        ansicht.schreiben(daten, seite)
+        ansicht.schreiben(daten, seite, stamm)
     print(uebersicht(daten))
     fehler = [q for q in daten["quellen"] if not q["ok"]]
     print(f"\n{len(daten['quellen']) - len(fehler)} von {len(daten['quellen'])} Quellen ok. "

@@ -1,25 +1,72 @@
-// Liftler V1: zeigt window.LIFTLER (aus daten.js) im Holzschnitt-Design 14b.
-// Keine Bibliotheken, kein Server nötig. Fehlende Werte erscheinen als "n/a" oder "–", nie als 0.
+// Liftler V1.1: zeigt window.LIFTLER (aus daten.js) im Holzschnitt-Design.
+// Keine Bibliotheken, kein Server nötig. Fehlende Werte erscheinen als "n/a" oder "–" oder werden
+// ausgeblendet, nie als 0 oder als Beispielwert.
 (function () {
   'use strict';
   const D = window.LIFTLER;
   const TZ = 'Europe/Vienna';
-  const ALT_STUNDEN = 6; // ab so vielen Stunden seit dem Abruf wird ein Hinweis angezeigt
+  const ALT_STUNDEN = 6; // ab so vielen Stunden seit dem Abruf wird die Stand-Zeile rot
 
   const WX_TXT = { sun: 'Sunny', partly: 'Partly sunny', cloud: 'Cloudy', snow: 'Snowfall', rain: 'Rain' };
-  const LVL_TXT = { 1: 'Poor snow', 2: 'Fair snow', 3: 'Good snow' };
-  const PART_TXT = { snow: 'snow', fresh: 'fresh', sun: 'sun', wind: 'wind', slopes: 'slopes', rain: 'rain' };
+  const LVL_TXT = { 1: 'poor snow', 2: 'fair snow', 3: 'good snow' };
+  const FARBEN = [['blue', 'p-b'], ['red', 'p-r'], ['black', 'p-s']];
 
   const state = { day: null, open: null };
 
+  // ---------- Icons ----------
+  // Flocke S1 (Linie mit Ästen) als Pfad im 24er Raster
+  const FLOCKE_D = (() => {
+    const g = [];
+    for (let k = 0; k < 6; k++) {
+      const w = (k * 60 - 90) * Math.PI / 180, c = Math.cos(w), s = Math.sin(w);
+      g.push(`M12 12L${(12 + 10 * c).toFixed(2)} ${(12 + 10 * s).toFixed(2)}`);
+      [[0.55, 3.4], [0.82, 2.2]].forEach(([t, L]) => {
+        const bx = 12 + 10 * t * c, by = 12 + 10 * t * s;
+        [-1, 1].forEach((v) => {
+          const b = w + v * 42 * Math.PI / 180;
+          g.push(`M${bx.toFixed(2)} ${by.toFixed(2)}L${(bx + L * Math.cos(b)).toFixed(2)} ${(by + L * Math.sin(b)).toFixed(2)}`);
+        });
+      });
+    }
+    return g.join(' ');
+  })();
+
+  const ICON = {
+    berg: '<svg class="ico" viewBox="0 0 12 10" aria-hidden="true"><path d="M0.5 9.5 L4.5 2 L6.6 5.6 L8.2 3.6 L11.5 9.5 Z" fill="currentColor"/></svg>',
+    // N1: Neuschnee = Flocke mit feinem Pfeil dahinter
+    neu: '<svg class="ico ico-neu" viewBox="0 0 30 24" aria-hidden="true"><path d="M23.5 9v12.5M20.3 18.6l3.2 3.4 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<g transform="translate(1 1) scale(.9)"><path d="' + FLOCKE_D + '" fill="none" class="halo" stroke-width="4.2" stroke-linecap="round"/><path d="' + FLOCKE_D + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></g></svg>',
+    thermo: '<svg class="ico" viewBox="0 0 8 12" aria-hidden="true"><path d="M2.6 1.6a1.4 1.4 0 0 1 2.8 0v5.3a2.6 2.6 0 1 1-2.8 0z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="9" r="1.4" fill="currentColor"/><path d="M4 8V4" stroke="currentColor" stroke-width="1.2"/></svg>',
+    // E4: Gondel + P für die Einstiege
+    einstieg: '<svg class="ico-ein" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="5" fill="#2f6fe0"/><path d="M3 7.5L25 3.5" stroke="#fff" stroke-width="1.2"/><path d="M10 6.2v3.3" stroke="#fff" stroke-width="1.2"/><rect x="5.3" y="9.5" width="9.4" height="8.6" rx="2" fill="#fff"/><rect x="6.7" y="11.1" width="6.6" height="2.9" rx=".7" fill="#2f6fe0"/><text x="20.6" y="24.6" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">P</text></svg>'
+  };
+
+  let flockenId = 0;
+  function flocken(n, cls) {
+    if (n === null || n === undefined) return '';
+    let out = `<span class="flocken ${cls}" role="img" aria-label="${n} of 4 snowflakes">`;
+    for (let i = 0; i < 4; i++) {
+      const w = n >= i + 1 ? 1 : n >= i + 0.5 ? 0.5 : 0;
+      const id = 'fl' + (++flockenId);
+      const leer = `<path d="${FLOCKE_D}" class="leer"/>`, voll = `<path d="${FLOCKE_D}" class="voll"/>`;
+      out += '<svg viewBox="0 0 24 24" aria-hidden="true">' + (w === 1 ? voll : w === 0 ? leer :
+        `<defs><clipPath id="${id}"><rect width="12" height="24"/></clipPath></defs>${leer}<g clip-path="url(#${id})">${voll}</g>`) + '</svg>';
+    }
+    return out + '</span>';
+  }
+  // Gleiche Formel wie liftler/ansicht.py, nur falls "flakes" in alten Daten fehlt
+  const flockenWert = (x) => (x.flakes !== null && x.flakes !== undefined ? x.flakes :
+    x.score === null || x.score === undefined ? null : Math.max(0, Math.min(4, Math.round(x.score / 2.5 * 2) / 2)));
+
   // ---------- kleine Helfer ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const na = (v, f) => (v === null || v === undefined ? 'n/a' : f ? f(v) : String(v));
+  const leer = (v) => v === null || v === undefined;
+  const na = (v, f) => (leer(v) ? 'n/a' : f ? f(v) : String(v));
   const num = (n) => String(n).replace('-', '−');
   const euro = (v) => '€' + Number(v).toFixed(2);
+  const link = (href, inhalt, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" target="_blank" rel="noopener">${inhalt}</a>`;
   const datumWien = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d); // JJJJ-MM-TT
   const plusTage = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-  const wochentag = (iso, lang) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: lang ? 'long' : 'short', day: lang ? undefined : 'numeric', month: lang ? undefined : 'short', timeZone: 'UTC' });
   const uhrzeit = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
   const zeitpunkt = (iso) => new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: TZ });
 
@@ -27,129 +74,115 @@
     const heute = datumWien(new Date());
     if (iso === heute) return 'Today';
     if (iso === plusTage(heute, 1)) return 'Tomorrow';
-    return wochentag(iso, true);
+    return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
   }
 
-  // ---------- Holzschnitt-Vignette: Himmel = Wetter, Weiß = Schneelage ----------
-  function himmel(wx) {
-    switch (wx) {
-      case 'sun': return '<rect width="110" height="84" fill="#efc95a"/>' +
-        '<path d="M60 22 A22 22 0 0 1 104 22 M52 22 A30 30 0 0 1 112 22 M44 22 A38 38 0 0 1 120 22" fill="none" stroke="#f6dc8c" stroke-width="2"/>' +
-        '<circle cx="82" cy="22" r="11" fill="#d9611e"/>';
-      case 'partly': return '<rect width="110" height="84" fill="#7e1b28"/>' +
-        '<path d="M58 20 A24 24 0 0 1 106 20 M50 20 A32 32 0 0 1 114 20" fill="none" stroke="#a63239" stroke-width="2"/>' +
-        '<circle cx="82" cy="20" r="10" fill="#e8b52a"/>' +
-        '<polygon points="40,30 46,22 58,24 64,16 78,18 84,26 94,28 92,34 44,36" fill="#5f6b5c"/>';
-      case 'cloud': return '<rect width="110" height="84" fill="#5f6b5c"/>' +
-        '<polygon points="0,14 18,8 40,13 62,6 90,12 110,8 110,20 84,24 58,18 30,24 0,22" fill="#8c977f"/>' +
-        '<polygon points="10,32 34,27 60,31 88,26 110,30 110,36 70,38 30,37 10,38" fill="#7b8670"/>';
-      case 'snow': return '<rect width="110" height="84" fill="#1d2b55"/><g fill="#e7eef1">' +
-        [[12, 10, 1.6], [30, 20, 1.4], [48, 8, 1.6], [66, 18, 1.4], [84, 9, 1.6], [100, 22, 1.4], [20, 34, 1.4], [92, 36, 1.4], [56, 30, 1.2]]
-          .map((c) => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('') + '</g>';
-      case 'rain': return '<rect width="110" height="84" fill="#4c5648"/>' +
-        '<polygon points="0,12 22,6 46,11 70,5 96,10 110,7 110,18 80,22 52,16 24,21 0,19" fill="#6f7a64"/>' +
-        '<path d="M14 26l-4 9M32 30l-4 9M50 24l-4 9M68 29l-4 9M86 25l-4 9M102 31l-4 9" stroke="#1b1512" stroke-width="1.6"/>';
-      default: return '<rect width="110" height="84" fill="#d8ccb0"/>' +
-        '<path d="M8 14h30M60 22h40M20 30h26" stroke="#bfb194" stroke-width="2"/>';
-    }
-  }
-  function schnee(lvl) {
-    if (lvl === 3) return '<polygon points="46,24 58,40 53,38 50,46 44,40 38,46 34,40 40,32" fill="#e7eef1"/>' +
-      '<polygon points="72,36 84,46 78,46 74,52 70,46 66,48" fill="#e7eef1"/>' +
-      '<polygon points="18,40 24,47 19,47 16,51 13,46" fill="#e7eef1"/>' +
-      '<polygon points="-2,68 30,62 60,66 112,60 112,84 -2,84" fill="#e7eef1"/>' +
-      '<path d="M8 74h20M40 78h26M74 72h22M20 80h14" stroke="#9fbcd3" stroke-width="1.6"/>';
-    if (lvl === 2) return '<polygon points="46,24 54,35 50,34 47,39 43,34 41,36" fill="#e7eef1"/>' +
-      '<polygon points="72,36 79,42 75,42 72,45 69,42" fill="#e7eef1"/>' +
-      '<polygon points="-2,70 30,66 60,70 112,64 112,84 -2,84" fill="#7e1b28"/>' +
-      '<polygon points="-2,74 24,70 40,76 30,84 -2,84" fill="#e7eef1"/>' +
-      '<polygon points="62,78 84,72 112,76 112,84 58,84" fill="#e7eef1"/>';
-    if (lvl === 1) return '<polygon points="46,24 50,30 47,30 45,32 43,29" fill="#e7eef1"/>' +
-      '<polygon points="-2,70 30,66 60,70 112,64 112,84 -2,84" fill="#7e1b28"/>' +
-      '<path d="M10 76h18M44 80h22M80 74h20" stroke="#a63239" stroke-width="1.6"/>';
-    return '<polygon points="-2,70 30,66 60,70 112,64 112,84 -2,84" fill="#6b4a3a"/>';
-  }
-  function vignette(x) {
+  // ---------- Druck je Gebiet: Himmel = Wetter, Weiß = Schneelage (web/drucke, aus werkzeuge/drucke.py) ----------
+  function druck(a, x) {
+    const wx = x.wx === 'rain' ? 'cloud' : (x.wx || 'none');
+    const lvl = x.level || 0;
     const label = (WX_TXT[x.wx] || 'No forecast') + ', ' + (LVL_TXT[x.level] || 'snow unknown');
-    return `<svg viewBox="0 0 110 84" role="img" aria-label="${esc(label)}"><g filter="url(#rough)">` +
-      himmel(x.wx) +
-      '<polygon points="-2,70 18,40 28,50 46,24 62,46 72,36 94,56 112,46 112,84 -2,84" fill="#22408c"/>' +
-      '<polygon points="46,24 40,44 46,70 30,70 28,50" fill="#142a57"/>' +
-      '<polygon points="72,36 68,50 74,72 60,72 62,46" fill="#142a57"/>' +
-      schnee(x.level) + '</g></svg>';
+    return `<img src="drucke/${esc(a.id)}-${wx}-${lvl}.svg" alt="${esc(label)}" width="150" height="150">`;
   }
 
-  // ---------- Texte je Karte ----------
+  // ---------- Texte ----------
   function frisch(x, lang) {
-    if (x.fresh_cm === null || x.fresh_cm === undefined) return lang ? 'n/a' : '–';
+    if (leer(x.fresh_cm)) return lang ? 'n/a' : '–';
     return x.fresh_cm > 0 ? '+' + x.fresh_cm : '0';
   }
   function preisKurz(p) {
-    if (p.day !== null && p.day !== undefined) return (p.kind === 'dynamic' ? 'from ' : '') + euro(p.day);
+    if (!leer(p.day)) return (p.kind === 'dynamic' ? 'from ' : '') + euro(p.day);
     return p.kind === 'dynamic' ? 'Dynamic price' : 'Price n/a';
   }
-  function lifteKurz(a) {
-    const l = a.lifts;
-    if (!l || l.open === null || l.open === undefined) return 'Lifts n/a';
-    return 'Lifts ' + l.open + (l.total ? '/' + l.total : ' open');
+  function pistenKurz(p) {
+    if (p && !leer(p.open)) return 'Slopes ' + p.open + (p.total ? '/' + p.total : ' open');
+    if (p && !leer(p.open_km)) return p.open_km + (p.total_km ? '/' + p.total_km : '') + ' km open';
+    return 'Slopes n/a';
   }
   function pistenText(p) {
-    if (!p) return 'n/a';
-    if (p.open !== null && p.open !== undefined) return p.open + (p.total ? ' of ' + p.total : '') + ' runs';
-    if (p.open_km !== null && p.open_km !== undefined) return p.open_km + (p.total_km ? ' of ' + p.total_km : '') + ' km';
-    return 'n/a';
+    if (p && !leer(p.open)) return p.open + (p.total ? ' of ' + p.total : '') + ' runs open';
+    if (p && !leer(p.open_km)) return p.open_km + (p.total_km ? ' of ' + p.total_km : '') + ' km open';
+    return '';
+  }
+  function lifte(l) {
+    if (!l || leer(l.open)) return 'n/a';
+    return l.open + (l.total ? '/' + l.total : '') + ' open';
   }
   function standText(b) {
-    if (!b) return '';
-    const t = b.time ? uhrzeit(b.time) : '';
-    return (b.time_kind === 'reported' ? 'reported ' : 'fetched ') + t + (b.stale ? ', old' : '');
+    if (!b || !b.time) return '';
+    return (b.time_kind === 'reported' ? 'reported ' : 'fetched ') + uhrzeit(b.time) + (b.stale ? ', old' : '');
   }
 
+  // ---------- Karte ----------
   function karte(a, x) {
-    const offen = state.open === a.id;
-    const beste = x.rank === 1;
-    const temp = x.temp_max === null || x.temp_max === undefined ? 'n/a' : num(x.temp_max) + '°';
+    const L = a.links || {};
+    const held = x.rank === 1; // Nr. 1: blau, Detailansicht immer offen
+    const offen = held || state.open === a.id;
+    const temp = leer(x.temp_max) ? 'n/a' : num(x.temp_max) + '°';
     const station = x.mountain_from === 'station' ? '*' : '';
-    let html = `<article class="karte${beste ? ' beste' : ''}">` +
-      `<button type="button" aria-expanded="${offen}" data-id="${esc(a.id)}" aria-label="${esc(a.name)}, rank ${x.rank}">` +
-      `<span class="bild">${vignette(x)}<span class="rang">${x.rank}</span></span>` +
-      '<span class="text">' +
-      `<span class="kopfzeile"><span class="name">${esc(a.short)}</span><span class="wert">${x.score.toFixed(1)}</span></span>` +
+
+    const bildInhalt = druck(a, x) + `<span class="rang">${x.rank}</span>` + (L.webcam ? '<span class="cam"></span>' : '');
+    const bild = L.webcam ?
+      `<a class="bild" href="${esc(L.webcam)}" target="_blank" rel="noopener" title="Webcam${L.webcam_title ? ': ' + esc(L.webcam_title) : ''}">${bildInhalt}</a>` :
+      `<span class="bild">${bildInhalt}</span>`;
+    const name = L.website ? link(L.website, esc(a.short), 'name') : `<span class="name">${esc(a.short)}</span>`;
+
+    const kopf = `<span class="kopfzeile">${name}${flocken(flockenWert(x), held ? 'hell' : 'blau')}</span>` +
       '<span class="zahlen">' +
-      `<span><b>${na(x.mountain_cm)}${station}<small> cm</small></b><i>mountain</i></span>` +
-      `<span><b>${frisch(x)}<small> cm</small></b><i>fresh</i></span>` +
-      `<span><b>${temp}</b><i>${esc((WX_TXT[x.wx] || 'no forecast').toLowerCase())}</i></span>` +
+      `<b>${ICON.berg}${na(x.mountain_cm)}${leer(x.mountain_cm) ? '' : station + '<small> cm</small>'}</b>` +
+      `<b>${ICON.neu}${frisch(x)}${leer(x.fresh_cm) ? '' : '<small> cm</small>'}</b>` +
+      `<b>${ICON.thermo}${temp}</b>` +
       '</span>' +
-      `<span class="unter">${esc(preisKurz(x.price))} · ${esc(lifteKurz(a))}</span>` +
-      (x.alerts.length ? `<span class="warn">${esc(x.alerts.join(' · '))}</span>` : '') +
-      '</span></button>';
-    if (offen) html += details(a, x);
-    return html + '</article>';
+      `<span class="unter">${esc(preisKurz(x.price))} · ${esc(pistenKurz(a.pistes))}</span>` +
+      (x.alerts.length ? `<span class="warn">${esc(x.alerts.join(' · '))}</span>` : '');
+
+    // Nr. 1 klappt nicht zu; die übrigen Karten klappen beim Antippen auf (Links im Kopf ausgenommen).
+    const auf = held ? '' : ` role="button" tabindex="0" aria-expanded="${offen}" data-id="${esc(a.id)}"`;
+    return `<article class="karte${held ? ' held' : ''}" aria-label="${esc(a.name)}, rank ${x.rank}">` +
+      `<div class="kk"${auf}>${bild}<span class="text">${kopf}</span></div>` +
+      (offen ? details(a, x) : '') + '</article>';
   }
 
   function details(a, x) {
+    const L = a.links || {};
     const p = x.price;
-    const tal = na(x.valley_cm);
+    const pi = a.pistes || {};
     const berg = na(x.mountain_cm) + (x.mountain_from === 'station' ? '*' : '');
-    const zustand = x.slopes || 'not reported';
-    const temp = x.temp_min === null || x.temp_min === undefined ? 'n/a' : num(x.temp_min) + '° to ' + num(x.temp_max) + '°';
-    const teile = Object.entries(x.parts).map(([k, v]) =>
-      `${PART_TXT[k]} ${Math.round(v.points)}${v.max ? '/' + v.max : ''}${v.missing ? ' (n/a)' : ''}`).join(' · ');
-    const preis = p.day === null || p.day === undefined ? (p.kind === 'dynamic' ? 'dynamic' : 'n/a') :
-      (p.kind === 'dynamic' ? 'from ' : '') + euro(p.day) + ' / ' + (p.half === null || p.half === undefined ? 'n/a' : euro(p.half));
-    const links = [`<a href="${esc(a.directions)}" target="_blank" rel="noopener">Directions →</a>`];
-    if (p.url) links.push(`<a href="${esc(p.url)}" target="_blank" rel="noopener">Tickets →</a>`);
+    const temp = leer(x.temp_min) || leer(x.temp_max) ? '' : num(x.temp_min) + '° to ' + num(x.temp_max) + '°';
+    const boeen = leer(x.gusts_kmh) ? '' : 'gusts ' + x.gusts_kmh + ' km/h';
+    const preis = leer(p.day) ? (p.kind === 'dynamic' ? 'dynamic' : 'n/a') :
+      (p.kind === 'dynamic' ? 'from ' + euro(p.day) : euro(p.day) + ' / ' + na(p.half, euro));
+
+    const farben = pi.by_color ? FARBEN.filter(([f]) => pi.by_color[f] && !leer(pi.by_color[f].total))
+      .map(([f, c]) => `<span class="piste ${c}" title="${f} runs open of all">${na(pi.by_color[f].open)}<small>/${pi.by_color[f].total}</small></span>`).join('') : '';
+    const pistenZeile = farben || L.map ?
+      `<div class="d-pisten">${farben}${L.map ? link(L.map, 'open map ↗') : ''}</div>` : '';
+
+    const zeile = (k, w, z, cls) => `<div class="d-zeile${cls ? ' ' + cls : ''}"><span>${k}</span><b>${w}</b>${z ? `<em>${z}</em>` : ''}</div>`;
+    const einstiege = (L.entries || []).map((e) =>
+      link(e.maps, ICON.einstieg + esc(e.label), 'einstieg')).join('');
+    const links = [[L.webcam, 'Webcam'], [L.website, 'Website'], [p.url, 'Tickets']]
+      .filter(([u]) => u).map(([u, t]) => link(u, t + ' ↗')).join('');
+
+    const prognose = x.forecast_text ?
+      `<p class="d-prognose">${esc(x.forecast_text)}${x.weather_stale ? ' <small>(old forecast)</small>' : ''}</p>` : '';
+
     return '<div class="details">' +
-      `<div><span>Mountain / valley</span><br><b>${berg} / ${tal} cm</b></div>` +
-      `<div><span>Fresh snow</span><br><b>${frisch(x, true)} cm</b></div>` +
-      `<div><span>Slopes</span><br><b>${esc(zustand)}</b><br><span class="klein">${esc(pistenText(a.pistes))}</span></div>` +
-      `<div><span>Sun, gusts</span><br><b>${na(x.sun_h, (v) => v + ' h')}, ${na(x.gusts_kmh, (v) => v + ' km/h')}</b><br><span class="klein">${temp}, 9–16 h</span></div>` +
-      `<div><span>Day / from noon</span><br><b>${esc(preis)}</b>${p.note ? `<br><span class="klein">${esc(p.note)}</span>` : ''}</div>` +
-      `<div><span>Lifts open</span><br><b>${esc(lifteKurz(a).replace('Lifts ', ''))}</b><br><span class="klein">${esc(standText(a.lifts))}</span></div>` +
-      (a.avalanche ? `<div class="breit"><span>Avalanche danger</span><br><b>${esc(a.avalanche)}</b></div>` : '') +
-      `<div class="breit klein">Score parts: ${esc(teile)}. Snow report: ${esc(a.snow_source || 'n/a')}${a.snow_time ? ', ' + esc(zeitpunkt(a.snow_time)) : ', no time given'}${a.snow_stale ? ' (old)' : ''}.` +
-      (x.mountain_from === 'station' ? ' *From a weather station, the area reports no value.' : '') + '</div>' +
-      `<div class="breit links">${links.join('')}</div>` +
+      prognose + pistenZeile +
+      '<div class="d-grid">' +
+      zeile('Snow', `${berg} / ${na(x.valley_cm)} cm`, 'mountain / valley' + (x.mountain_from === 'station' ? ', * weather station' : '')) +
+      zeile('Fresh', frisch(x, true) + (leer(x.fresh_cm) ? '' : ' cm'), a.snow_time ? 'reported ' + esc(zeitpunkt(a.snow_time)) : '') +
+      zeile('Conditions', esc(x.slopes || 'not reported'), farben ? '' : esc(pistenText(pi))) +
+      zeile('Weather', na(x.sun_h, (v) => v + ' h sun'), [temp, boeen].filter(Boolean).join(', ')) +
+      zeile('Ticket', esc(preis), p.kind === 'dynamic' ? 'day, price varies' : leer(p.day) ? '' : 'day / from noon') +
+      zeile('Lifts', esc(lifte(a.lifts)), esc(standText(a.lifts))) +
+      (a.avalanche ? zeile('Avalanche danger', esc(a.avalanche), '', 'breit') : '') +
+      '</div>' +
+      (einstiege ? `<div class="d-ein">${einstiege}</div>` : '') +
+      (links ? `<div class="d-links">${links}</div>` : '') +
+      `<p class="d-quelle">Snow report: ${esc(a.snow_source || 'n/a')}${a.snow_stale ? ' (old)' : ''}.` +
+      (leer(x.score) ? '' : ` Score ${x.score.toFixed(1)} of 10.`) +
+      (p.note ? ' Ticket: ' + esc(p.note) + '.' : '') + '</p>' +
       '</div>';
   }
 
@@ -175,20 +208,32 @@
     const stunden = (Date.now() - new Date(D.fetched).getTime()) / 3.6e6;
     const tag = D.days.find((d) => d.date === state.day);
     const ausfall = D.sources.filter((s) => !s.ok).map((s) => s.name);
+    const alt = stunden >= ALT_STUNDEN;
     document.getElementById('fuss').innerHTML =
-      `<p${stunden >= ALT_STUNDEN ? ' class="alt"' : ''}>Data fetched ${esc(zeitpunkt(D.fetched))}${stunden >= ALT_STUNDEN ? ', ' + Math.round(stunden) + ' hours ago' : ''}.` +
-      (ausfall.length ? ` Not reached: ${esc(ausfall.join(', '))}; older values are marked.` : ' All sources reached.') + '</p>' +
-      (tag && tag.close ? '<p>The top two are within 0.3 points: a close call.</p>' : '') +
-      '<p>Each print shows the place: the sky is the weather from 9 to 16 h, the white is the snow. ' +
-      'Top right is the score from 0 to 10 (snow, fresh snow, sun, wind, open slopes; a first proposal). Tap a card for details.</p>' +
-      '<p>Sources: area snow reports, Ski Arlberg, Bregenzerwald Tourismus, avalanche.report (CC BY 4.0), Open-Meteo with GeoSphere Austria (CC BY 4.0).</p>';
+      `<p class="f-stand">Updated ${esc(zeitpunkt(D.fetched))}` +
+      (alt ? ` <b>· ${Math.round(stunden)} h old</b>` : '') +
+      (ausfall.length ? ` <b>· not reached: ${esc(ausfall.join(', '))}</b>` : ' · all sources ok') + '</p>' +
+      (tag && tag.close ? '<p class="f-knapp">Close call: the top two are within 0.3 points.</p>' : '') +
+      '<p class="f-legende">Snowflakes rate snow, fresh snow, sun, wind and open slopes, 0 to 4. ' +
+      'In each print the sky is the weather from 9 to 16 h, the white is the snow. Tap a print for the webcam.</p>' +
+      '<p class="f-quellen">Data: area snow reports, Ski Arlberg, Bregenzerwald Tourismus, avalanche.report (CC BY 4.0), ' +
+      'Open-Meteo with GeoSphere Austria (CC BY 4.0). Slope maps link to the areas and bergfex.</p>';
+  }
+
+  function umschalten(el) {
+    state.open = state.open === el.dataset.id ? null : el.dataset.id;
+    zeichnen();
   }
 
   document.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return; // Links (Webcam, Website, Karte …) öffnen nur sich selbst
     const tag = e.target.closest('[data-day]');
     if (tag) { state.day = tag.dataset.day; state.open = null; zeichnen(); return; }
-    const k = e.target.closest('button[data-id]');
-    if (k) { state.open = state.open === k.dataset.id ? null : k.dataset.id; zeichnen(); }
+    const k = e.target.closest('[data-id]');
+    if (k) umschalten(k);
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-id]')) { e.preventDefault(); umschalten(e.target); }
   });
 
   if (!D || !D.days || !D.days.length) {
