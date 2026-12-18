@@ -161,3 +161,23 @@ In `data/gebiete.json` steht je Gebiet ein Block `links`: Website, Pistenkarte, 
 - **Einstiege:** Google-Maps-Link nur mit dem Ziel als Koordinate (`maps/search/?api=1&query=Breite,Länge`). Mit dem Stationsnamen landete Google teils bei der Bergstation. Keine Startadressen, keine Fahrzeiten.
 - **Pistenkarten:** Eine aktuelle offizielle Datei gibt es nur für Golm (Folder 2026/27). Damüls, Silvretta und Lech haben auf der eigenen Website nur intermaps. **Entscheidung Rouven 17.12.2026:** Für diese drei die Kartenbilder von bergfex verlinken, nur als Link, nicht einbetten oder kopieren. Die Adressen enthalten Prüfsummen und können sich ändern. Warth bleibt leer: Es gibt nur die Ausgabe 2025/26, und alte Daten sollen nicht rein.
 - **Webcams:** Die feratel-Kameras von Ski Arlberg haben keine eigene Seite, dort führt der Link zur Webcam-Seite des Gebiets. Der Bildserver der Uga-Webcam (Damüls) hatte ein abgelaufenes Zertifikat.
+
+## Erweiterung für Design V1.1 (18.12.2026)
+
+**Pisten nach Farbe.** Offen/gesamt je blau, rot, schwarz, immer ohne Skirouten. `offen` und `gesamt` im Block `pisten` sind jetzt die Summe der drei Farben. Deshalb sind die Zahlen kleiner als vorher (Damüls 43 statt 52, Warth 37 statt 46, Golm 12 statt 17).
+
+| Gebiet | Quelle | Regel |
+|---|---|---|
+| Warth, Lech | Ski Arlberg Pistenliste | Klasse `live-info-table__difficulty--easy/medium/hard`; Typ `ski route` (Klasse `--route`) zählt nicht |
+| Damüls | Damüls-JSON | Einträge `easy-piste`, `medium-piste`, `difficult-piste2`; `piste` enthält zusätzlich die Einträge `skiroute` |
+| Silvretta | `https://www.silvretta-montafon.at/de/info-service/lift-info` | Tabellen mit Spalte "Piste", Klasse `difficulty is-easy/is-medium/is-hard`, Status `state-with-icon is-open` |
+| Golm | golm.at/de/aktuelles + feste Zuordnung | siehe unten |
+
+- **Silvretta, Skirouten:** Sie tragen ein "R" vor der Nummer (R1, R20, R1e). Sie und der Snowpark zählen nicht. "In Vorbereitung" zählt als nicht offen. Manche Nummern stehen zweimal mit verschiedener Farbe (z. B. 20a leicht und schwer, vermutlich Abschnitte). Sie werden gezählt, wie sie in der Liste stehen.
+- **Silvretta, Uhrzeit:** Die Liftinfo zeigt wie das JSON eine mitlaufende Uhrzeit (um 0:30 Uhr stand dort 0:30 Uhr). Nur die Abrufzeit verwenden.
+- **Golm:** Die Pistenliste nennt keine Farben. Zuordnung nach dem offiziellen Winterfolder 2026/27 (`https://www.golm.at/gsl/pdfs/gsl/prospekte/golm-winter.pdf`, Pistenplan Seite 2): 1, 2, 4, 5 blau; 3, 6, 7, 8, 9 rot; 10 schwarz. Die Diabolo-Piste (10) nennt golm.at/de/skifahren auch im Text "die schwarze Piste". Übungshänge Innerbach und Sücka haben keine Nummer und sind im Plan blau. Skirouten 21 bis 25 zählen nicht. Taucht eine Piste ohne Zuordnung auf, wird sie nicht gezählt und im `hinweis` genannt. Die Zuordnung steht in `liftler/quellen/golm.py` und muss bei einem neuen Folder geprüft werden.
+- Ski Arlberg: Eine Piste mit Status "Unknown" zählt in `gesamt`, aber nicht als offen.
+
+**Prognose-Satz.** Die Open-Meteo-Anfrage holt zusätzlich `daily=sunrise,sunset`, sonst unverändert (eine Anfrage für alle Gebiete). Ohne Sonnenuntergang gibt es keinen Satz. Der Liftbeginn steht in `data/gebiete.json` unter `saison.liftbeginn` mit Quelle: Damüls 9:00, Silvretta 8:30, Golm 8:15. Für Warth und Lech habe ich auf den offiziellen Seiten keine Uhrzeit gefunden (Seiten laden die Zeiten per Script), dort gilt 8:30 (`liftbeginn_offiziell: false`).
+
+**Open-Meteo, Tageslimit:** Am 17.12. um 23:43 Uhr antwortete die API aus der Cloud mit "Daily API request limit exceeded". Das Limit gilt pro IP-Adresse, die Cloud teilt sich Adressen mit anderen. Für einen automatischen Abruf von GitHub Actions kann das genauso passieren. Der Abruf behält dann den letzten Wetterwert als veraltet.

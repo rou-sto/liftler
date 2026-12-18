@@ -16,6 +16,9 @@
 | 17.12.2026 | Design 14b "Every place its print" (Holzschnitt) für V1, App auf Englisch |
 | 17.12.2026 | V1 als statische Seite, erst lokal; Hosting später mit GitHub Actions (Abruf) und Cloudflare Pages (Seite) |
 | 17.12.2026 | Abruf viermal täglich: 7:00, 12:00, 17:30, 20:00 |
+| 17.12.2026 | Hosting zunächst GitHub Pages mit öffentlichem Repository (statt Cloudflare) |
+| 17.12.2026 | Design V1.1: Flocken 0 bis 4 statt Bewertung 1 bis 10, offene Pisten statt Lifte, Pisten nach Farbe ohne Skirouten, Prognose-Satz |
+| 18.12.2026 | Abruf nur noch zweimal täglich: 7:15 und 17:15 Uhr (ersetzt viermal täglich) |
 | 17.12.2026 | Startwerte: Bewertung = Punkte/10; Schneelage gut ab 130 cm oder 15 cm neu, mittel ab 90 cm oder 5 cm. Nach ein paar Tagen prüfen |
 
 ## Offen (Rouven entscheidet)

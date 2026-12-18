@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from datetime import datetime, timedelta
 
+from .. import prognose
 from ..werte import PROGNOSE
 from ..zeit import WIEN, iso
 
@@ -13,6 +14,8 @@ GROESSEN = ["temperature_2m", "weather_code", "snowfall", "precipitation", "clou
             "sunshine_duration", "wind_speed_10m", "wind_gusts_10m"]
 SKITAG_STUNDEN = range(9, 17)  # 9:00 bis 16:00, 8 Werte
 TAGE_VORAUS = 2                 # heute, morgen und übermorgen
+TAGESWERTE = ["sunrise", "sunset"]
+LIFTBEGINN_STANDARD = "08:30"   # wenn data/gebiete.json keinen offiziellen Liftbeginn nennt
 
 
 def _url(stamm) -> str:
@@ -22,7 +25,7 @@ def _url(stamm) -> str:
     hoehe = ",".join(str(x["wetterpunkt"]["hoehe_m"]) for x in g)
     return ("https://api.open-meteo.com/v1/forecast"
             f"?latitude={lat}&longitude={lon}&elevation={hoehe}"
-            f"&hourly={','.join(GROESSEN)}&models=geosphere_seamless"
+            f"&hourly={','.join(GROESSEN)}&daily={','.join(TAGESWERTE)}&models=geosphere_seamless"
             f"&timezone=Europe/Vienna&forecast_days={TAGE_VORAUS + 1}")
 
 
@@ -57,7 +60,50 @@ def symbol(sonne_h, schnee_cm, regen_mm) -> str | None:
     return "bewölkt"
 
 
-def tag_auswerten(stunden: dict, datum, abgerufen: datetime) -> dict:
+def _liftbeginn(gebiet: dict | None) -> tuple[str, bool]:
+    """('08:15', True) wenn offiziell eingetragen, sonst (Standard, False)."""
+    zeit = ((gebiet or {}).get("saison") or {}).get("liftbeginn")
+    return (zeit, True) if zeit else (LIFTBEGINN_STANDARD, False)
+
+
+def prognose_auswerten(stunden: dict, zeiten: list[datetime], taeglich: dict | None, datum,
+                       abgerufen: datetime, gebiet: dict | None) -> dict:
+    """Prognose-Satz mit Zeitraum. Ohne Sonnenuntergang kein Satz."""
+    liftbeginn, offiziell = _liftbeginn(gebiet)
+    h, m = (int(x) for x in liftbeginn.split(":"))
+    beginn = datetime.combine(datum, datetime.min.time(), WIEN).replace(hour=h, minute=m)
+    untergang = None
+    if taeglich and "sunset" in taeglich:
+        for tag, wert in zip(taeglich.get("time", []), taeglich["sunset"]):
+            if tag == datum.isoformat() and wert:
+                untergang = datetime.fromisoformat(wert).replace(tzinfo=WIEN)
+    ergebnis = {"prognose_text": None, "prognose_von": None, "prognose_bis": None,
+                "sonnenuntergang": iso(untergang), "liftbeginn": liftbeginn,
+                "liftbeginn_offiziell": offiziell, "verlauf": []}
+    if untergang is None:
+        return ergebnis
+    abschnitte = prognose.stunden_fuer_tag(stunden, zeiten, datum, beginn, untergang, abgerufen)
+    if not abschnitte:
+        return ergebnis
+    erste = beginn.replace(hour=abschnitte[0]["stunde"], minute=0)
+    nacht_start = max(abgerufen, datetime.combine(datum - timedelta(days=1), datetime.min.time(), WIEN)
+                      .replace(hour=prognose.NACHT_AB_UHR))
+    nacht = [stunden["snowfall"][i] for i, t in enumerate(zeiten)
+             if nacht_start < t <= erste and stunden["snowfall"][i] is not None]
+    boeen = [a["boeen_kmh"] for a in abschnitte if a["boeen_kmh"] is not None]
+    ergebnis.update({
+        "prognose_text": prognose.satz(abschnitte, sum(nacht) if nacht else None,
+                                       max(boeen) if boeen else None),
+        "prognose_von": iso(erste),
+        "prognose_bis": iso(erste + timedelta(hours=len(abschnitte))),
+        "verlauf": [{"stunde": a["stunde"], "art": prognose.einstufen(a["sonne_s"], a["schnee_cm"],
+                                                                      a["regen_mm"])} for a in abschnitte],
+    })
+    return ergebnis
+
+
+def tag_auswerten(stunden: dict, datum, abgerufen: datetime, taeglich: dict | None = None,
+                  gebiet: dict | None = None) -> dict:
     zeiten = [datetime.fromisoformat(t).replace(tzinfo=WIEN) for t in stunden["time"]]
 
     def werte(groesse, auswahl):
@@ -97,6 +143,7 @@ def tag_auswerten(stunden: dict, datum, abgerufen: datetime) -> dict:
         "wind_max_kmh": r(max(wind)) if wind else None,
         "boeen_max_kmh": r(max(boeen)) if boeen else None,
         "symbol": symbol(sonne_h, schnee_cm, regen_mm),
+        **prognose_auswerten(stunden, zeiten, taeglich, datum, abgerufen, gebiet),
         "wetter_code": _haeufigster(codes),
         "wetter_codes": codes,
         "art": PROGNOSE,
@@ -123,5 +170,7 @@ def lesen(texte, stamm, abgerufen):
         fehlend = [g for g in GROESSEN if g not in stunden]
         if fehlend:
             raise ValueError(f"Größen fehlen: {fehlend}")
-        ergebnis[gebiet["id"]] = {"wetter": [tag_auswerten(stunden, d, abgerufen) for d in tage]}
+        taeglich = ort.get("daily")
+        ergebnis[gebiet["id"]] = {"wetter": [tag_auswerten(stunden, d, abgerufen, taeglich, gebiet)
+                                             for d in tage]}
     return ergebnis

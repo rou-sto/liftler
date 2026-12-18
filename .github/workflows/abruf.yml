@@ -1,0 +1,79 @@
+# Holt zweimal täglich alle Daten (python3 -m liftler), speichert data/aktuell.json und
+# web/daten.js auf main und veröffentlicht danach die Seite neu.
+# Zeiten nach Wunsch Rouven (18.12.2026): 7:15 und 17:15 Uhr Wiener Zeit.
+# GitHub startet geplante Läufe oft einige Minuten, manchmal über 30 Minuten später.
+name: Daten abrufen
+
+on:
+  schedule:
+    - cron: "15 7 * * *"
+      timezone: "Europe/Vienna"
+    - cron: "15 17 * * *"
+      timezone: "Europe/Vienna"
+  workflow_dispatch:
+
+concurrency:
+  group: abruf
+  cancel-in-progress: false
+
+jobs:
+  abruf:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Alle Quellen abrufen
+        # Rückgabe 2 heißt: einzelne Quellen ausgefallen, ihr letzter Wert bleibt als veraltet
+        # stehen. Das ist kein Fehler des Laufs. Rückgabe 1 heißt: letzter Abruf unter 1 Stunde her.
+        run: |
+          set +e
+          python -m liftler
+          code=$?
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+          exit 0
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/aktuell.json web/daten.js
+          if git diff --cached --quiet; then
+            echo "Keine neuen Daten."
+            exit 0
+          fi
+          git commit -m "Daten vom $(TZ=Europe/Vienna date '+%d.%m.%Y %H:%M')"
+          for versuch in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
+
+  seite:
+    needs: abruf
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

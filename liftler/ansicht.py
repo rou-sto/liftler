@@ -7,9 +7,13 @@ Annahmen, die Rouven am 17.12.2026 als Startwerte bestätigt hat (nach ein paar 
 - Bewertung 0 bis 10 = Punkte aus empfehlung.py geteilt durch 10
 - Schneelage für das Bild: SCHNEELAGE unten
 - Warnungen: WARN_BOEEN_KMH, WARN_LIFTE_ANTEIL
+
+Bestätigt am 17.12.2026 (Design V1.1): Flocken 0 bis 4 in halben Schritten aus der Bewertung,
+siehe flocken().
 """
 
 import json
+import math
 from datetime import datetime
 from pathlib import Path
 
@@ -47,6 +51,20 @@ def _zeit(iso_text: str | None) -> str | None:
     if not iso_text:
         return None
     return datetime.fromisoformat(iso_text).astimezone(WIEN).isoformat(timespec="minutes")
+
+
+FARBEN_EN = {"blau": "blue", "rot": "red", "schwarz": "black"}
+
+
+def flocken(score: float | None) -> float | None:
+    """Bewertung 0 bis 10 -> 0 bis 4 Flocken in halben Schritten.
+
+    Wie im Design: Math.max(0, Math.min(4, Math.round(score / 2.5 * 2) / 2)).
+    Math.round rundet .5 immer auf, Pythons round() nicht, deshalb floor(x + 0.5).
+    """
+    if score is None:
+        return None
+    return max(0.0, min(4.0, math.floor(score / 2.5 * 2 + 0.5) / 2))
 
 
 def _zustand_en(text: str | None) -> str | None:
@@ -101,8 +119,14 @@ def _preis(t: dict | None) -> dict:
 def _zaehler(b: dict | None, abgerufen: str) -> dict | None:
     if not b:
         return None
+    farben = b.get("farben")
     return {"open": b.get("offen"), "total": b.get("gesamt"), "open_km": b.get("offen_km"),
             "total_km": b.get("gesamt_km"),
+            "by_color": {FARBEN_EN[f]: {"open": w.get("offen"), "total": w.get("gesamt")}
+                         for f, w in farben.items()} if farben else None,
+            "color_source": b.get("farben_quelle"),
+            "without_ski_routes": bool(b.get("ohne_skirouten")),
+            "source": b.get("quelle"),
             "time": _zeit(b.get("gemeldet") or b.get("abgerufen") or abgerufen),
             "time_kind": "reported" if b.get("gemeldet") else "fetched",
             "stale": bool(b.get("veraltet"))}
@@ -159,9 +183,11 @@ def gebiet_tag(g: dict, eintrag: dict, tag_index: int, datum: str) -> dict:
         if t:
             teile[en] = {"points": t["punkte"], "max": t["max"], "missing": bool(t.get("fehlt"))}
 
+    score = eintrag["punkte"] / 10
     return {
         "rank": eintrag["platz"],
-        "score": round(eintrag["punkte"] / 10, 1),
+        "score": round(score, 1),
+        "flakes": flocken(score),
         "mountain_cm": berg,
         "mountain_from": berg_von,
         "valley_cm": s.get("tal_cm"),
@@ -175,6 +201,12 @@ def gebiet_tag(g: dict, eintrag: dict, tag_index: int, datum: str) -> dict:
         "gusts_kmh": _r(boeen),
         "snowfall_cm": _r((w or {}).get("schneefall_tag_cm")),
         "weather_stale": bool((w or {}).get("veraltet")),
+        "forecast_text": (w or {}).get("prognose_text"),
+        "forecast_from": _zeit((w or {}).get("prognose_von")),
+        "forecast_to": _zeit((w or {}).get("prognose_bis")),
+        "forecast_source": (w or {}).get("quelle") if (w or {}).get("prognose_text") else None,
+        "forecast_fetched": _zeit((w or {}).get("abgerufen")) if (w or {}).get("prognose_text") else None,
+        "sunset": _zeit((w or {}).get("sonnenuntergang")),
         "price": _preis(next((t for t in g.get("tickets") or [] if t.get("datum") == datum), None)),
         "alerts": warnungen,
         "parts": teile,
