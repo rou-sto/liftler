@@ -131,4 +131,4 @@ def test_echte_antwort_vom_18_dezember():
     assert saetze[("damuels-mellau-faschina", "2026-12-18")] == "Mix of sun and cloud. Gusts 52 km/h."
     golm = d["golm"]["wetter"][1]
     assert (golm["prognose_von"], golm["prognose_bis"]) == ("2026-12-19T09:00:00+01:00", "2026-12-19T16:00:00+01:00")
-    assert golm["sonnenuntergang"] == "2026-12-19T16:30:00+01:00"
+    assert golm["sonnenuntergang"] == "2026-12-19T16:32:00+01:00"   # Golm liegt weiter westlich als Warth
