@@ -11,6 +11,14 @@ Am schönsten auf dem Handy oder im schmalen Browserfenster. Die Schriften komme
 
 `python3 -m liftler --nur-seite` schreibt `web/daten.js` neu, ohne etwas abzurufen.
 
+## Automatischer Abruf
+
+`.github/workflows/abruf.yml` holt die Daten täglich um 7:15 und 17:15 Uhr Wiener Zeit (Entscheidung Rouven 18.12.2026), speichert `data/aktuell.json` und `web/daten.js` auf `main` und veröffentlicht die Seite neu. Von Hand starten: auf GitHub unter "Actions", "Daten abrufen", "Run workflow".
+
+- GitHub startet geplante Läufe oft ein paar Minuten, manchmal über 30 Minuten später.
+- Fällt eine Quelle aus, läuft der Abruf trotzdem durch, der letzte Wert bleibt als veraltet stehen.
+- Open-Meteo kann für die gemeinsam genutzten Adressen von GitHub ein Tageslimit melden. Dann bleibt das Wetter vom letzten Lauf stehen (rot markiert in der Fußzeile).
+
 ## Aufbau
 
 | Datei | Aufgabe |
@@ -35,14 +43,36 @@ Am schönsten auf dem Handy oder im schmalen Browserfenster. Die Schriften komme
 
 Ein `*` hinter der Schneehöhe heißt: Wert von einer Messstation, weil das Skigebiet keinen meldet. Fehlende Werte stehen als "n/a" oder "–" da, nie als 0.
 
+## Neue Felder für Design V1.1 (in `web/daten.js`, noch nicht angezeigt)
+
+Je Gebiet unter `pistes`:
+- `open`, `total`: offene und alle Pisten ohne Skirouten, für alle fünf Gebiete (vorher Silvretta nur km)
+- `by_color`: `{"blue": {"open", "total"}, "red": …, "black": …}`; `null`, wenn die Quelle ausfällt
+- `color_source`: nur bei Golm, Herkunft der festen Farbzuordnung
+- `without_ski_routes`, `source`, `time`, `time_kind`, `stale` wie bisher
+
+Je Gebiet und Tag unter `days[Datum]`:
+- `flakes`: 0 bis 4 in halben Schritten, `Math.max(0, Math.min(4, Math.round(score / 2.5 * 2) / 2))`
+- `forecast_text`: englischer Satz, höchstens 70 Zeichen, zum Beispiel "Partly cloudy until 2 pm, then sunny till sunset."; `null`, wenn Werte fehlen
+- `forecast_from`, `forecast_to`: ausgewerteter Zeitraum (volle Stunden von Liftbeginn bis Sonnenuntergang); `forecast_source`, `forecast_fetched`; `sunset`
+
+### Regeln für den Prognose-Satz (`liftler/prognose.py`)
+
+- Zeitraum: nur volle Stunden, die ganz zwischen Liftbeginn und Sonnenuntergang liegen (meist 9 bis 16 Uhr). Die angebrochenen Randstunden haben kurz nach Sonnenaufgang und vor Sonnenuntergang kaum Sonnenminuten und hätten fast immer "then cloudy" erzeugt.
+- Jede Stunde: Schnee ab 0,3 cm, Regen ab 0,3 mm, sonst nach Sonnenminuten: sonnig ab 45, teils bewölkt ab 15, sonst bewölkt. Sonnenminuten statt Wolkendecke wegen Hochnebel (siehe `docs/datenquellen.md`).
+- Gleiche Stunden werden zusammengefasst. Eine einzelne abweichende Stunde in der Mitte zählt zum längeren Nachbarn, am Rand nur, wenn der Nachbar mindestens 3 Stunden lang ist. Bis drei Abschnitte werden ausgeschrieben. Wechselt das Wetter sechsmal oder öfter, heißt es "Mix of sun and cloud." (oder "Snow showers on and off.", "Showers on and off.").
+- Davor "12 cm overnight.", wenn ab 17 Uhr am Vortag bis Liftbeginn mindestens 1 cm Schnee vorhergesagt ist. Danach "Gusts 52 km/h.", wenn Böen ab 35 km/h vorhergesagt sind.
+- Wird der Satz zu lang, wird zuerst der Tagesverlauf kürzer ("till sunset" und Schneemenge fallen weg), dann fallen die Böen weg, dann der Neuschnee-Vorsatz. Erst danach kommt der Sammelsatz.
+- Heute: nur die Stunden, die noch kommen.
+
 ## Startwerte (17.12.2026 von Rouven bestätigt, nach ein paar Tagen prüfen)
 
 - Bewertung 0 bis 10 = Punkte aus `liftler/empfehlung.py` geteilt durch 10
 - Schneelage gut: ab 130 cm am Berg oder ab 15 cm Neuschnee; mittel: ab 90 cm oder ab 5 cm; sonst schlecht (`SCHNEELAGE` in `liftler/ansicht.py`)
 - Warnung ab Böen 35 km/h, Lift-Hinweis unter 60 % offen
+- Prognose-Satz: Schwellen oben in `liftler/prognose.py`
 
 ## Noch nicht drin
 
-- Hosting und automatischer Abruf (geplant: GitHub Actions um 7:00, 12:00, 17:30, 20:00, Seite bei Cloudflare Pages)
 - Pistenzustand für Silvretta und Golm (die Quellen nennen keinen, es wird nichts geschätzt)
 - Skiverleih

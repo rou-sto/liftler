@@ -38,7 +38,14 @@ def test_arlberg_schnee():
 def test_arlberg_live_zukunftszeit_ist_keine_meldezeit():
     d = arlberg_live.lesen(texte(arlberg_live), STAMM, ABRUF)
     assert (d["warth-schroecken"]["lifte"]["offen"], d["warth-schroecken"]["lifte"]["gesamt"]) == (14, 15)
-    assert (d["lech-zuers"]["pisten"]["offen"], d["lech-zuers"]["pisten"]["gesamt"]) == (37, 77)
+    # Pisten ohne Skirouten: Lech 21+11+0 von 25+26+1
+    lech = d["lech-zuers"]["pisten"]
+    assert (lech["offen"], lech["gesamt"]) == (32, 52)
+    assert lech["farben"] == {"blau": {"offen": 21, "gesamt": 25}, "rot": {"offen": 11, "gesamt": 26},
+                              "schwarz": {"offen": 0, "gesamt": 1}}
+    warth = d["warth-schroecken"]["pisten"]
+    assert warth["farben"]["schwarz"] == {"offen": 3, "gesamt": 11}
+    assert (warth["offen"], warth["gesamt"]) == (23, 37)   # eine Piste mit Status "Unknown" zählt nicht als offen
     # Seite sagt "16.12.2026 16:15", abgerufen wurde um 1:45 Uhr
     assert d["lech-zuers"]["lifte"]["gemeldet"] is None
     assert "Plan-Uhrzeit" in d["lech-zuers"]["lifte"]["hinweis"]
@@ -59,6 +66,10 @@ def test_damuels():
     d = damuels.lesen(texte(damuels), STAMM, ABRUF)["damuels-mellau-faschina"]
     assert (d["lifte"]["offen"], d["lifte"]["gesamt"]) == (17, 21)
     assert (d["pisten"]["offen_km"], d["pisten"]["gesamt_km"]) == (51, 98)
+    # 52 Einträge "piste" minus 9 Skirouten
+    assert (d["pisten"]["offen"], d["pisten"]["gesamt"]) == (27, 43)
+    assert d["pisten"]["farben"] == {"blau": {"offen": 13, "gesamt": 19}, "rot": {"offen": 13, "gesamt": 20},
+                                     "schwarz": {"offen": 1, "gesamt": 4}}
     assert d["lifte"]["gemeldet"] == "2026-12-15T17:00:37+01:00"
 
 
@@ -67,6 +78,28 @@ def test_silvretta_ohne_meldezeit():
     assert (d["schnee"]["berg_cm"], d["schnee"]["tal_cm"]) == (115, 10)
     assert d["schnee"]["gemeldet"] is None
     assert d["lifte"]["offen"] == 16 and d["pisten"]["offen_km"] == 69
+    # Liftinfo vom 18.12.2026 0:30 Uhr: ohne Skirouten (R…) und Snowpark
+    p = d["pisten"]
+    assert p["farben"]["blau"]["gesamt"] + p["farben"]["rot"]["gesamt"] + p["farben"]["schwarz"]["gesamt"] \
+        == p["gesamt"] == 70   # 95 Zeilen minus 24 Skirouten minus Snowpark
+    assert p["url"].endswith("/lift-info") and p["gemeldet"] is None
+
+
+def test_silvretta_nur_json():
+    t = texte(silvretta)
+    del t["silvretta_liftinfo.html"]          # Liftinfo ausgefallen: Kilometer bleiben
+    d = silvretta.lesen(t, STAMM, ABRUF)["silvretta-montafon"]
+    assert d["pisten"]["offen_km"] == 69 and d["pisten"]["offen"] is None and "farben" not in d["pisten"]
+
+
+def test_silvretta_skirouten_zaehlen_nicht():
+    html = """<table class="table--facilities"><thead><tr><th>Piste</th></tr></thead><tbody>
+    <tr><td>R20</td><td><span class="difficulty is-hard"></span></td><td><span class="state-with-icon is-open"></span></td></tr>
+    <tr><td>Snowpark</td><td><span class="difficulty is-easy"></span></td><td><span class="state-with-icon is-open"></span></td></tr>
+    <tr><td>20a</td><td><span class="difficulty is-easy"></span></td><td><span class="state-with-icon is-open"></span></td></tr>
+    <tr><td>21</td><td><span class="difficulty is-medium"></span></td><td><span class="state-with-icon is-in-preparation"></span></td></tr>
+    </tbody></table>"""
+    assert silvretta.pisten_nach_farbe(html) == [("blau", True), ("rot", False)]
 
 
 def test_golm():
@@ -74,7 +107,11 @@ def test_golm():
     assert (d["schnee"]["berg_cm"], d["schnee"]["tal_cm"]) == (70, 10)
     assert d["schnee"]["neuschnee_cm"] is None           # letzter Schneefall 12.12.
     assert (d["lifte"]["offen"], d["lifte"]["gesamt"]) == (9, 9)
-    assert (d["pisten"]["offen"], d["pisten"]["gesamt"]) == (8, 17)
+    # 10 Pisten + 2 Übungshänge, ohne die 5 Skirouten
+    assert (d["pisten"]["offen"], d["pisten"]["gesamt"]) == (8, 12)
+    assert d["pisten"]["farben"] == {"blau": {"offen": 5, "gesamt": 6}, "rot": {"offen": 3, "gesamt": 5},
+                                     "schwarz": {"offen": 0, "gesamt": 1}}
+    assert "golm-winter.pdf" in d["pisten"]["farben_quelle"]
 
 
 def test_stationen_nach_name_und_sensorausfall():

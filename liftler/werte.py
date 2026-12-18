@@ -111,6 +111,39 @@ def zaehler_block(*, offen, gesamt, quelle, url, gemeldet: datetime | None, abge
     return block
 
 
+FARBEN = ("blau", "rot", "schwarz")
+
+
+def farben_zaehlen(eintraege) -> dict:
+    """[(farbe, offen?), ...] -> {"blau": {"offen": n, "gesamt": n}, "rot": ..., "schwarz": ...}.
+
+    Farben, die die Quelle gar nicht nennt, bleiben mit 0 von 0 stehen: das Gebiet hat dann
+    keine Piste dieser Farbe in der Liste. Fehlt die ganze Liste, gibt es keinen Block (None).
+    """
+    zaehler = {f: {"offen": 0, "gesamt": 0} for f in FARBEN}
+    for farbe, offen in eintraege:
+        zaehler[farbe]["gesamt"] += 1
+        if offen:
+            zaehler[farbe]["offen"] += 1
+    return zaehler
+
+
+def pisten_block(farben: dict, *, quelle, url, gemeldet: datetime | None, abgerufen: datetime,
+                 offen_km=None, gesamt_km=None, hinweis: str | None = None,
+                 farben_quelle: str | None = None) -> dict:
+    """Pisten-Block mit offen/gesamt als Summe der drei Farben (ohne Skirouten)."""
+    block = zaehler_block(
+        offen=sum(f["offen"] for f in farben.values()),
+        gesamt=sum(f["gesamt"] for f in farben.values()),
+        quelle=quelle, url=url, gemeldet=gemeldet, abgerufen=abgerufen,
+        offen_km=offen_km, gesamt_km=gesamt_km, hinweis=hinweis)
+    block["farben"] = farben
+    block["ohne_skirouten"] = True
+    if farben_quelle:
+        block["farben_quelle"] = farben_quelle
+    return block
+
+
 def meldezeit_pruefen(gemeldet: datetime | None, abgerufen: datetime) -> tuple[datetime | None, str | None]:
     """Eine Meldezeit in der Zukunft ist keine echte Meldezeit."""
     if gemeldet and gemeldet > abgerufen:
