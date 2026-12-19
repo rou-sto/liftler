@@ -1,18 +1,18 @@
 // Erzeugt von python3 -m liftler aus data/aktuell.json. Nicht von Hand ändern.
 window.LIFTLER = {
- "fetched": "2026-12-18T21:29+01:00",
+ "fetched": "2026-12-19T13:18+01:00",
  "days": [
-  {
-   "date": "2026-12-18",
-   "close": false
-  },
   {
    "date": "2026-12-19",
    "close": false
   },
   {
    "date": "2026-12-20",
-   "close": true
+   "close": false
+  },
+  {
+   "date": "2026-12-21",
+   "close": false
   }
  ],
  "areas": [
@@ -48,7 +48,7 @@ window.LIFTLER = {
    "snow_time": null,
    "snow_stale": false,
    "lifts": {
-    "open": 15,
+    "open": 14,
     "total": 15,
     "open_km": null,
     "total_km": null,
@@ -56,8 +56,8 @@ window.LIFTLER = {
     "color_source": null,
     "without_ski_routes": false,
     "source": "Ski Arlberg",
-    "time": "2026-12-18T16:15+01:00",
-    "time_kind": "reported",
+    "time": "2026-12-19T13:18+01:00",
+    "time_kind": "fetched",
     "stale": false
    },
    "pistes": {
@@ -82,95 +82,34 @@ window.LIFTLER = {
     "color_source": null,
     "without_ski_routes": true,
     "source": "Ski Arlberg",
-    "time": "2026-12-18T16:30+01:00",
-    "time_kind": "reported",
+    "time": "2026-12-19T13:18+01:00",
+    "time_kind": "fetched",
     "stale": false
    },
    "avalanche": "2 all elevations",
    "days": {
-    "2026-12-18": {
+    "2026-12-19": {
      "rank": 2,
-     "score": 4.9,
+     "score": 4.4,
      "flakes": 2.0,
      "mountain_cm": 100,
      "mountain_from": "reported",
      "valley_cm": 80,
      "fresh_cm": 0,
      "level": 2,
-     "slopes": "powder",
-     "wx": "partly",
-     "temp_max": 6,
-     "temp_min": 0,
-     "sun_h": 3.2,
-     "gusts_kmh": 40,
-     "snowfall_cm": 0,
-     "weather_stale": false,
-     "forecast_text": null,
-     "forecast_from": null,
-     "forecast_to": null,
-     "forecast_source": null,
-     "forecast_fetched": null,
-     "sunset": "2026-12-18T16:30+01:00",
-     "price": {
-      "day": 79.5,
-      "half": 61.0,
-      "kind": "fixed",
-      "note": "before main season, a lower price is possible (not confirmed)",
-      "url": "https://www.skiarlberg.at/de/warth-schroecken/tickets-saisonzeiten/preise-tickets-winter"
-     },
-     "alerts": [
-      "Gusts 40 km/h"
-     ],
-     "parts": {
-      "snow": {
-       "points": 20.0,
-       "max": 30,
-       "missing": false
-      },
-      "fresh": {
-       "points": 0.0,
-       "max": 25,
-       "missing": false
-      },
-      "sun": {
-       "points": 8.0,
-       "max": 20,
-       "missing": false
-      },
-      "wind": {
-       "points": 10,
-       "max": 10,
-       "missing": false
-      },
-      "slopes": {
-       "points": 10.9,
-       "max": 15,
-       "missing": false
-      }
-     }
-    },
-    "2026-12-19": {
-     "rank": 3,
-     "score": 4.2,
-     "flakes": 1.5,
-     "mountain_cm": 100,
-     "mountain_from": "reported",
-     "valley_cm": 80,
-     "fresh_cm": 0,
-     "level": 2,
-     "slopes": "powder",
+     "slopes": "grippy",
      "wx": "cloud",
      "temp_max": 3,
      "temp_min": -2,
-     "sun_h": 0.5,
-     "gusts_kmh": 32,
+     "sun_h": 1.2,
+     "gusts_kmh": 33,
      "snowfall_cm": 0,
      "weather_stale": false,
-     "forecast_text": "Cloudy all day.",
-     "forecast_from": "2026-12-19T09:00+01:00",
+     "forecast_text": "Cloudy until 2 pm, then partly cloudy till sunset.",
+     "forecast_from": "2026-12-19T13:00+01:00",
      "forecast_to": "2026-12-19T16:00+01:00",
      "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-     "forecast_fetched": "2026-12-18T21:29+01:00",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
      "sunset": "2026-12-19T16:30+01:00",
      "price": {
       "day": 79.5,
@@ -192,7 +131,7 @@ window.LIFTLER = {
        "missing": false
       },
       "sun": {
-       "points": 1.2,
+       "points": 3.0,
        "max": 20,
        "missing": false
       },
@@ -210,26 +149,26 @@ window.LIFTLER = {
     },
     "2026-12-20": {
      "rank": 2,
-     "score": 4.8,
+     "score": 4.9,
      "flakes": 2.0,
      "mountain_cm": 100,
      "mountain_from": "reported",
      "valley_cm": 80,
-     "fresh_cm": 1,
+     "fresh_cm": 0,
      "level": 2,
-     "slopes": "powder",
+     "slopes": "grippy",
      "wx": "partly",
-     "temp_max": 4,
+     "temp_max": 2,
      "temp_min": 0,
-     "sun_h": 2.6,
-     "gusts_kmh": 19,
+     "sun_h": 3.1,
+     "gusts_kmh": 21,
      "snowfall_cm": 0,
      "weather_stale": false,
      "forecast_text": "Cloudy until 1 pm, sunny until 3 pm, then partly cloudy.",
      "forecast_from": "2026-12-20T09:00+01:00",
      "forecast_to": "2026-12-20T16:00+01:00",
      "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-     "forecast_fetched": "2026-12-18T21:29+01:00",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
      "sunset": "2026-12-20T16:31+01:00",
      "price": {
       "day": 79.5,
@@ -246,12 +185,71 @@ window.LIFTLER = {
        "missing": false
       },
       "fresh": {
-       "points": 0.8,
+       "points": 0.1,
        "max": 25,
        "missing": false
       },
       "sun": {
-       "points": 6.5,
+       "points": 7.8,
+       "max": 20,
+       "missing": false
+      },
+      "wind": {
+       "points": 10,
+       "max": 10,
+       "missing": false
+      },
+      "slopes": {
+       "points": 10.9,
+       "max": 15,
+       "missing": false
+      }
+     }
+    },
+    "2026-12-21": {
+     "rank": 3,
+     "score": 4.4,
+     "flakes": 2.0,
+     "mountain_cm": 100,
+     "mountain_from": "reported",
+     "valley_cm": 80,
+     "fresh_cm": 2,
+     "level": 2,
+     "slopes": "grippy",
+     "wx": "snow",
+     "temp_max": -3,
+     "temp_min": -4,
+     "sun_h": 0.0,
+     "gusts_kmh": 23,
+     "snowfall_cm": 3,
+     "weather_stale": false,
+     "forecast_text": "3 cm overnight. Snow (2 cm) until 1 pm, then cloudy till sunset.",
+     "forecast_from": "2026-12-21T09:00+01:00",
+     "forecast_to": "2026-12-21T16:00+01:00",
+     "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
+     "sunset": "2026-12-21T16:31+01:00",
+     "price": {
+      "day": 79.5,
+      "half": 61.0,
+      "kind": "fixed",
+      "note": null,
+      "url": "https://www.skiarlberg.at/de/warth-schroecken/tickets-saisonzeiten/preise-tickets-winter"
+     },
+     "alerts": [],
+     "parts": {
+      "snow": {
+       "points": 20.0,
+       "max": 30,
+       "missing": false
+      },
+      "fresh": {
+       "points": 3.1,
+       "max": 25,
+       "missing": false
+      },
+      "sun": {
+       "points": 0.0,
        "max": 20,
        "missing": false
       },
@@ -298,10 +296,10 @@ window.LIFTLER = {
     ]
    },
    "snow_source": "Bregenzerwald Tourismus",
-   "snow_time": "2026-12-18T17:03+01:00",
+   "snow_time": "2026-12-19T11:06+01:00",
    "snow_stale": false,
    "lifts": {
-    "open": 16,
+    "open": 17,
     "total": 21,
     "open_km": null,
     "total_km": null,
@@ -309,18 +307,18 @@ window.LIFTLER = {
     "color_source": null,
     "without_ski_routes": false,
     "source": "Damüls-Mellau",
-    "time": "2026-12-18T17:01+01:00",
+    "time": "2026-12-19T11:15+01:00",
     "time_kind": "reported",
     "stale": false
    },
    "pistes": {
-    "open": 32,
+    "open": 33,
     "total": 43,
-    "open_km": 69,
+    "open_km": 71,
     "total_km": 98,
     "by_color": {
      "blue": {
-      "open": 15,
+      "open": 16,
       "total": 19
      },
      "red": {
@@ -335,76 +333,15 @@ window.LIFTLER = {
     "color_source": null,
     "without_ski_routes": true,
     "source": "Damüls-Mellau",
-    "time": "2026-12-18T17:01+01:00",
+    "time": "2026-12-19T11:15+01:00",
     "time_kind": "reported",
     "stale": false
    },
    "avalanche": "2 all elevations",
    "days": {
-    "2026-12-18": {
-     "rank": 3,
-     "score": 4.3,
-     "flakes": 1.5,
-     "mountain_cm": 80,
-     "mountain_from": "reported",
-     "valley_cm": 50,
-     "fresh_cm": 0,
-     "level": 1,
-     "slopes": "grippy",
-     "wx": "partly",
-     "temp_max": 5,
-     "temp_min": 1,
-     "sun_h": 4.5,
-     "gusts_kmh": 59,
-     "snowfall_cm": 0,
-     "weather_stale": false,
-     "forecast_text": null,
-     "forecast_from": null,
-     "forecast_to": null,
-     "forecast_source": null,
-     "forecast_fetched": null,
-     "sunset": "2026-12-18T16:31+01:00",
-     "price": {
-      "day": 75.5,
-      "half": 58.0,
-      "kind": "fixed",
-      "note": null,
-      "url": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html"
-     },
-     "alerts": [
-      "Gusts 59 km/h"
-     ],
-     "parts": {
-      "snow": {
-       "points": 16.0,
-       "max": 30,
-       "missing": false
-      },
-      "fresh": {
-       "points": 0.0,
-       "max": 25,
-       "missing": false
-      },
-      "sun": {
-       "points": 11.2,
-       "max": 20,
-       "missing": false
-      },
-      "wind": {
-       "points": 5.0,
-       "max": 10,
-       "missing": false
-      },
-      "slopes": {
-       "points": 11.2,
-       "max": 15,
-       "missing": false
-      }
-     }
-    },
     "2026-12-19": {
      "rank": 4,
-     "score": 3.9,
+     "score": 3.8,
      "flakes": 1.5,
      "mountain_cm": 80,
      "mountain_from": "reported",
@@ -415,15 +352,15 @@ window.LIFTLER = {
      "wx": "partly",
      "temp_max": 2,
      "temp_min": 0,
-     "sun_h": 2.6,
-     "gusts_kmh": 48,
-     "snowfall_cm": 0,
+     "sun_h": 2.2,
+     "gusts_kmh": 45,
+     "snowfall_cm": 1,
      "weather_stale": false,
-     "forecast_text": "Cloudy until noon, then partly cloudy till sunset. Gusts 48 km/h.",
-     "forecast_from": "2026-12-19T09:00+01:00",
+     "forecast_text": "Partly cloudy until 2 pm, then sunny till sunset. Gusts 42 km/h.",
+     "forecast_from": "2026-12-19T13:00+01:00",
      "forecast_to": "2026-12-19T16:00+01:00",
      "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-     "forecast_fetched": "2026-12-18T21:29+01:00",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
      "sunset": "2026-12-19T16:31+01:00",
      "price": {
       "day": 75.5,
@@ -433,7 +370,7 @@ window.LIFTLER = {
       "url": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html"
      },
      "alerts": [
-      "Gusts 48 km/h"
+      "Gusts 45 km/h"
      ],
      "parts": {
       "snow": {
@@ -447,7 +384,7 @@ window.LIFTLER = {
        "missing": false
       },
       "sun": {
-       "points": 6.5,
+       "points": 5.5,
        "max": 20,
        "missing": false
       },
@@ -457,34 +394,34 @@ window.LIFTLER = {
        "missing": false
       },
       "slopes": {
-       "points": 11.2,
+       "points": 11.5,
        "max": 15,
        "missing": false
       }
      }
     },
     "2026-12-20": {
-     "rank": 4,
-     "score": 3.9,
+     "rank": 5,
+     "score": 3.8,
      "flakes": 1.5,
      "mountain_cm": 80,
      "mountain_from": "reported",
      "valley_cm": 50,
-     "fresh_cm": 2,
+     "fresh_cm": 1,
      "level": 1,
      "slopes": "grippy",
-     "wx": "rain",
+     "wx": "snow",
      "temp_max": 2,
      "temp_min": -1,
-     "sun_h": 3.6,
-     "gusts_kmh": 24,
+     "sun_h": 3.8,
+     "gusts_kmh": 21,
      "snowfall_cm": 1,
      "weather_stale": false,
-     "forecast_text": "3 cm overnight. Snow until 10 am, cloudy until noon, then sunny.",
+     "forecast_text": "2 cm overnight. Snow until 11 am, then sunny till sunset.",
      "forecast_from": "2026-12-20T09:00+01:00",
      "forecast_to": "2026-12-20T16:00+01:00",
      "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-     "forecast_fetched": "2026-12-18T21:29+01:00",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
      "sunset": "2026-12-20T16:32+01:00",
      "price": {
       "day": 75.5,
@@ -503,12 +440,12 @@ window.LIFTLER = {
        "missing": false
       },
       "fresh": {
-       "points": 2.9,
+       "points": 1.5,
        "max": 25,
        "missing": false
       },
       "sun": {
-       "points": 9.0,
+       "points": 9.5,
        "max": 20,
        "missing": false
       },
@@ -518,13 +455,72 @@ window.LIFTLER = {
        "missing": false
       },
       "slopes": {
-       "points": 11.2,
+       "points": 11.5,
        "max": 15,
        "missing": false
       },
       "rain": {
        "points": -10,
        "max": 0,
+       "missing": false
+      }
+     }
+    },
+    "2026-12-21": {
+     "rank": 4,
+     "score": 4.4,
+     "flakes": 2.0,
+     "mountain_cm": 80,
+     "mountain_from": "reported",
+     "valley_cm": 50,
+     "fresh_cm": 5,
+     "level": 2,
+     "slopes": "grippy",
+     "wx": "snow",
+     "temp_max": -3,
+     "temp_min": -4,
+     "sun_h": 0.0,
+     "gusts_kmh": 29,
+     "snowfall_cm": 2,
+     "weather_stale": false,
+     "forecast_text": "4 cm overnight. Cloudy all day.",
+     "forecast_from": "2026-12-21T09:00+01:00",
+     "forecast_to": "2026-12-21T16:00+01:00",
+     "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
+     "sunset": "2026-12-21T16:32+01:00",
+     "price": {
+      "day": 75.5,
+      "half": 58.0,
+      "kind": "fixed",
+      "note": null,
+      "url": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html"
+     },
+     "alerts": [],
+     "parts": {
+      "snow": {
+       "points": 16.0,
+       "max": 30,
+       "missing": false
+      },
+      "fresh": {
+       "points": 6.8,
+       "max": 25,
+       "missing": false
+      },
+      "sun": {
+       "points": 0.0,
+       "max": 20,
+       "missing": false
+      },
+      "wind": {
+       "points": 10,
+       "max": 10,
+       "missing": false
+      },
+      "slopes": {
+       "points": 11.5,
+       "max": 15,
        "missing": false
       }
      }
@@ -563,7 +559,7 @@ window.LIFTLER = {
    "snow_time": null,
    "snow_stale": false,
    "lifts": {
-    "open": 28,
+    "open": 29,
     "total": null,
     "open_km": null,
     "total_km": null,
@@ -571,22 +567,22 @@ window.LIFTLER = {
     "color_source": null,
     "without_ski_routes": false,
     "source": "Silvretta Montafon",
-    "time": "2026-12-18T21:29+01:00",
+    "time": "2026-12-19T13:18+01:00",
     "time_kind": "fetched",
     "stale": false
    },
    "pistes": {
-    "open": 42,
+    "open": 48,
     "total": 70,
-    "open_km": 83,
+    "open_km": 91,
     "total_km": null,
     "by_color": {
      "blue": {
-      "open": 20,
+      "open": 23,
       "total": 30
      },
      "red": {
-      "open": 13,
+      "open": 16,
       "total": 24
      },
      "black": {
@@ -597,78 +593,17 @@ window.LIFTLER = {
     "color_source": null,
     "without_ski_routes": true,
     "source": "Silvretta Montafon",
-    "time": "2026-12-18T21:29+01:00",
+    "time": "2026-12-19T13:18+01:00",
     "time_kind": "fetched",
     "stale": false
    },
    "avalanche": "2 below 2200 m · 3 above 2200 m",
    "days": {
-    "2026-12-18": {
-     "rank": 4,
-     "score": 4.2,
-     "flakes": 1.5,
-     "mountain_cm": 105,
-     "mountain_from": "reported",
-     "valley_cm": 10,
-     "fresh_cm": 0,
-     "level": 2,
-     "slopes": null,
-     "wx": "partly",
-     "temp_max": 3,
-     "temp_min": 2,
-     "sun_h": 5.0,
-     "gusts_kmh": 68,
-     "snowfall_cm": 0,
-     "weather_stale": false,
-     "forecast_text": null,
-     "forecast_from": null,
-     "forecast_to": null,
-     "forecast_source": null,
-     "forecast_fetched": null,
-     "sunset": "2026-12-18T16:32+01:00",
-     "price": {
-      "day": null,
-      "half": null,
-      "kind": "dynamic",
-      "note": "dynamic price, check the shop",
-      "url": "https://www.silvretta-montafon.at/de/shop/tickets"
-     },
-     "alerts": [
-      "Gusts 68 km/h"
-     ],
-     "parts": {
-      "snow": {
-       "points": 21.0,
-       "max": 30,
-       "missing": false
-      },
-      "fresh": {
-       "points": 0.0,
-       "max": 25,
-       "missing": false
-      },
-      "sun": {
-       "points": 12.5,
-       "max": 20,
-       "missing": false
-      },
-      "wind": {
-       "points": 0,
-       "max": 10,
-       "missing": false
-      },
-      "slopes": {
-       "points": 9.0,
-       "max": 15,
-       "missing": false
-      }
-     }
-    },
     "2026-12-19": {
-     "rank": 2,
-     "score": 4.3,
-     "flakes": 1.5,
-     "mountain_cm": 105,
+     "rank": 3,
+     "score": 4.4,
+     "flakes": 2.0,
+     "mountain_cm": 100,
      "mountain_from": "reported",
      "valley_cm": 10,
      "fresh_cm": 0,
@@ -677,15 +612,15 @@ window.LIFTLER = {
      "wx": "cloud",
      "temp_max": 2,
      "temp_min": 1,
-     "sun_h": 1.2,
-     "gusts_kmh": 31,
+     "sun_h": 1.6,
+     "gusts_kmh": 30,
      "snowfall_cm": 0,
      "weather_stale": false,
-     "forecast_text": "Cloudy all day.",
-     "forecast_from": "2026-12-19T09:00+01:00",
+     "forecast_text": "Partly cloudy until 3 pm, then cloudy till sunset.",
+     "forecast_from": "2026-12-19T13:00+01:00",
      "forecast_to": "2026-12-19T16:00+01:00",
      "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-     "forecast_fetched": "2026-12-18T21:29+01:00",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
      "sunset": "2026-12-19T16:32+01:00",
      "price": {
       "day": null,
@@ -697,7 +632,7 @@ window.LIFTLER = {
      "alerts": [],
      "parts": {
       "snow": {
-       "points": 21.0,
+       "points": 20.0,
        "max": 30,
        "missing": false
       },
@@ -707,7 +642,7 @@ window.LIFTLER = {
        "missing": false
       },
       "sun": {
-       "points": 3.0,
+       "points": 4.0,
        "max": 20,
        "missing": false
       },
@@ -717,7 +652,7 @@ window.LIFTLER = {
        "missing": false
       },
       "slopes": {
-       "points": 9.0,
+       "points": 10.3,
        "max": 15,
        "missing": false
       }
@@ -725,26 +660,26 @@ window.LIFTLER = {
     },
     "2026-12-20": {
      "rank": 3,
-     "score": 4.4,
+     "score": 4.5,
      "flakes": 2.0,
-     "mountain_cm": 105,
+     "mountain_cm": 100,
      "mountain_from": "reported",
      "valley_cm": 10,
      "fresh_cm": 0,
      "level": 2,
      "slopes": null,
      "wx": "partly",
-     "temp_max": 3,
+     "temp_max": 2,
      "temp_min": 1,
-     "sun_h": 3.7,
-     "gusts_kmh": 44,
+     "sun_h": 4.0,
+     "gusts_kmh": 43,
      "snowfall_cm": 0,
      "weather_stale": false,
-     "forecast_text": "Cloudy until 11 am, then sunny till sunset. Gusts 44 km/h.",
+     "forecast_text": "Partly cloudy until 1 pm, sunny until 3 pm, then cloudy.",
      "forecast_from": "2026-12-20T09:00+01:00",
      "forecast_to": "2026-12-20T16:00+01:00",
      "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-     "forecast_fetched": "2026-12-18T21:29+01:00",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
      "sunset": "2026-12-20T16:33+01:00",
      "price": {
       "day": null,
@@ -754,21 +689,21 @@ window.LIFTLER = {
       "url": "https://www.silvretta-montafon.at/de/shop/tickets"
      },
      "alerts": [
-      "Gusts 44 km/h"
+      "Gusts 43 km/h"
      ],
      "parts": {
       "snow": {
-       "points": 21.0,
+       "points": 20.0,
        "max": 30,
        "missing": false
       },
       "fresh": {
-       "points": 0.2,
+       "points": 0.1,
        "max": 25,
        "missing": false
       },
       "sun": {
-       "points": 9.2,
+       "points": 10.0,
        "max": 20,
        "missing": false
       },
@@ -778,7 +713,66 @@ window.LIFTLER = {
        "missing": false
       },
       "slopes": {
-       "points": 9.0,
+       "points": 10.3,
+       "max": 15,
+       "missing": false
+      }
+     }
+    },
+    "2026-12-21": {
+     "rank": 2,
+     "score": 4.5,
+     "flakes": 2.0,
+     "mountain_cm": 100,
+     "mountain_from": "reported",
+     "valley_cm": 10,
+     "fresh_cm": 4,
+     "level": 2,
+     "slopes": null,
+     "wx": "snow",
+     "temp_max": -4,
+     "temp_min": -5,
+     "sun_h": 0.0,
+     "gusts_kmh": 20,
+     "snowfall_cm": 4,
+     "weather_stale": false,
+     "forecast_text": "5 cm overnight. Snow (3 cm) until 2 pm, then cloudy till sunset.",
+     "forecast_from": "2026-12-21T09:00+01:00",
+     "forecast_to": "2026-12-21T16:00+01:00",
+     "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
+     "sunset": "2026-12-21T16:33+01:00",
+     "price": {
+      "day": null,
+      "half": null,
+      "kind": "dynamic",
+      "note": "dynamic price, check the shop",
+      "url": "https://www.silvretta-montafon.at/de/shop/tickets"
+     },
+     "alerts": [],
+     "parts": {
+      "snow": {
+       "points": 20.0,
+       "max": 30,
+       "missing": false
+      },
+      "fresh": {
+       "points": 4.9,
+       "max": 25,
+       "missing": false
+      },
+      "sun": {
+       "points": 0.0,
+       "max": 20,
+       "missing": false
+      },
+      "wind": {
+       "points": 10,
+       "max": 10,
+       "missing": false
+      },
+      "slopes": {
+       "points": 10.3,
        "max": 15,
        "missing": false
       }
@@ -821,12 +815,12 @@ window.LIFTLER = {
     "color_source": null,
     "without_ski_routes": false,
     "source": "Golm",
-    "time": "2026-12-18T21:29+01:00",
+    "time": "2026-12-19T13:18+01:00",
     "time_kind": "fetched",
     "stale": false
    },
    "pistes": {
-    "open": 5,
+    "open": 7,
     "total": 12,
     "open_km": null,
     "total_km": null,
@@ -836,7 +830,7 @@ window.LIFTLER = {
       "total": 6
      },
      "red": {
-      "open": 1,
+      "open": 3,
       "total": 5
      },
      "black": {
@@ -847,76 +841,15 @@ window.LIFTLER = {
     "color_source": "feste Zuordnung nach Winterfolder Golm 2026/27, Seite 2: https://www.golm.at/gsl/pdfs/gsl/prospekte/golm-winter.pdf",
     "without_ski_routes": true,
     "source": "Golm",
-    "time": "2026-12-18T21:29+01:00",
+    "time": "2026-12-19T13:18+01:00",
     "time_kind": "fetched",
     "stale": false
    },
    "avalanche": "2 below 2200 m · 3 above 2200 m",
    "days": {
-    "2026-12-18": {
-     "rank": 5,
-     "score": 3.2,
-     "flakes": 1.5,
-     "mountain_cm": 70,
-     "mountain_from": "reported",
-     "valley_cm": 10,
-     "fresh_cm": 0,
-     "level": 1,
-     "slopes": null,
-     "wx": "partly",
-     "temp_max": 4,
-     "temp_min": 1,
-     "sun_h": 4.9,
-     "gusts_kmh": 68,
-     "snowfall_cm": 0,
-     "weather_stale": false,
-     "forecast_text": null,
-     "forecast_from": null,
-     "forecast_to": null,
-     "forecast_source": null,
-     "forecast_fetched": null,
-     "sunset": "2026-12-18T16:32+01:00",
-     "price": {
-      "day": null,
-      "half": null,
-      "kind": "dynamic",
-      "note": "dynamic price, check the shop",
-      "url": "https://shop.gsl-tourismus.at/erlebnisberg-golm"
-     },
-     "alerts": [
-      "Gusts 68 km/h"
-     ],
-     "parts": {
-      "snow": {
-       "points": 14.0,
-       "max": 30,
-       "missing": false
-      },
-      "fresh": {
-       "points": 0.0,
-       "max": 25,
-       "missing": false
-      },
-      "sun": {
-       "points": 12.2,
-       "max": 20,
-       "missing": false
-      },
-      "wind": {
-       "points": 0,
-       "max": 10,
-       "missing": false
-      },
-      "slopes": {
-       "points": 6.2,
-       "max": 15,
-       "missing": false
-      }
-     }
-    },
     "2026-12-19": {
      "rank": 5,
-     "score": 2.0,
+     "score": 2.7,
      "flakes": 1.0,
      "mountain_cm": 70,
      "mountain_from": "reported",
@@ -927,15 +860,15 @@ window.LIFTLER = {
      "wx": "cloud",
      "temp_max": 0,
      "temp_min": -1,
-     "sun_h": 0.0,
-     "gusts_kmh": 74,
-     "snowfall_cm": 0,
+     "sun_h": 1.6,
+     "gusts_kmh": 83,
+     "snowfall_cm": 1,
      "weather_stale": false,
-     "forecast_text": "Cloudy all day. Gusts 74 km/h.",
-     "forecast_from": "2026-12-19T09:00+01:00",
+     "forecast_text": "Cloudy until 3 pm, then partly cloudy till sunset. Gusts 73 km/h.",
+     "forecast_from": "2026-12-19T13:00+01:00",
      "forecast_to": "2026-12-19T16:00+01:00",
      "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-     "forecast_fetched": "2026-12-18T21:29+01:00",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
      "sunset": "2026-12-19T16:32+01:00",
      "price": {
       "day": null,
@@ -945,7 +878,7 @@ window.LIFTLER = {
       "url": "https://shop.gsl-tourismus.at/erlebnisberg-golm"
      },
      "alerts": [
-      "Gusts 74 km/h"
+      "Gusts 83 km/h"
      ],
      "parts": {
       "snow": {
@@ -959,7 +892,7 @@ window.LIFTLER = {
        "missing": false
       },
       "sun": {
-       "points": 0.0,
+       "points": 4.0,
        "max": 20,
        "missing": false
       },
@@ -969,34 +902,34 @@ window.LIFTLER = {
        "missing": false
       },
       "slopes": {
-       "points": 6.2,
+       "points": 8.8,
        "max": 15,
        "missing": false
       }
      }
     },
     "2026-12-20": {
-     "rank": 5,
-     "score": 2.7,
-     "flakes": 1.0,
+     "rank": 4,
+     "score": 4.5,
+     "flakes": 2.0,
      "mountain_cm": 70,
      "mountain_from": "reported",
      "valley_cm": 10,
-     "fresh_cm": 2,
+     "fresh_cm": 0,
      "level": 1,
      "slopes": null,
-     "wx": "rain",
-     "temp_max": 1,
+     "wx": "partly",
+     "temp_max": 2,
      "temp_min": 0,
-     "sun_h": 3.8,
-     "gusts_kmh": 51,
-     "snowfall_cm": 1,
+     "sun_h": 4.6,
+     "gusts_kmh": 36,
+     "snowfall_cm": 0,
      "weather_stale": false,
-     "forecast_text": "Partly cloudy until 1 pm, sunny until 3 pm, then partly cloudy.",
+     "forecast_text": "Cloudy until 11 am, then sunny till sunset. Gusts 36 km/h.",
      "forecast_from": "2026-12-20T09:00+01:00",
      "forecast_to": "2026-12-20T16:00+01:00",
      "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-     "forecast_fetched": "2026-12-18T21:29+01:00",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
      "sunset": "2026-12-20T16:33+01:00",
      "price": {
       "day": null,
@@ -1006,8 +939,7 @@ window.LIFTLER = {
       "url": "https://shop.gsl-tourismus.at/erlebnisberg-golm"
      },
      "alerts": [
-      "Gusts 51 km/h",
-      "Rain possible"
+      "Gusts 36 km/h"
      ],
      "parts": {
       "snow": {
@@ -1016,28 +948,82 @@ window.LIFTLER = {
        "missing": false
       },
       "fresh": {
-       "points": 1.9,
+       "points": 0.5,
        "max": 25,
        "missing": false
       },
       "sun": {
-       "points": 9.5,
+       "points": 11.5,
        "max": 20,
        "missing": false
       },
       "wind": {
-       "points": 5.0,
+       "points": 10,
        "max": 10,
        "missing": false
       },
       "slopes": {
-       "points": 6.2,
+       "points": 8.8,
        "max": 15,
        "missing": false
+      }
+     }
+    },
+    "2026-12-21": {
+     "rank": 5,
+     "score": 4.0,
+     "flakes": 1.5,
+     "mountain_cm": 70,
+     "mountain_from": "reported",
+     "valley_cm": 10,
+     "fresh_cm": 6,
+     "level": 2,
+     "slopes": null,
+     "wx": "snow",
+     "temp_max": -4,
+     "temp_min": -4,
+     "sun_h": 0.0,
+     "gusts_kmh": 12,
+     "snowfall_cm": 4,
+     "weather_stale": false,
+     "forecast_text": "6 cm overnight. Snow (3 cm) all day.",
+     "forecast_from": "2026-12-21T09:00+01:00",
+     "forecast_to": "2026-12-21T16:00+01:00",
+     "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
+     "sunset": "2026-12-21T16:33+01:00",
+     "price": {
+      "day": null,
+      "half": null,
+      "kind": "dynamic",
+      "note": "dynamic price, check the shop",
+      "url": "https://shop.gsl-tourismus.at/erlebnisberg-golm"
+     },
+     "alerts": [],
+     "parts": {
+      "snow": {
+       "points": 14.0,
+       "max": 30,
+       "missing": false
       },
-      "rain": {
-       "points": -10,
-       "max": 0,
+      "fresh": {
+       "points": 7.0,
+       "max": 25,
+       "missing": false
+      },
+      "sun": {
+       "points": 0.0,
+       "max": 20,
+       "missing": false
+      },
+      "wind": {
+       "points": 10,
+       "max": 10,
+       "missing": false
+      },
+      "slopes": {
+       "points": 8.8,
+       "max": 15,
        "missing": false
       }
      }
@@ -1081,7 +1067,7 @@ window.LIFTLER = {
    "snow_time": null,
    "snow_stale": false,
    "lifts": {
-    "open": 29,
+    "open": 30,
     "total": 32,
     "open_km": null,
     "total_km": null,
@@ -1089,8 +1075,8 @@ window.LIFTLER = {
     "color_source": null,
     "without_ski_routes": false,
     "source": "Ski Arlberg",
-    "time": "2026-12-18T16:15+01:00",
-    "time_kind": "reported",
+    "time": "2026-12-19T13:18+01:00",
+    "time_kind": "fetched",
     "stale": false
    },
    "pistes": {
@@ -1115,95 +1101,34 @@ window.LIFTLER = {
     "color_source": null,
     "without_ski_routes": true,
     "source": "Ski Arlberg",
-    "time": "2026-12-18T16:30+01:00",
-    "time_kind": "reported",
+    "time": "2026-12-19T13:18+01:00",
+    "time_kind": "fetched",
     "stale": false
    },
    "avalanche": "2 all elevations",
    "days": {
-    "2026-12-18": {
-     "rank": 1,
-     "score": 5.6,
-     "flakes": 2.0,
-     "mountain_cm": 150,
-     "mountain_from": "reported",
-     "valley_cm": 55,
-     "fresh_cm": 0,
-     "level": 3,
-     "slopes": "powder",
-     "wx": "partly",
-     "temp_max": 5,
-     "temp_min": 2,
-     "sun_h": 4.6,
-     "gusts_kmh": 44,
-     "snowfall_cm": 0,
-     "weather_stale": false,
-     "forecast_text": null,
-     "forecast_from": null,
-     "forecast_to": null,
-     "forecast_source": null,
-     "forecast_fetched": null,
-     "sunset": "2026-12-18T16:30+01:00",
-     "price": {
-      "day": 80.5,
-      "half": 65.0,
-      "kind": "fixed",
-      "note": "reduced early-season price",
-      "url": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter"
-     },
-     "alerts": [
-      "Gusts 44 km/h"
-     ],
-     "parts": {
-      "snow": {
-       "points": 30.0,
-       "max": 30,
-       "missing": false
-      },
-      "fresh": {
-       "points": 0.0,
-       "max": 25,
-       "missing": false
-      },
-      "sun": {
-       "points": 11.5,
-       "max": 20,
-       "missing": false
-      },
-      "wind": {
-       "points": 5.0,
-       "max": 10,
-       "missing": false
-      },
-      "slopes": {
-       "points": 9.8,
-       "max": 15,
-       "missing": false
-      }
-     }
-    },
     "2026-12-19": {
      "rank": 1,
-     "score": 6.3,
+     "score": 5.9,
      "flakes": 2.5,
-     "mountain_cm": 150,
+     "mountain_cm": 145,
      "mountain_from": "reported",
      "valley_cm": 55,
      "fresh_cm": 0,
      "level": 3,
-     "slopes": "powder",
-     "wx": "sun",
+     "slopes": "grippy",
+     "wx": "partly",
      "temp_max": 1,
-     "temp_min": -1,
-     "sun_h": 5.1,
+     "temp_min": -2,
+     "sun_h": 4.0,
      "gusts_kmh": 30,
      "snowfall_cm": 0,
      "weather_stale": false,
-     "forecast_text": "Sunny all day.",
-     "forecast_from": "2026-12-19T09:00+01:00",
+     "forecast_text": "Partly cloudy until 2 pm, then sunny till sunset.",
+     "forecast_from": "2026-12-19T13:00+01:00",
      "forecast_to": "2026-12-19T16:00+01:00",
      "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-     "forecast_fetched": "2026-12-18T21:29+01:00",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
      "sunset": "2026-12-19T16:31+01:00",
      "price": {
       "day": 85.0,
@@ -1215,7 +1140,7 @@ window.LIFTLER = {
      "alerts": [],
      "parts": {
       "snow": {
-       "points": 30.0,
+       "points": 29.0,
        "max": 30,
        "missing": false
       },
@@ -1225,7 +1150,7 @@ window.LIFTLER = {
        "missing": false
       },
       "sun": {
-       "points": 12.8,
+       "points": 10.0,
        "max": 20,
        "missing": false
       },
@@ -1243,26 +1168,26 @@ window.LIFTLER = {
     },
     "2026-12-20": {
      "rank": 1,
-     "score": 5.0,
-     "flakes": 2.0,
-     "mountain_cm": 150,
+     "score": 5.8,
+     "flakes": 2.5,
+     "mountain_cm": 145,
      "mountain_from": "reported",
      "valley_cm": 55,
-     "fresh_cm": 2,
+     "fresh_cm": 1,
      "level": 3,
-     "slopes": "powder",
-     "wx": "snow",
-     "temp_max": 3,
-     "temp_min": -1,
+     "slopes": "grippy",
+     "wx": "partly",
+     "temp_max": 1,
+     "temp_min": -2,
      "sun_h": 3.2,
-     "gusts_kmh": 34,
-     "snowfall_cm": 1,
+     "gusts_kmh": 28,
+     "snowfall_cm": 0,
      "weather_stale": false,
-     "forecast_text": "2 cm overnight. Cloudy until 1 pm, then sunny till sunset.",
+     "forecast_text": "Cloudy until 1 pm, sunny until 3 pm, then partly cloudy.",
      "forecast_from": "2026-12-20T09:00+01:00",
      "forecast_to": "2026-12-20T16:00+01:00",
      "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-     "forecast_fetched": "2026-12-18T21:29+01:00",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
      "sunset": "2026-12-20T16:31+01:00",
      "price": {
       "day": 85.0,
@@ -1271,17 +1196,15 @@ window.LIFTLER = {
       "note": null,
       "url": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter"
      },
-     "alerts": [
-      "Rain possible"
-     ],
+     "alerts": [],
      "parts": {
       "snow": {
-       "points": 30.0,
+       "points": 29.0,
        "max": 30,
        "missing": false
       },
       "fresh": {
-       "points": 2.2,
+       "points": 1.0,
        "max": 25,
        "missing": false
       },
@@ -1299,10 +1222,64 @@ window.LIFTLER = {
        "points": 9.8,
        "max": 15,
        "missing": false
+      }
+     }
+    },
+    "2026-12-21": {
+     "rank": 1,
+     "score": 5.3,
+     "flakes": 2.0,
+     "mountain_cm": 145,
+     "mountain_from": "reported",
+     "valley_cm": 55,
+     "fresh_cm": 3,
+     "level": 3,
+     "slopes": "grippy",
+     "wx": "snow",
+     "temp_max": -4,
+     "temp_min": -5,
+     "sun_h": 0.0,
+     "gusts_kmh": 16,
+     "snowfall_cm": 2,
+     "weather_stale": false,
+     "forecast_text": "3 cm overnight. Snow (2 cm) until 1 pm, then cloudy till sunset.",
+     "forecast_from": "2026-12-21T09:00+01:00",
+     "forecast_to": "2026-12-21T16:00+01:00",
+     "forecast_source": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
+     "forecast_fetched": "2026-12-19T13:18+01:00",
+     "sunset": "2026-12-21T16:31+01:00",
+     "price": {
+      "day": 85.0,
+      "half": 65.0,
+      "kind": "fixed",
+      "note": null,
+      "url": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter"
+     },
+     "alerts": [],
+     "parts": {
+      "snow": {
+       "points": 29.0,
+       "max": 30,
+       "missing": false
       },
-      "rain": {
-       "points": -10,
-       "max": 0,
+      "fresh": {
+       "points": 4.2,
+       "max": 25,
+       "missing": false
+      },
+      "sun": {
+       "points": 0.0,
+       "max": 20,
+       "missing": false
+      },
+      "wind": {
+       "points": 10,
+       "max": 10,
+       "missing": false
+      },
+      "slopes": {
+       "points": 9.8,
+       "max": 15,
        "missing": false
       }
      }
