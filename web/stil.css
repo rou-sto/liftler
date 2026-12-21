@@ -25,7 +25,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 
 .app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--papier); }
-.kopf { display: block; width: 100%; height: 124px; object-fit: cover; }
+.kopf { display: block; width: 100%; height: 124px; object-fit: cover; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
 /* ---------- Tagauswahl: nur Schrift, aktiver Tag mit feinem gelben Strich ---------- */
 .tage { display: flex; gap: 20px; align-items: baseline; padding: 12px 16px 6px; }
@@ -158,3 +158,15 @@ a { color: inherit; }
 .f-knapp { color: var(--tinte); }
 .f-quellen { font-size: 12px; opacity: .8; margin-top: 12px; }
 .leer { padding: 24px 14px; font-size: 16px; }
+
+/* ---------- Easter Egg: Herzregen (4x aufs Kopfbild tippen) ---------- */
+.herzen { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; transition: opacity .6s; }
+.herzen.aus { opacity: 0; }
+.herz { position: absolute; top: -30px; display: block; animation: herzfall linear both; }
+.herz svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 1px rgba(27, 21, 18, .25)); }
+@keyframes herzfall {
+  0%   { transform: translate(0, 0) rotate(var(--dreh)); opacity: 0; }
+  8%   { opacity: 1; }
+  50%  { transform: translate(var(--weg), 50vh) rotate(calc(var(--dreh) * -1)); }
+  100% { transform: translate(0, calc(100vh + 40px)) rotate(var(--dreh)); opacity: 1; }
+}
