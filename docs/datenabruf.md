@@ -24,7 +24,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 
 Vorher jeweils `source .venv/bin/activate`.
 
-Automatisch: zweimal täglich über GitHub Actions, siehe `docs/app.md`.
+Automatisch: stündlich von 6 bis 21 Uhr über GitHub Actions, siehe `docs/app.md`.
 
 ## Aufbau
 
@@ -42,7 +42,7 @@ Automatisch: zweimal täglich über GitHub Actions, siehe `docs/app.md`.
 ## Was in `data/aktuell.json` steht
 
 - `quellen`: je Quelle, ob der Abruf geklappt hat, und gegebenenfalls der Fehler
-- `gebiete`: je Gebiet `schnee`, `messungen`, `wetter` (heute, morgen und übermorgen, 9 bis 16 Uhr; dazu `prognose_text` von Liftbeginn bis Sonnenuntergang), `lawine`, `lifte`, `pisten` (offen/gesamt ohne Skirouten, `farben` je blau/rot/schwarz), `tickets`
+- `gebiete`: je Gebiet `schnee`, `messungen`, `wetter` (heute plus 3 Tage, der letzte als Puffer; 9 bis 16 Uhr; dazu `prognose_text` von Liftbeginn bis Sonnenuntergang), `lawine`, `lifte`, `pisten` (offen/gesamt ohne Skirouten, `farben` je blau/rot/schwarz), `tickets`
 - `empfehlung`: Rangliste je Tag mit Punkten und den Teilwerten dahinter
 
 Jeder Block nennt `quelle`, `abgerufen` und, wo vorhanden, `gemeldet`. `art` unterscheidet gemessen, vom Skigebiet gemeldet und Prognose. `veraltet: true` heißt: Die Quelle ist ausgefallen, es steht der letzte gültige Wert da. `hinweise` erklärt verworfene Werte.
@@ -54,7 +54,7 @@ Höchstens 100 Punkte:
 | Teil | Punkte | volle Punkte bei |
 |---|---|---|
 | Schnee am Berg | 30 | 150 cm |
-| Neuschnee | 25 | 20 cm (gemeldet, frisch, plus Prognose bis 9 Uhr; gemeldeter Teil zählt übermorgen halb) |
+| Neuschnee | 25 | 20 cm (gemeldet, frisch, plus Prognose bis 9 Uhr; gemeldeter Teil zählt ab übermorgen halb) |
 | Sonne | 20 | 8 Stunden zwischen 9 und 16 Uhr |
 | Wind | 10 | Böen unter 40 km/h, halb bis 60 km/h |
 | offene Pisten | 15 | alle offen (Anzahl ohne Skirouten; Kilometer nur, wenn keine Anzahl da ist) |

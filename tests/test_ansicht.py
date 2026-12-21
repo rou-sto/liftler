@@ -24,9 +24,10 @@ def test_schneelage():
     assert ansicht.schneelage(None, None) is None   # nichts bekannt: keine Stufe erfinden
 
 
-def test_seite_hat_drei_tage_und_alle_gebiete(tmp_path):
+def test_seite_hat_vier_tage_und_alle_gebiete(tmp_path):
+    # heute plus 3 Tage; die Seite zeigt davon höchstens 3 ab heute, der vierte ist Puffer
     seite = ansicht.bauen(_daten(tmp_path))
-    assert len(seite["days"]) == 3
+    assert len(seite["days"]) == 4
     assert len(seite["areas"]) == 5
     for a in seite["areas"]:
         assert set(a["days"]) == {d["date"] for d in seite["days"]}

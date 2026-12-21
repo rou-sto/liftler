@@ -39,7 +39,7 @@ def _schnee_berg(g):
 
 def _neuschnee(g, tag_index, wetter):
     gemeldet = (g.get("schnee") or {}).get("neuschnee_cm") or 0
-    # gemeldeter Neuschnee zählt heute und morgen voll, übermorgen nur noch halb
+    # gemeldeter Neuschnee zählt heute und morgen voll, ab übermorgen nur noch halb
     gemeldet_zaehlt = gemeldet if tag_index <= 1 else gemeldet / 2
     prognose = (wetter or {}).get("neuschnee_bis_9uhr_cm") or 0
     summe = gemeldet_zaehlt + prognose

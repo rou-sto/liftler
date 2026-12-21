@@ -17,7 +17,7 @@ VORRANG = {
     ("damuels-mellau-faschina", "lifte"): ["damuels", "bregenzerwald"],
 }
 MIN_ABSTAND = timedelta(minutes=60)
-TAGE = (0, 1, 2)  # heute, morgen, übermorgen
+TAGE = (0, 1, 2, 3)  # heute bis überübermorgen; der vierte Tag ist Puffer, falls ein Abruf ausfällt
 
 
 def _kurzname(modul) -> str:

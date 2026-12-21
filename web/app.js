@@ -189,7 +189,8 @@
   // ---------- Seite aufbauen ----------
   function sichtbareTage() {
     const heute = datumWien(new Date());
-    const ab = D.days.filter((d) => d.date >= heute);
+    // höchstens 3 Tage ab heute; daten.js enthält einen Tag mehr als Puffer für ausgefallene Abrufe
+    const ab = D.days.filter((d) => d.date >= heute).slice(0, 3);
     return ab.length ? ab : D.days.slice(-1);
   }
 

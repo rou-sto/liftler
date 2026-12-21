@@ -13,7 +13,7 @@ QUELLE = "Open-Meteo, GeoSphere Austria (CC BY 4.0)"
 GROESSEN = ["temperature_2m", "weather_code", "snowfall", "precipitation", "cloud_cover",
             "sunshine_duration", "wind_speed_10m", "wind_gusts_10m"]
 SKITAG_STUNDEN = range(9, 17)  # 9:00 bis 16:00, 8 Werte
-TAGE_VORAUS = 2                 # heute, morgen und übermorgen
+TAGE_VORAUS = 3                 # heute plus 3 Tage; die Seite zeigt davon höchstens 3 ab heute
 TAGESWERTE = ["sunrise", "sunset"]
 LIFTBEGINN_STANDARD = "08:30"   # wenn data/gebiete.json keinen offiziellen Liftbeginn nennt
 
@@ -171,6 +171,8 @@ def lesen(texte, stamm, abgerufen):
         if fehlend:
             raise ValueError(f"Größen fehlen: {fehlend}")
         taeglich = ort.get("daily")
+        # nur Tage, für die die Antwort Stunden enthält (ältere Antworten haben 3 statt 4 Tage)
+        vorhanden = {t[:10] for t in stunden.get("time") or []}
         ergebnis[gebiet["id"]] = {"wetter": [tag_auswerten(stunden, d, abgerufen, taeglich, gebiet)
-                                             for d in tage]}
+                                             for d in tage if d.isoformat() in vorhanden]}
     return ergebnis
