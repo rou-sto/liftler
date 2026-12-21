@@ -42,7 +42,9 @@ Am schönsten auf dem Handy oder im schmalen Browserfenster. Die Schriften komme
 - Name antippen öffnet die offizielle Website.
 - Flocken 0 bis 4 in halben Schritten (`flakes`), Liste hellblau, Nr. 1 creme.
 - Kopf der Karte: Schnee am Berg, Neuschnee (gemeldet plus Prognose bis 9 Uhr des Skitags), Höchsttemperatur, darunter "Preis · Slopes offen/gesamt" und Warnungen in Krapprot (Böen ab 35 km/h, weniger als 60 % der Lifte offen, Regen möglich, veraltete Daten).
-- Detailansicht: Prognose-Satz, Pisten blau/rot/schwarz offen/gesamt mit "open map" (Pistenkarte, nur Link; Warth ohne Karte), Raster Snow / Fresh / Conditions / Weather / Ticket / Lifts, Lawinenstufe, Einstiege (Google Maps, nur Ziel), Links Webcam / Website / Tickets, Quellenzeile.
+- Detailansicht: Prognose-Satz, Pisten blau/rot/schwarz offen/gesamt mit "open map" (Pistenkarte, nur Link; Warth ohne Karte), Raster Snow / Fresh / Conditions / Weather / Ticket / Lifts, Lawinenstufe, Einstiege (Google Maps, nur Ziel), Quellenzeile. Die Linkzeile Webcam / Website / Tickets ist seit 21.12.2026 weg (Wunsch Rouven); Webcam und Website bleiben über Druck und Name erreichbar.
+- Nr. 1 ist so kompakt, dass Kopfbild, Tagauswahl und die ganze Karte auf einen iPhone-14-Bildschirm passen (Safari 390 x 664 px, mit allen fünf Gebieten als Nr. 1 geprüft). Raster dort dreispaltig.
+- Eine offene Seite lädt `daten.js` neu, sobald man zu ihr zurückkehrt, und alle 15 Minuten. Vorher blieb in einem offenen Tab tagelang der alte Stand stehen.
 - Fehlt ein Wert, steht "n/a" oder "–", oder der Bereich fehlt ganz (zum Beispiel kein Prognose-Satz, keine Pistenfarben, kein Link). Nie 0, nie ein Beispielwert.
 - Fußzeile: Stand ("Updated …, all sources ok"; ab 6 Stunden Alter oder bei Ausfall rot), Legende, Quellen.
 

@@ -3,7 +3,7 @@
 // ausgeblendet, nie als 0 oder als Beispielwert.
 (function () {
   'use strict';
-  const D = window.LIFTLER;
+  let D = window.LIFTLER; // wird beim Zurückkehren auf die Seite und alle 15 Minuten neu geladen
   const TZ = 'Europe/Vienna';
   const ALT_STUNDEN = 6; // ab so vielen Stunden seit dem Abruf wird die Stand-Zeile rot
 
@@ -161,8 +161,6 @@
     const zeile = (k, w, z, cls) => `<div class="d-zeile${cls ? ' ' + cls : ''}"><span>${k}</span><b>${w}</b>${z ? `<em>${z}</em>` : ''}</div>`;
     const einstiege = (L.entries || []).map((e) =>
       link(e.maps, ICON.einstieg + esc(e.label), 'einstieg')).join('');
-    const links = [[L.webcam, 'Webcam'], [L.website, 'Website'], [p.url, 'Tickets']]
-      .filter(([u]) => u).map(([u, t]) => link(u, t + ' ↗')).join('');
 
     const prognose = x.forecast_text ?
       `<p class="d-prognose">${esc(x.forecast_text)}${x.weather_stale ? ' <small>(old forecast)</small>' : ''}</p>` : '';
@@ -179,7 +177,6 @@
       (a.avalanche ? zeile('Avalanche danger', esc(a.avalanche), '', 'breit') : '') +
       '</div>' +
       (einstiege ? `<div class="d-ein">${einstiege}</div>` : '') +
-      (links ? `<div class="d-links">${links}</div>` : '') +
       `<p class="d-quelle">Snow report: ${esc(a.snow_source || 'n/a')}${a.snow_stale ? ' (old)' : ''}.` +
       (leer(x.score) ? '' : ` Score ${x.score.toFixed(1)} of 10.`) +
       (p.note ? ' Ticket: ' + esc(p.note) + '.' : '') + '</p>' +
@@ -236,6 +233,22 @@
   document.addEventListener('keydown', (e) => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-id]')) { e.preventDefault(); umschalten(e.target); }
   });
+
+  // Eine offene Seite (Tab, Home-Bildschirm) holt neue Daten selbst, sonst zeigt sie tagelang den
+  // Stand vom Öffnen. Klappt das nicht (offline), bleiben die alten Daten mit ihrem Alter stehen.
+  async function nachladen() {
+    try {
+      const r = await fetch('daten.js?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) {
+        const t = await r.text();
+        const neu = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+        if (neu && neu.days && neu.days.length && (!D || neu.fetched !== D.fetched)) D = neu;
+      }
+    } catch (e) { /* alte Daten bleiben */ }
+    if (D && D.days && D.days.length) zeichnen();
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) nachladen(); });
+  setInterval(() => { if (!document.hidden) nachladen(); }, 15 * 60 * 1000);
 
   if (!D || !D.days || !D.days.length) {
     document.getElementById('liste').innerHTML = '<p class="leer">No data yet. Run: python3 -m liftler</p>';
