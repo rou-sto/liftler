@@ -1,14 +1,15 @@
-# Holt zweimal täglich alle Daten (python3 -m liftler), speichert data/aktuell.json und
-# web/daten.js auf main und veröffentlicht danach die Seite neu.
-# Zeiten nach Wunsch Rouven (18.12.2026): 7:15 und 17:15 Uhr Wiener Zeit.
-# GitHub startet geplante Läufe oft einige Minuten, manchmal über 30 Minuten später.
+# Holt alle Daten (python3 -m liftler), speichert data/aktuell.json und web/daten.js auf main
+# und veröffentlicht danach die Seite neu.
+# Zeitplan nach Wunsch Rouven (21.12.2026): stündlich von 6 bis 21 Uhr Wiener Zeit, jeweils um
+# xx:23 (nicht zur vollen Stunde, da ist GitHub am stärksten ausgelastet).
+# Grund: GitHub hat die geplanten Läufe vom 18. bis 21.12. 3 bis 6 Stunden zu spät oder gar nicht
+# gestartet. Mehr Versuche machen Lücken kleiner. Kommen zwei Läufe weniger als eine Stunde
+# nacheinander, bricht der zweite ohne Abruf ab (schont die Quellen) und gilt nicht als Fehler.
 name: Daten abrufen
 
 on:
   schedule:
-    - cron: "15 7 * * *"
-      timezone: "Europe/Vienna"
-    - cron: "15 17 * * *"
+    - cron: "23 6-21 * * *"
       timezone: "Europe/Vienna"
   workflow_dispatch:
 
@@ -31,13 +32,13 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Alle Quellen abrufen
         # Rückgabe 2 heißt: einzelne Quellen ausgefallen, ihr letzter Wert bleibt als veraltet
-        # stehen. Das ist kein Fehler des Laufs. Rückgabe 1 heißt: letzter Abruf unter 1 Stunde her.
+        # stehen. Rückgabe 3 heißt: letzter Abruf unter 1 Stunde her, nichts abgerufen.
+        # Beides ist kein Fehler des Laufs. Rückgabe 1 (Absturz) lässt den Lauf scheitern.
         run: |
           set +e
           python -m liftler
           code=$?
-          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
-          exit 0
+          case "$code" in 0|2|3) exit 0 ;; *) exit "$code" ;; esac
       - name: Ergebnis speichern
         run: |
           git config user.name "github-actions[bot]"

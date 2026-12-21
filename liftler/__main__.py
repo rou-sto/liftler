@@ -67,6 +67,9 @@ def uebersicht(daten: dict) -> str:
     return "\n".join(z)
 
 
+ZU_FRUEH = 3  # letzter Abruf unter 1 Stunde her, nichts abgerufen (1 bleibt für Abstürze)
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="liftler", description="Holt Schnee, Wetter, Lifte und Preise.")
     p.add_argument("--erzwingen", action="store_true", help="auch abrufen, wenn der letzte Abruf jünger als 1 h ist")
@@ -88,7 +91,7 @@ def main(argv=None) -> int:
     else:
         daten = ausfuehren(daten_ordner, erzwingen=a.erzwingen)
     if daten is None:
-        return 1
+        return ZU_FRUEH
     if not a.testdaten:
         ansicht.schreiben(daten, seite, stamm)
     print(uebersicht(daten))

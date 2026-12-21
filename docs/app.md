@@ -13,9 +13,10 @@ Am schönsten auf dem Handy oder im schmalen Browserfenster. Die Schriften komme
 
 ## Automatischer Abruf
 
-`.github/workflows/abruf.yml` holt die Daten täglich um 7:15 und 17:15 Uhr Wiener Zeit (Entscheidung Rouven 18.12.2026), speichert `data/aktuell.json` und `web/daten.js` auf `main` und veröffentlicht die Seite neu. Von Hand starten: auf GitHub unter "Actions", "Daten abrufen", "Run workflow".
+`.github/workflows/abruf.yml` holt die Daten stündlich von 6:23 bis 21:23 Uhr Wiener Zeit (Entscheidung Rouven 21.12.2026, vorher 7:15 und 17:15), speichert `data/aktuell.json` und `web/daten.js` auf `main` und veröffentlicht die Seite neu. Von Hand starten: auf GitHub unter "Actions", "Daten abrufen", "Run workflow".
 
-- GitHub startet geplante Läufe oft ein paar Minuten, manchmal über 30 Minuten später.
+- GitHub startet geplante Läufe verspätet oder gar nicht: vom 18. bis 21.12.2026 kamen sie 3 bis 6 Stunden zu spät, am 21.12. fiel der Morgenlauf ganz aus. Deshalb stündliche Versuche. Liegt der letzte Abruf weniger als eine Stunde zurück, ruft der Lauf nichts ab.
+- `daten.js` enthält heute plus 3 Tage. Die Seite zeigt höchstens 3 Tage ab heute; der vierte ist Puffer, damit auch nach einem ausgefallenen Abruf noch drei Tage zu sehen sind.
 - Fällt eine Quelle aus, läuft der Abruf trotzdem durch, der letzte Wert bleibt als veraltet stehen.
 - Open-Meteo kann für die gemeinsam genutzten Adressen von GitHub ein Tageslimit melden. Dann bleibt das Wetter vom letzten Lauf stehen (rot markiert in der Fußzeile).
 
@@ -41,7 +42,10 @@ Am schönsten auf dem Handy oder im schmalen Browserfenster. Die Schriften komme
 - Name antippen öffnet die offizielle Website.
 - Flocken 0 bis 4 in halben Schritten (`flakes`), Liste hellblau, Nr. 1 creme.
 - Kopf der Karte: Schnee am Berg, Neuschnee (gemeldet plus Prognose bis 9 Uhr des Skitags), Höchsttemperatur, darunter "Preis · Slopes offen/gesamt" und Warnungen in Krapprot (Böen ab 35 km/h, weniger als 60 % der Lifte offen, Regen möglich, veraltete Daten).
-- Detailansicht: Prognose-Satz, Pisten blau/rot/schwarz offen/gesamt mit "open map" (Pistenkarte, nur Link; Warth ohne Karte), Raster Snow / Fresh / Conditions / Weather / Ticket / Lifts, Lawinenstufe, Einstiege (Google Maps, nur Ziel), Links Webcam / Website / Tickets, Quellenzeile.
+- Detailansicht: Prognose-Satz, Pisten blau/rot/schwarz offen/gesamt mit "open map" (Pistenkarte, nur Link; Warth ohne Karte), Raster Snow / Fresh / Conditions / Weather / Ticket / Lifts, Lawinenstufe, Einstiege (Google Maps, nur Ziel), Quellenzeile. Die Linkzeile Webcam / Website / Tickets ist seit 21.12.2026 weg (Wunsch Rouven); Webcam und Website bleiben über Druck und Name erreichbar.
+- Nr. 1 ist so kompakt, dass Kopfbild, Tagauswahl und die ganze Karte auf einen iPhone-14-Bildschirm passen (Safari 390 x 664 px, mit allen fünf Gebieten als Nr. 1 geprüft). Raster dort dreispaltig.
+- Easter Egg (Wunsch Rouven 21.12.2026): 4x schnell aufs Kopfbild tippen (höchstens 0,6 s zwischen zwei Tipps), dann regnen etwa 6 Sekunden lang kleine Herzen in verschiedenen Größen und Farben. Code in `web/app.js` (herzregen), Stil am Ende von `web/stil.css`.
+- Eine offene Seite lädt `daten.js` neu, sobald man zu ihr zurückkehrt, und alle 15 Minuten. Vorher blieb in einem offenen Tab tagelang der alte Stand stehen.
 - Fehlt ein Wert, steht "n/a" oder "–", oder der Bereich fehlt ganz (zum Beispiel kein Prognose-Satz, keine Pistenfarben, kein Link). Nie 0, nie ein Beispielwert.
 - Fußzeile: Stand ("Updated …, all sources ok"; ab 6 Stunden Alter oder bei Ausfall rot), Legende, Quellen.
 

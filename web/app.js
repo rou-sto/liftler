@@ -3,7 +3,7 @@
 // ausgeblendet, nie als 0 oder als Beispielwert.
 (function () {
   'use strict';
-  const D = window.LIFTLER;
+  let D = window.LIFTLER; // wird beim Zurückkehren auf die Seite und alle 15 Minuten neu geladen
   const TZ = 'Europe/Vienna';
   const ALT_STUNDEN = 6; // ab so vielen Stunden seit dem Abruf wird die Stand-Zeile rot
 
@@ -161,8 +161,6 @@
     const zeile = (k, w, z, cls) => `<div class="d-zeile${cls ? ' ' + cls : ''}"><span>${k}</span><b>${w}</b>${z ? `<em>${z}</em>` : ''}</div>`;
     const einstiege = (L.entries || []).map((e) =>
       link(e.maps, ICON.einstieg + esc(e.label), 'einstieg')).join('');
-    const links = [[L.webcam, 'Webcam'], [L.website, 'Website'], [p.url, 'Tickets']]
-      .filter(([u]) => u).map(([u, t]) => link(u, t + ' ↗')).join('');
 
     const prognose = x.forecast_text ?
       `<p class="d-prognose">${esc(x.forecast_text)}${x.weather_stale ? ' <small>(old forecast)</small>' : ''}</p>` : '';
@@ -179,7 +177,6 @@
       (a.avalanche ? zeile('Avalanche danger', esc(a.avalanche), '', 'breit') : '') +
       '</div>' +
       (einstiege ? `<div class="d-ein">${einstiege}</div>` : '') +
-      (links ? `<div class="d-links">${links}</div>` : '') +
       `<p class="d-quelle">Snow report: ${esc(a.snow_source || 'n/a')}${a.snow_stale ? ' (old)' : ''}.` +
       (leer(x.score) ? '' : ` Score ${x.score.toFixed(1)} of 10.`) +
       (p.note ? ' Ticket: ' + esc(p.note) + '.' : '') + '</p>' +
@@ -189,7 +186,8 @@
   // ---------- Seite aufbauen ----------
   function sichtbareTage() {
     const heute = datumWien(new Date());
-    const ab = D.days.filter((d) => d.date >= heute);
+    // höchstens 3 Tage ab heute; daten.js enthält einen Tag mehr als Puffer für ausgefallene Abrufe
+    const ab = D.days.filter((d) => d.date >= heute).slice(0, 3);
     return ab.length ? ab : D.days.slice(-1);
   }
 
@@ -235,6 +233,57 @@
   document.addEventListener('keydown', (e) => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-id]')) { e.preventDefault(); umschalten(e.target); }
   });
+
+  // ---------- Easter Egg: 4x schnell aufs Kopfbild tippen, dann regnet es 6 Sekunden Herzen ----------
+  const HERZ = 'M12 21.2C5.4 15.6 2 12.4 2 8.4 2 5.4 4.4 3 7.3 3c1.9 0 3.6 1 4.7 2.6C13.1 4 14.8 3 16.7 3 19.6 3 22 5.4 22 8.4c0 4-3.4 7.2-10 12.8z';
+  const HERZ_FARBEN = ['#7e1b28', '#c0262d', '#e8b52a', '#f7f0e0', '#ff9a8c', '#9cc2ff'];
+  let tipps = 0, tippZeit = 0, herzenAn = false;
+  function herzregen() {
+    if (herzenAn) return;
+    herzenAn = true;
+    const ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const feld = document.createElement('div');
+    feld.className = 'herzen';
+    feld.setAttribute('aria-hidden', 'true');
+    const anzahl = ruhig ? 18 : 60;
+    for (let i = 0; i < anzahl; i++) {
+      const h = document.createElement('span');
+      const g = 9 + Math.random() * 17; // 9 bis 26 px
+      const voll = Math.random() > 0.25;
+      const farbe = HERZ_FARBEN[Math.floor(Math.random() * HERZ_FARBEN.length)];
+      h.className = 'herz';
+      h.style.cssText = `left:${Math.random() * 100}%;width:${g}px;height:${g}px;` +
+        `animation-duration:${(2.6 + Math.random() * 2.2).toFixed(2)}s;animation-delay:${(Math.random() * 1.8).toFixed(2)}s;` +
+        `--dreh:${Math.round(Math.random() * 50 - 25)}deg;--weg:${Math.round(Math.random() * 80 - 40)}px;`;
+      h.innerHTML = `<svg viewBox="0 0 24 24"><path d="${HERZ}" fill="${voll ? farbe : 'none'}" stroke="${farbe}" stroke-width="${voll ? 0 : 2.2}"/></svg>`;
+      feld.appendChild(h);
+    }
+    document.body.appendChild(feld);
+    setTimeout(() => { feld.classList.add('aus'); }, 5600);
+    setTimeout(() => { feld.remove(); herzenAn = false; }, 6200);
+  }
+  document.querySelector('.kopf').addEventListener('click', () => {
+    const jetzt = Date.now();
+    tipps = jetzt - tippZeit < 600 ? tipps + 1 : 1;
+    tippZeit = jetzt;
+    if (tipps >= 4) { tipps = 0; herzregen(); }
+  });
+
+  // Eine offene Seite (Tab, Home-Bildschirm) holt neue Daten selbst, sonst zeigt sie tagelang den
+  // Stand vom Öffnen. Klappt das nicht (offline), bleiben die alten Daten mit ihrem Alter stehen.
+  async function nachladen() {
+    try {
+      const r = await fetch('daten.js?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) {
+        const t = await r.text();
+        const neu = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+        if (neu && neu.days && neu.days.length && (!D || neu.fetched !== D.fetched)) D = neu;
+      }
+    } catch (e) { /* alte Daten bleiben */ }
+    if (D && D.days && D.days.length) zeichnen();
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) nachladen(); });
+  setInterval(() => { if (!document.hidden) nachladen(); }, 15 * 60 * 1000);
 
   if (!D || !D.days || !D.days.length) {
     document.getElementById('liste').innerHTML = '<p class="leer">No data yet. Run: python3 -m liftler</p>';
