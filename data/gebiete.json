@@ -65,8 +65,12 @@
           "titel": "Warth-Schröcken (Ski Arlberg)",
           "url": "https://www.skiarlberg.at/de/warth-schroecken"
         },
-        "pistenkarte": null,
-        "pistenkarte_hinweis": "Nur Ausgabe 2025/26 gefunden, bewusst leer gelassen (keine alten Daten).",
+        "pistenkarte": {
+          "titel": "Pisten & Skirouten Warth-Schröcken (interaktive Karte)",
+          "url": "https://www.skiarlberg.at/de/warth-schroecken/live-infos/skiabfahrten",
+          "quelle": "skiarlberg.at, nur als Link (Wunsch Rouven 22.12.2026)",
+          "hinweis": "Die Karte auf der Seite kommt von intermaps und erscheint erst nach Zustimmung zu Marketingcookies. Nicht einbetten, nicht abrufen."
+        },
         "webcams": [
           {
             "titel": "Warth, Wartherhorn-Express (2.050 m)",

@@ -97,7 +97,7 @@ def test_links_aus_gebiete_json(tmp_path):
     assert lech["webcam"] == "https://www.foto-webcam.eu/webcam/ruefikopf/"   # der Favorit
     assert lech["entries"][0]["label"] == "Lech · Rüfikopf"
     assert all(e["maps"].startswith("https://www.google.com/maps/") for e in lech["entries"])
-    assert je_id["warth-schroecken"]["map"] is None                           # Warth bewusst ohne Karte
+    assert je_id["warth-schroecken"]["map"] == "https://www.skiarlberg.at/de/warth-schroecken/live-infos/skiabfahrten"
 
 
 def test_ohne_stammdaten_keine_links(tmp_path):

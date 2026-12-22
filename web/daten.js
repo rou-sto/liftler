@@ -27,7 +27,7 @@ window.LIFTLER = {
    "region": "Arlberg",
    "links": {
     "website": "https://www.skiarlberg.at/de/warth-schroecken",
-    "map": null,
+    "map": "https://www.skiarlberg.at/de/warth-schroecken/live-infos/skiabfahrten",
     "webcam": "https://www.skiarlberg.at/de/warth-schroecken/live-infos/webcams",
     "webcam_title": "Warth, Wartherhorn-Express (2.050 m)",
     "entries": [
