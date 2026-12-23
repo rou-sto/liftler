@@ -42,7 +42,7 @@ Am schönsten auf dem Handy oder im schmalen Browserfenster. Die Schriften komme
 - Name antippen öffnet die offizielle Website.
 - Flocken 0 bis 4 in halben Schritten (`flakes`), Liste hellblau, Nr. 1 creme.
 - Kopf der Karte: Schnee am Berg, Neuschnee (gemeldet plus Prognose bis 9 Uhr des Skitags), Höchsttemperatur, darunter "Preis · Slopes offen/gesamt" und Warnungen in Krapprot (Böen ab 35 km/h, weniger als 60 % der Lifte offen, Regen möglich, veraltete Daten).
-- Detailansicht: Prognose-Satz, Pisten blau/rot/schwarz offen/gesamt mit "open map" (Pistenkarte, nur Link; Warth ohne Karte), Raster Snow / Fresh / Conditions / Weather / Ticket / Lifts, Lawinenstufe, Einstiege (Google Maps, nur Ziel), Quellenzeile. Die Linkzeile Webcam / Website / Tickets ist seit 21.12.2026 weg (Wunsch Rouven); Webcam und Website bleiben über Druck und Name erreichbar.
+- Detailansicht: Prognose-Satz, Pisten blau/rot/schwarz offen/gesamt mit "open map" (Pistenkarte, nur Link), Raster Snow / Fresh / Conditions / Weather / Ticket / Lifts, Lawinenstufe, Einstiege (Google Maps, nur Ziel), Quellenzeile. Die Linkzeile Webcam / Website / Tickets ist seit 21.12.2026 weg (Wunsch Rouven); Webcam und Website bleiben über Druck und Name erreichbar.
 - Nr. 1 ist so kompakt, dass Kopfbild, Tagauswahl und die ganze Karte auf einen iPhone-14-Bildschirm passen (Safari 390 x 664 px, mit allen fünf Gebieten als Nr. 1 geprüft). Raster dort dreispaltig.
 - Easter Egg (Wunsch Rouven 21.12.2026): 4x schnell aufs Kopfbild tippen (höchstens 0,6 s zwischen zwei Tipps), dann regnen etwa 6 Sekunden lang kleine Herzen in verschiedenen Größen und Farben. Code in `web/app.js` (herzregen), Stil am Ende von `web/stil.css`.
 - Eine offene Seite lädt `daten.js` neu, sobald man zu ihr zurückkehrt, und alle 15 Minuten. Vorher blieb in einem offenen Tab tagelang der alte Stand stehen.
@@ -53,7 +53,7 @@ Ein `*` hinter der Schneehöhe heißt: Wert von einer Messstation, weil das Skig
 
 ## Felder für Design V1.1 (in `web/daten.js`)
 
-Je Gebiet unter `links` (aus `data/gebiete.json`): `website`, `map` (Pistenkarte, `null` bei Warth), `webcam` (Favorit) und `webcam_title`, `entries` (Einstiege mit `label`, `target`, `maps`).
+Je Gebiet unter `links` (aus `data/gebiete.json`): `website`, `map` (Pistenkarte, `null` wenn keine eingetragen ist), `webcam` (Favorit) und `webcam_title`, `entries` (Einstiege mit `label`, `target`, `maps`).
 
 Je Gebiet unter `pistes`:
 - `open`, `total`: offene und alle Pisten ohne Skirouten, für alle fünf Gebiete (vorher Silvretta nur km)
