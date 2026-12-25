@@ -53,6 +53,14 @@ def test_fehlende_werte_bleiben_leer(tmp_path):
     assert silvretta["lifts"]["time_kind"] == "fetched"
 
 
+def test_vorhergesagter_neuschnee_getrennt():
+    g = {"schnee": {"neuschnee_cm": 25}, "wetter": [{"datum": "2026-12-28", "neuschnee_bis_9uhr_cm": 2.1}]}
+    x = ansicht.gebiet_tag(g, {"punkte": 80, "platz": 1}, 3, "2026-12-28")
+    assert (x["fresh_cm"], x["fresh_forecast_cm"]) == (27, 2)
+    ohne = ansicht.gebiet_tag({"schnee": {"neuschnee_cm": 25}}, {"punkte": 80, "platz": 1}, 0, "2026-12-28")
+    assert (ohne["fresh_cm"], ohne["fresh_forecast_cm"]) == (25, None)
+
+
 def test_preis_mit_startzeit_oder_leer():
     p = ansicht._preis({"tag": 82.0, "halbtag": 55.0, "halbtag_ab": "12:30", "art": "dynamisch", "url": "x"})
     assert (p["day"], p["half"], p["half_from"], p["kind"]) == (82.0, 55.0, "12:30", "dynamic")

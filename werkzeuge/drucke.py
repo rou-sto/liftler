@@ -247,11 +247,9 @@ def render(fn, seed, wx, lvl, sonne_xy=(112, 30)):
     fn(b, lvl)
     if WETTER[wx]['flocken']: flocken(b)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}" width="{S}" height="{S}">'
-            f'<defs><filter id="r" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="5"/>'
-            f'<feDisplacementMap in="SourceGraphic" scale="1.1"/></filter>'
-            f'<filter id="k"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .09  0 0 0 0 .07  0 0 0 .32 -.08"/></filter>'
-            f'<clipPath id="c"><rect width="{S}" height="{S}"/></clipPath></defs>'
-            f'<g clip-path="url(#c)"><g filter="url(#r)">' + '\n'.join(b.o) + f'</g><rect width="{S}" height="{S}" filter="url(#k)" opacity=".3"/></g></svg>')
+            # Keine SVG-Filter: Safari auf dem iPhone zeigt sie unscharf. Die Körnung liegt als web/korn.png im CSS.
+            f'<defs><clipPath id="c"><rect width="{S}" height="{S}"/></clipPath></defs>'
+            f'<g clip-path="url(#c)">' + '\n'.join(b.o) + '</g></svg>')
 
 SONNE = {'warth-schroecken': (122, 26), 'damuels-mellau-faschina': (36, 30), 'silvretta-montafon': (124, 22),
          'golm': (34, 28), 'lech-zuers': (118, 24)}

@@ -188,6 +188,7 @@ def gebiet_tag(g: dict, eintrag: dict, tag_index: int, datum: str) -> dict:
         "mountain_from": berg_von,
         "valley_cm": s.get("tal_cm"),
         "fresh_cm": fresh,
+        "fresh_forecast_cm": _r(prognose),  # davon vorhergesagt, der Rest ist gemeldet
         "level": schneelage(berg, fresh),
         "slopes": _zustand_en(s.get("zustand")),
         "wx": WETTER.get((w or {}).get("symbol")),
