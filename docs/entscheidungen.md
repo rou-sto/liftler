@@ -44,11 +44,12 @@ Am 17.12.2026 entschieden: GitHub Actions plus Cloudflare Pages, umgesetzt nach 
 ### 4. Damüls und Mellau getrennt anzeigen?
 Wetter und Anfahrt unterscheiden sich, Schnee und Lifte werden gemeinsam gemeldet.
 
+### 5. Ticketpreise
+Am 25.12.2026 entschieden: Preise kommen bei jedem Abruf live von den offiziellen Seiten, keine fest eingetragenen Preise mehr. Fehlt der aktuelle Preis, steht "Price n/a" da, nie ein alter Preis. Das ist eine bewusste Ausnahme von der Regel "letzten gültigen Wert als veraltet zeigen". Quellen: `docs/datenquellen.md`.
+
 ## Noch zu prüfen
 
 - Abruf von einem Server statt aus dem Browser
 - Verhalten der Quellen über mehrere Tage, vor allem am Morgen und nach 17 Uhr
-- Ticketpreis Golm und Halbtagespreis Silvretta
-- ermäßigter Tagespreis Warth bis 18.12.2026 und ab 3.4.2027 (71,50 € und 74,50 € laut alpenjoy.de, offiziell nicht bestätigt)
 - Saisonzeiten Damüls auf einer offiziellen Seite
 - zweiter Wert "Pisten geöffnet" beim Schneebericht Bregenzerwald

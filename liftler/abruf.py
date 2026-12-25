@@ -5,7 +5,7 @@ import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from . import empfehlung, preise, quellen
+from . import empfehlung, quellen
 from .netz import Abrufer
 from .zeit import iso, jetzt
 
@@ -86,8 +86,9 @@ def zusammenfuehren(ergebnisse: dict, stamm: dict, vorher: dict | None, abgerufe
                     alt = [w for w in alt if date.fromisoformat(w["datum"]) >= abgerufen.date()] or None
                 wert = _als_veraltet(alt) if alt else None
             eintrag[block] = wert
-        tage = [abgerufen.date() + timedelta(days=n) for n in TAGE]
-        eintrag["tickets"] = [preise.preis_fuer(g, t) for t in tage]
+        # Preise nur aus diesem Abruf, nie der letzte Stand (Entscheidung Rouven 25.12.2026)
+        eintrag["tickets"] = next((q[gid]["tickets"] for q in ergebnisse.values()
+                                   if q.get(gid, {}).get("tickets")), [])
         gebiete.append(eintrag)
     return gebiete
 
@@ -119,7 +120,7 @@ def ausfuehren(datenordner: Path, offline: Path | None = None, erzwingen: bool =
         "zeitzone": "Europe/Vienna",
         "hinweis": ("null heißt: nicht vorhanden oder nicht verlässlich. gemeldet=null heißt: die Quelle "
                     "nennt keine brauchbare Meldezeit. veraltet=true heißt: Quelle ausgefallen, letzter "
-                    "gültiger Wert."),
+                    "gültiger Wert. tickets ohne Eintrag für einen Tag heißt: kein aktueller Preis."),
         "quellen": status,
         "gebiete": gebiete,
         "empfehlung": {

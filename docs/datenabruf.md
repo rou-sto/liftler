@@ -34,7 +34,7 @@ Automatisch: stündlich von 6 bis 21 Uhr über GitHub Actions, siehe `docs/app.m
 | `liftler/quellen/*.py` | je Quelle ein Baustein, der die Seite in Werte übersetzt |
 | `liftler/abruf.py` | führt alles zusammen, Hauptquelle vor Reserve, bei Ausfall letzter Wert als veraltet |
 | `liftler/empfehlung.py` | Punkte je Gebiet und Tag, Gewichte oben in der Datei |
-| `liftler/preise.py` | Ticketpreis passend zum Skitag aus `data/gebiete.json` |
+| `liftler/preise.py` | aktuelle Ticketpreise von den offiziellen Seiten, je Gebiet eine eigene Quelle |
 | `liftler/prognose.py` | Prognose-Satz für den Skitag aus den Stundenwerten |
 | `liftler/ansicht.py` | Werte für die Seite, siehe `docs/app.md` |
 | `tests/` | Tests und gespeicherte Antworten vom 16.12.2026 |
@@ -42,7 +42,7 @@ Automatisch: stündlich von 6 bis 21 Uhr über GitHub Actions, siehe `docs/app.m
 ## Was in `data/aktuell.json` steht
 
 - `quellen`: je Quelle, ob der Abruf geklappt hat, und gegebenenfalls der Fehler
-- `gebiete`: je Gebiet `schnee`, `messungen`, `wetter` (heute plus 3 Tage, der letzte als Puffer; 9 bis 16 Uhr; dazu `prognose_text` von Liftbeginn bis Sonnenuntergang), `lawine`, `lifte`, `pisten` (offen/gesamt ohne Skirouten, `farben` je blau/rot/schwarz), `tickets`
+- `gebiete`: je Gebiet `schnee`, `messungen`, `wetter` (heute plus 3 Tage, der letzte als Puffer; 9 bis 16 Uhr; dazu `prognose_text` von Liftbeginn bis Sonnenuntergang), `lawine`, `lifte`, `pisten` (offen/gesamt ohne Skirouten, `farben` je blau/rot/schwarz), `tickets` (Tag und Halbtag je Skitag, nur aus dem letzten Abruf; fehlt ein Tag, gibt es keinen aktuellen Preis)
 - `empfehlung`: Rangliste je Tag mit Punkten und den Teilwerten dahinter
 
 Jeder Block nennt `quelle`, `abgerufen` und, wo vorhanden, `gemeldet`. `art` unterscheidet gemessen, vom Skigebiet gemeldet und Prognose. `veraltet: true` heißt: Die Quelle ist ausgefallen, es steht der letzte gültige Wert da. `hinweise` erklärt verworfene Werte.

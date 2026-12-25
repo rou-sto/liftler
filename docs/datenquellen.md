@@ -181,3 +181,21 @@ In `data/gebiete.json` steht je Gebiet ein Block `links`: Website, Pistenkarte, 
 **Prognose-Satz.** Die Open-Meteo-Anfrage holt zusätzlich `daily=sunrise,sunset`, sonst unverändert (eine Anfrage für alle Gebiete). Ohne Sonnenuntergang gibt es keinen Satz. Der Liftbeginn steht in `data/gebiete.json` unter `saison.liftbeginn` mit Quelle: Damüls 9:00, Silvretta 8:30, Golm 8:15. Für Warth und Lech habe ich auf den offiziellen Seiten keine Uhrzeit gefunden (Seiten laden die Zeiten per Script), dort gilt 8:30 (`liftbeginn_offiziell: false`).
 
 **Open-Meteo, Tageslimit:** Am 17.12. um 23:43 Uhr antwortete die API aus der Cloud mit "Daily API request limit exceeded". Das Limit gilt pro IP-Adresse, die Cloud teilt sich Adressen mit anderen. Für einen automatischen Abruf von GitHub Actions kann das genauso passieren. Der Abruf behält dann den letzten Wetterwert als veraltet.
+
+## Ticketpreise (25.12.2026)
+
+Erwachsene, Tag und Halbtag, bei jedem Abruf neu (`liftler/preise.py`). robots.txt erlaubt alle Adressen.
+
+| Gebiet | Adresse | Halbtag |
+|---|---|---|
+| Warth-Schröcken | `https://www.warth-schroecken.at/de/winter/preise-tarife/tickets-warth-schroecken.html` | ab 12:00 |
+| Damüls-Mellau (ohne Faschina) | JSON hinter `https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html` (`GetRateTableJSON.api`, `rate=Tageskarte`) | ab 12:00 |
+| Silvretta Montafon | `https://www.silvretta-montafon.at/de/shop/ticket/calendar/633722/dates` (Tag), `.../28591/dates` (Halbtag) | ab 12:30 |
+| Golm | `https://shop.gsl-tourismus.at/products/ski-online` (Tag), `.../ski-half-day` (Halbtag) | ab 11:30 |
+| Lech-Zürs | `https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter` | ab 12:00 |
+
+- Warth und Lech haben Preise je Saisonabschnitt mit Datum. Der Abschnitt des Skitags zählt.
+- Silvretta und Golm haben Onlinepreise je Skitag, die sich bis zur Buchung ändern können. Nicht mehr buchbare Tage (am 25.12. abends der laufende Tag) haben keinen Preis.
+- **Falle Golm:** Die Seite liefert nur den laufenden Monat. In den letzten Tagen eines Monats fehlen deshalb vermutlich die Preise für den nächsten Monat. `/api/` ist per robots.txt gesperrt und wird nicht benutzt.
+- **Falle Golm:** Die Halbtagesseite ist auf "ab 11.30 Uhr" voreingestellt, andere Zeiten stehen nicht im Seitentext.
+- Bei Silvretta stehen die Ticketnummern in der Adresse. Legt der Shop das Ticket neu an, muss die Nummer angepasst werden.

@@ -152,12 +152,57 @@ def test_schnee_plausibilitaet():
     assert s["neuschnee_cm"] == 10
 
 
-def test_preise():
-    lech = next(g for g in STAMM["gebiete"] if g["id"] == "lech-zuers")
-    assert preise.preis_fuer(lech, date(2026, 12, 17))["tag"] == 80.5
-    assert preise.preis_fuer(lech, date(2026, 12, 20))["tag"] == 85.0
-    golm_ = next(g for g in STAMM["gebiete"] if g["id"] == "golm")
-    assert preise.preis_fuer(golm_, date(2026, 12, 17))["art"] == "dynamisch"
+PREIS_ABRUF = datetime(2026, 12, 25, 22, 15, tzinfo=WIEN)   # Preisantworten sind vom 25.12.2026
+
+
+def _preise(gebiet, abgerufen=PREIS_ABRUF, ohne=()):
+    quelle = next(q for q in preise.QUELLEN if q.gebiet == gebiet)
+    t = {d: x for d, x in texte(quelle).items() if d not in ohne}
+    return {p["datum"]: (p["tag"], p["halbtag"], p["halbtag_ab"])
+            for p in quelle.lesen(t, STAMM, abgerufen)[gebiet]["tickets"]}
+
+
+def test_preise_je_gebiet_fuer_den_skitag():
+    assert _preise("warth-schroecken")["2026-12-26"] == (79.5, 61.0, "12:00")
+    assert _preise("damuels-mellau-faschina")["2026-12-26"] == (75.5, 58.0, "12:00")
+    assert _preise("silvretta-montafon")["2026-12-26"] == (82.0, 55.0, "12:30")
+    assert _preise("golm")["2026-12-26"] == (74.0, 65.0, "11:30")
+    assert _preise("lech-zuers")["2026-12-26"] == (85.0, 65.0, "12:00")
+
+
+def test_preise_folgen_dem_saisonabschnitt():
+    wechsel = datetime(2027, 4, 1, 18, 0, tzinfo=WIEN)
+    assert [p[0] for p in _preise("warth-schroecken", wechsel).values()] == [79.5, 79.5, 74.5, 74.5]
+    assert [p[0] for p in _preise("lech-zuers", wechsel).values()] == [85.0, 85.0, 80.5, 80.5]
+    assert _preise("lech-zuers", datetime(2027, 5, 1, 18, 0, tzinfo=WIEN)) == {}   # Saison vorbei
+
+
+def test_shop_ohne_verkauf_hat_keinen_preis():
+    assert "2026-12-25" not in _preise("silvretta-montafon")
+    assert _preise("golm")["2026-12-25"] == (None, 65.5, "11:30")   # Tageskarte nicht mehr buchbar
+
+
+def test_halbtagesseite_ausgefallen_tagespreis_bleibt():
+    p = _preise("golm", ohne=("preise_golm_halbtag.html",))
+    assert p["2026-12-26"] == (74.0, None, None)
+
+
+def test_umgebaute_preisseite_ist_ein_fehler():
+    for q in preise.QUELLEN:
+        kaputt = {datei: '{"elements": []}' if datei.endswith("damuels.json") else "{}"
+                  for _, datei in q.abrufe(STAMM)}
+        with pytest.raises(ValueError):
+            q.lesen(kaputt, STAMM, PREIS_ABRUF)
+    for unsinn in ("", "ab", "€ 0,00", "7400"):
+        with pytest.raises(ValueError):
+            preise.betrag(unsinn)
+
+
+def test_ausfall_zeigt_nie_einen_alten_preis():
+    vorher = {"gebiete": [{"id": "golm", "tickets": [{"datum": "2026-12-26", "tag": 74.0}]}]}
+    gebiete = abruf.zusammenfuehren({"preise_golm": {}}, STAMM, vorher, PREIS_ABRUF)
+    assert all(g["tickets"] == [] for g in gebiete)
+    assert not any("preise" in g for g in STAMM["gebiete"])   # keine festen Preise in den Stammdaten
 
 
 def test_ausfall_behaelt_letzten_wert_als_veraltet():

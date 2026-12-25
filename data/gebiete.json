@@ -43,23 +43,6 @@
         "ende": "2027-04-11",
         "quelle": "https://www.skiarlberg.at/de/warth-schroecken/tickets-saisonzeiten/saisonzeiten"
       },
-      "preise": {
-        "art": "fix",
-        "waehrung": "EUR",
-        "person": "Erwachsene",
-        "hauptsaison": {
-          "von": "2026-12-19",
-          "bis": "2027-04-02",
-          "tag": 79.5,
-          "halbtag_ab_12": 61.0
-        },
-        "ermaessigt": {
-          "hinweis": "gilt bis 18.12.2026 und ab 03.04.2027, offizielle Beträge noch nicht bestätigt",
-          "tag": null,
-          "halbtag_ab_12": null
-        },
-        "quelle": "https://www.skiarlberg.at/de/warth-schroecken/tickets-saisonzeiten/preise-tickets-winter"
-      },
       "links": {
         "website": {
           "titel": "Warth-Schröcken (Ski Arlberg)",
@@ -157,17 +140,6 @@
         "liftbeginn": "09:00",
         "liftbeginn_quelle": "https://www.damuels-mellau.at/de/betriebs-fahrzeiten.html (Fahrzeiten 9-16 Uhr; Mellaubahn ab 8:30)"
       },
-      "preise": {
-        "art": "fix",
-        "waehrung": "EUR",
-        "person": "Erwachsene",
-        "hauptsaison": {
-          "tag": 75.5,
-          "halbtag_ab_12": 58.0,
-          "tag_mit_faschina": 77.5
-        },
-        "quelle": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html"
-      },
       "links": {
         "website": {
           "titel": "Schneereich Damüls-Mellau",
@@ -254,13 +226,6 @@
         "liftbeginn": "08:30",
         "liftbeginn_quelle": "https://www.silvretta-montafon.at/de/info-service/oeffnungszeiten (Hochjoch, Kapell, Grasjoch 8:30; Zamang 8:00, Valisera 8:15)"
       },
-      "preise": {
-        "art": "dynamisch",
-        "waehrung": "EUR",
-        "person": "Erwachsene",
-        "hinweis": "Preis hängt von Skitag und Buchungszeitpunkt ab",
-        "shop": "https://www.silvretta-montafon.at/de/shop/tickets"
-      },
       "links": {
         "website": {
           "titel": "Silvretta Montafon",
@@ -344,13 +309,6 @@
         "quelle": "https://www.golm.at/de/preise-service/oeffnungszeiten",
         "liftbeginn": "08:15",
         "liftbeginn_quelle": "https://www.golm.at/de/preise-service/oeffnungszeiten (Golmerbahn Bergfahrt 8:15, Wintersportanlagen 8:30)"
-      },
-      "preise": {
-        "art": "dynamisch",
-        "waehrung": "EUR",
-        "person": "Erwachsene",
-        "hinweis": "Tagespreis noch nicht ausgelesen",
-        "shop": "https://shop.gsl-tourismus.at/erlebnisberg-golm"
       },
       "links": {
         "website": {
@@ -439,32 +397,6 @@
         "start": "2026-12-02",
         "ende": "2027-04-18",
         "quelle": "https://www.skiarlberg.at/de/warth-schroecken/tickets-saisonzeiten/saisonzeiten"
-      },
-      "preise": {
-        "art": "fix",
-        "waehrung": "EUR",
-        "person": "Erwachsene",
-        "hauptsaison": {
-          "von": "2026-12-19",
-          "bis": "2027-04-02",
-          "tag": 85.0,
-          "halbtag_ab_12": 65.0
-        },
-        "ermaessigt": {
-          "zeitraeume": [
-            [
-              "2026-12-02",
-              "2026-12-18"
-            ],
-            [
-              "2027-04-03",
-              "2027-04-18"
-            ]
-          ],
-          "tag": 80.5,
-          "halbtag_ab_12": 65.0
-        },
-        "quelle": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter"
       },
       "links": {
         "website": {
