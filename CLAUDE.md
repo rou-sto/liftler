@@ -16,14 +16,14 @@ Private Web-App für zwei Personen. Sie beantwortet am Vorabend eine Frage: Wo s
 - `docs/datenquellen.md`: geprüfte Quellen, Adressen, Fallen
 - `docs/gebiete.md`: Wissenswertes zu den fünf Skigebieten
 - `docs/entscheidungen.md`: was entschieden ist und was noch offen ist
-- `data/gebiete.json`: Stammdaten (Koordinaten, Messstationen, Saison, Preise)
+- `data/gebiete.json`: Stammdaten (Koordinaten, Messstationen, Saison)
 - `data/beispiel-2026-12-15.json`: echte Werte eines Abends, als Muster für das Ausgabeformat
 
 ## Feste Regeln für Daten
 
 - Reihenfolge: erst verlässlicher Datenabruf, dann Design.
 - Jeder Wert trägt Quelle und Zeitpunkt. Abrufzeit und Meldezeit getrennt speichern.
-- Fällt eine Quelle aus, bleibt der letzte gültige Wert stehen und wird als veraltet markiert. Nie einen Wert erfinden oder stillschweigend 0 einsetzen.
+- Fällt eine Quelle aus, bleibt der letzte gültige Wert stehen und wird als veraltet markiert. Nie einen Wert erfinden oder stillschweigend 0 einsetzen. Ausnahme Ticketpreise: nur aktuelle Preise, sonst "Price n/a" (Entscheidung 25.12.2026).
 - Gemessen, vom Skigebiet gemeldet, vorhergesagt und geschätzt immer unterscheidbar halten.
 - Quellen sparsam abrufen, höchstens stündlich, mit kurzer Pause zwischen Anfragen an dieselbe Website. robots.txt beachten.
 - Nicht verwenden: bergfex und intermaps (Gründe in `docs/datenquellen.md`).

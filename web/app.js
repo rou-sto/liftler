@@ -91,8 +91,7 @@
     return x.fresh_cm > 0 ? '+' + x.fresh_cm : '0';
   }
   function preisKurz(p) {
-    if (!leer(p.day)) return (p.kind === 'dynamic' ? 'from ' : '') + euro(p.day);
-    return p.kind === 'dynamic' ? 'Dynamic price' : 'Price n/a';
+    return leer(p.day) ? 'Price n/a' : euro(p.day);
   }
   function pistenKurz(p) {
     if (p && !leer(p.open)) return 'Slopes ' + p.open + (p.total ? '/' + p.total : ' open');
@@ -150,8 +149,8 @@
     const berg = na(x.mountain_cm) + (x.mountain_from === 'station' ? '*' : '');
     const temp = leer(x.temp_min) || leer(x.temp_max) ? '' : num(x.temp_min) + '° to ' + num(x.temp_max) + '°';
     const boeen = leer(x.gusts_kmh) ? '' : 'gusts ' + x.gusts_kmh + ' km/h';
-    const preis = leer(p.day) ? (p.kind === 'dynamic' ? 'dynamic' : 'n/a') :
-      (p.kind === 'dynamic' ? 'from ' + euro(p.day) : euro(p.day) + ' / ' + na(p.half, euro));
+    const keinPreis = leer(p.day) && leer(p.half);
+    const preis = keinPreis ? 'n/a' : na(p.day, euro) + ' / ' + na(p.half, euro);
 
     const farben = pi.by_color ? FARBEN.filter(([f]) => pi.by_color[f] && !leer(pi.by_color[f].total))
       .map(([f, c]) => `<span class="piste ${c}" title="${f} runs open of all">${na(pi.by_color[f].open)}<small>/${pi.by_color[f].total}</small></span>`).join('') : '';
@@ -172,7 +171,7 @@
       zeile('Fresh', frisch(x, true) + (leer(x.fresh_cm) ? '' : ' cm'), a.snow_time ? 'reported ' + esc(zeitpunkt(a.snow_time)) : '') +
       zeile('Conditions', esc(x.slopes || 'not reported'), farben ? '' : esc(pistenText(pi))) +
       zeile('Weather', na(x.sun_h, (v) => v + ' h sun'), [temp, boeen].filter(Boolean).join(', ')) +
-      zeile('Ticket', esc(preis), p.kind === 'dynamic' ? 'day, price varies' : leer(p.day) ? '' : 'day / from noon') +
+      zeile('Ticket', esc(preis), keinPreis ? '' : 'day / ' + (p.half_from ? 'from ' + esc(p.half_from) : 'half day')) +
       zeile('Lifts', esc(lifte(a.lifts)), esc(standText(a.lifts))) +
       (a.avalanche ? zeile('Avalanche danger', esc(a.avalanche), '', 'breit') : '') +
       '</div>' +

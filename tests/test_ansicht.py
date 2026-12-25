@@ -51,7 +51,12 @@ def test_fehlende_werte_bleiben_leer(tmp_path):
     assert tag["slopes"] is None                     # Quelle nennt keinen Zustand
     assert silvretta["lifts"]["total"] is None       # Gesamtzahl fehlt in der Quelle
     assert silvretta["lifts"]["time_kind"] == "fetched"
-    assert tag["price"]["kind"] == "dynamic"
+
+
+def test_preis_mit_startzeit_oder_leer():
+    p = ansicht._preis({"tag": 82.0, "halbtag": 55.0, "halbtag_ab": "12:30", "art": "dynamisch", "url": "x"})
+    assert (p["day"], p["half"], p["half_from"], p["kind"]) == (82.0, 55.0, "12:30", "dynamic")
+    assert ansicht._preis(None)["day"] is None
 
 
 def test_keine_meldung_ist_kein_zustand():

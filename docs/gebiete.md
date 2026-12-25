@@ -1,6 +1,6 @@
 # Skigebiete, Saison 2026/27
 
-Stand: 15.12.2026. Preise, Koordinaten und Stationen stehen in `data/gebiete.json`.
+Stand: 15.12.2026. Koordinaten und Stationen stehen in `data/gebiete.json`, Preise werden live abgerufen.
 
 ## 1. Warth-Schröcken
 
@@ -32,7 +32,7 @@ Stand: 15.12.2026. Preise, Koordinaten und Stationen stehen in `data/gebiete.jso
 - Saison: täglich 5.12.2026 bis 4.4.2027, Wintersportanlagen 8:30 bis 16:00 Uhr
 - 9 Lifte, 17 gelistete Pisten und Routen, eher klein und familiär
 - **Einstiege:** Vandans und Latschau
-- **Tickets:** dynamische Preise, der Tagespreis wurde noch nicht ausgelesen
+- **Tickets:** dynamische Preise
 - **Verleih:** Sportshop Golm an der Talstation, Wilhelmer im Ort Vandans
 
 ## 5. Lech-Zürs

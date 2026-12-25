@@ -103,17 +103,12 @@ def _berg(g) -> tuple[int | None, str | None]:
 
 def _preis(t: dict | None) -> dict:
     if not t:
-        return {"day": None, "half": None, "kind": None, "note": None, "url": None}
-    if t.get("art") == "dynamisch":
-        return {"day": t.get("tag_ca"), "half": None, "kind": "dynamic",
-                "note": "dynamic price, check the shop", "url": t.get("shop") or t.get("quelle")}
-    note = None
-    if t.get("hinweis"):
-        note = "before main season, a lower price is possible (not confirmed)"
-    elif "ermäßigt" in (t.get("art") or ""):
-        note = "reduced early-season price"
-    return {"day": t.get("tag"), "half": t.get("halbtag_ab_12"), "kind": "fixed", "note": note,
-            "url": t.get("quelle")}
+        return {"day": None, "half": None, "half_from": None, "kind": None, "note": None, "url": None}
+    dynamisch = t.get("art") == "dynamisch"
+    return {"day": t.get("tag"), "half": t.get("halbtag"), "half_from": t.get("halbtag_ab"),
+            "kind": "dynamic" if dynamisch else "fixed",
+            "note": "online price for this day, can change until you book" if dynamisch else None,
+            "url": t.get("url")}
 
 
 def _zaehler(b: dict | None, abgerufen: str) -> dict | None:
