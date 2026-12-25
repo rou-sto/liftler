@@ -21,6 +21,7 @@
 | 18.12.2026 | Abruf nur noch zweimal täglich: 7:15 und 17:15 Uhr (ersetzt viermal täglich) |
 | 21.12.2026 | Abruf stündlich von 6 bis 21 Uhr, weil GitHub geplante Läufe stark verspätet oder gar nicht startet. Wetter für heute plus 3 Tage holen, Seite zeigt höchstens 3 ab heute (Puffertag) |
 | 17.12.2026 | Startwerte: Bewertung = Punkte/10; Schneelage gut ab 130 cm oder 15 cm neu, mittel ab 90 cm oder 5 cm. Nach ein paar Tagen prüfen |
+| 25.12.2026 | Design V1.3: Werte in festen Spalten, Nr. 1 ohne doppelte Werte, alle Karten gleich aufgebaut, "Snow as of" bei kommenden Tagen, Bilder ohne SVG-Filter |
 
 ## Offen (Rouven entscheidet)
 

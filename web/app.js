@@ -1,4 +1,4 @@
-// Liftler V1.1: zeigt window.LIFTLER (aus daten.js) im Holzschnitt-Design.
+// Liftler V1.3: zeigt window.LIFTLER (aus daten.js) im Holzschnitt-Design.
 // Keine Bibliotheken, kein Server nötig. Fehlende Werte erscheinen als "n/a" oder "–" oder werden
 // ausgeblendet, nie als 0 oder als Beispielwert.
 (function () {
@@ -32,6 +32,9 @@
   })();
 
   const ICON = {
+    pfeil: '<svg class="ico-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    winkel: '<svg class="ico-winkel" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    cam: '<svg class="cam" viewBox="0 0 26 20" aria-hidden="true"><rect width="26" height="20" rx="3" fill="#1b1512" fill-opacity=".78"/><rect x="4.5" y="5.5" width="11" height="9" rx="1.8" fill="#f7f0e0"/><path d="M17 9l4.5-2.8v7.6L17 11z" fill="#f7f0e0"/></svg>',
     berg: '<svg class="ico" viewBox="0 0 12 10" aria-hidden="true"><path d="M0.5 9.5 L4.5 2 L6.6 5.6 L8.2 3.6 L11.5 9.5 Z" fill="currentColor"/></svg>',
     // N1: Neuschnee = Flocke mit feinem Pfeil dahinter
     neu: '<svg class="ico ico-neu" viewBox="0 0 30 24" aria-hidden="true"><path d="M23.5 9v12.5M20.3 18.6l3.2 3.4 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -120,11 +123,12 @@
     const temp = leer(x.temp_max) ? 'n/a' : num(x.temp_max) + '°';
     const station = x.mountain_from === 'station' ? '*' : '';
 
-    const bildInhalt = druck(a, x) + `<span class="rang">${x.rank}</span>` + (L.webcam ? '<span class="cam"></span>' : '');
+    const bildInhalt = druck(a, x) + `<span class="rang">${x.rank}</span>` + (L.webcam ? ICON.cam : '');
     const bild = L.webcam ?
       `<a class="bild" href="${esc(L.webcam)}" target="_blank" rel="noopener" title="Webcam${L.webcam_title ? ': ' + esc(L.webcam_title) : ''}">${bildInhalt}</a>` :
       `<span class="bild">${bildInhalt}</span>`;
-    const name = L.website ? link(L.website, esc(a.short), 'name') : `<span class="name">${esc(a.short)}</span>`;
+    // Name ist nur in der offenen Karte ein Link, sonst klappt ein Tipp darauf die Karte auf
+    const name = L.website && offen ? link(L.website, esc(a.short), 'name') : `<span class="name">${esc(a.short)}</span>`;
 
     const kopf = `<span class="kopfzeile">${name}${flocken(flockenWert(x), held ? 'hell' : 'blau')}</span>` +
       '<span class="zahlen">' +
@@ -132,30 +136,31 @@
       `<b>${ICON.neu}${frisch(x)}${leer(x.fresh_cm) ? '' : '<small> cm</small>'}</b>` +
       `<b>${ICON.thermo}${temp}</b>` +
       '</span>' +
-      `<span class="unter">${esc(preisKurz(x.price))} · ${esc(pistenKurz(a.pistes))}</span>` +
+      `<span class="unter"><span>${esc(preisKurz(x.price))} · ${esc(pistenKurz(a.pistes))}</span>${held ? '' : ICON.winkel}</span>` +
       (x.alerts.length ? `<span class="warn">${esc(x.alerts.join(' · '))}</span>` : '');
 
     // Nr. 1 klappt nicht zu; die übrigen Karten klappen beim Antippen auf (Links im Kopf ausgenommen).
     const auf = held ? '' : ` role="button" tabindex="0" aria-expanded="${offen}" data-id="${esc(a.id)}"`;
-    return `<article class="karte${held ? ' held' : ''}" aria-label="${esc(a.name)}, rank ${x.rank}">` +
+    return `<article class="karte${held ? ' held' : ''}${offen ? ' offen' : ''}" aria-label="${esc(a.name)}, rank ${x.rank}">` +
       `<div class="kk"${auf}>${bild}<span class="text">${kopf}</span></div>` +
       (offen ? details(a, x) : '') + '</article>';
   }
+
+  const wochentag = (iso) => new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', timeZone: TZ });
 
   function details(a, x) {
     const L = a.links || {};
     const p = x.price;
     const pi = a.pistes || {};
-    const berg = na(x.mountain_cm) + (x.mountain_from === 'station' ? '*' : '');
-    const temp = leer(x.temp_min) || leer(x.temp_max) ? '' : num(x.temp_min) + '° to ' + num(x.temp_max) + '°';
     const boeen = leer(x.gusts_kmh) ? '' : 'gusts ' + x.gusts_kmh + ' km/h';
-    const keinPreis = leer(p.day) && leer(p.half);
-    const preis = keinPreis ? 'n/a' : na(p.day, euro) + ' / ' + na(p.half, euro);
+    const tief = leer(x.temp_min) ? '' : 'low ' + num(x.temp_min) + '°';
+    // "2 below 1800 m · 3 above 1800 m" passt gekürzt in eine Spalte, alles andere bekommt eine eigene Zeile
+    const lw = /^(\S+) below (.+?) · (\S+) above \2$/.exec(a.avalanche || '');
 
     const farben = pi.by_color ? FARBEN.filter(([f]) => pi.by_color[f] && !leer(pi.by_color[f].total))
       .map(([f, c]) => `<span class="piste ${c}" title="${f} runs open of all">${na(pi.by_color[f].open)}<small>/${pi.by_color[f].total}</small></span>`).join('') : '';
     const pistenZeile = farben || L.map ?
-      `<div class="d-pisten">${farben}${L.map ? link(L.map, 'open map ↗') : ''}</div>` : '';
+      `<div class="d-pisten">${farben}${L.map ? link(L.map, 'open map' + ICON.pfeil) : ''}</div>` : '';
 
     const zeile = (k, w, z, cls) => `<div class="d-zeile${cls ? ' ' + cls : ''}"><span>${k}</span><b>${w}</b>${z ? `<em>${z}</em>` : ''}</div>`;
     const einstiege = (L.entries || []).map((e) =>
@@ -167,17 +172,18 @@
     return '<div class="details">' +
       prognose + pistenZeile +
       '<div class="d-grid">' +
-      zeile('Snow', `${berg} / ${na(x.valley_cm)} cm`, 'mountain / valley' + (x.mountain_from === 'station' ? ', * weather station' : '')) +
-      zeile('Fresh', frisch(x, true) + (leer(x.fresh_cm) ? '' : ' cm'), a.snow_time ? 'reported ' + esc(zeitpunkt(a.snow_time)) : '') +
-      zeile('Conditions', esc(x.slopes || 'not reported'), farben ? '' : esc(pistenText(pi))) +
-      zeile('Weather', na(x.sun_h, (v) => v + ' h sun'), [temp, boeen].filter(Boolean).join(', ')) +
-      zeile('Ticket', esc(preis), keinPreis ? '' : 'day / ' + (p.half_from ? 'from ' + esc(p.half_from) : 'half day')) +
+      zeile('Valley snow', na(x.valley_cm, (v) => v + ' cm'), x.mountain_from === 'station' ? '* mountain: station' : '') +
+      zeile('Conditions', esc(x.slopes || 'not reported'), '') +
+      zeile('Half day', na(p.half, euro), p.half_from ? 'from ' + esc(p.half_from) : '') +
+      zeile('Weather', na(x.sun_h, (v) => v + ' h sun'), [tief, boeen].filter(Boolean).join(', ')) +
       zeile('Lifts', esc(lifte(a.lifts)), esc(standText(a.lifts))) +
-      (a.avalanche ? zeile('Avalanche danger', esc(a.avalanche), '', 'breit') : '') +
+      (lw ? zeile('Avalanche', `${esc(lw[1])} / ${esc(lw[3])}`, `below / above ${esc(lw[2])}`) :
+        a.avalanche ? zeile('Avalanche', esc(a.avalanche), '', 'breit') : '') +
       '</div>' +
       (einstiege ? `<div class="d-ein">${einstiege}</div>` : '') +
       `<p class="d-quelle">Snow report: ${esc(a.snow_source || 'n/a')}${a.snow_stale ? ' (old)' : ''}.` +
       (leer(x.score) ? '' : ` Score ${x.score.toFixed(1)} of 10.`) +
+      (x.fresh_forecast_cm > 0 ? ` Fresh snow includes ${x.fresh_forecast_cm} cm forecast.` : '') +
       (p.note ? ' Ticket: ' + esc(p.note) + '.' : '') + '</p>' +
       '</div>';
   }
@@ -195,7 +201,9 @@
     if (!tage.some((d) => d.date === state.day)) state.day = tage[0].date;
 
     document.getElementById('tage').innerHTML = tage.map((d) =>
-      `<button type="button" class="tag" data-day="${d.date}" aria-pressed="${d.date === state.day}">${esc(tagLabel(d.date))}</button>`).join('');
+      `<button type="button" class="tag" data-day="${d.date}" aria-pressed="${d.date === state.day}">${esc(tagLabel(d.date))}</button>`).join('') +
+      // Nur für kommende Tage: Schnee ist gemeldet, nicht vorhergesagt
+      (state.day > datumWien(new Date(D.fetched)) ? `<span class="stand">Snow as of ${wochentag(D.fetched)}</span>` : '');
 
     const reihe = D.areas.filter((a) => a.days[state.day])
       .sort((p, q) => p.days[state.day].rank - q.days[state.day].rank);

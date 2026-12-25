@@ -29,21 +29,22 @@ Am schönsten auf dem Handy oder im schmalen Browserfenster. Die Schriften komme
 | `web/stil.css` | Farben, Schriften, Kartenkanten |
 | `web/app.js` | baut Tage, Karten und Details aus `daten.js` |
 | `web/kopf.svg` | Kopfbild B2 (Morgenlicht), animiert; steht still bei "Bewegung reduzieren" |
+| `web/korn.png` | Papierkörnung über Kopfbild und Drucken. Fertiges Bild statt SVG-Filter, weil Safari auf dem iPhone Filter unscharf zeigte |
 | `web/drucke/` | Holzschnitt-Druck je Gebiet, Wetter und Schneelage (100 SVGs) |
 | `werkzeuge/drucke.py` | erzeugt `web/drucke/` neu: `python3 werkzeuge/drucke.py web/drucke` |
 
 `daten.js` statt einer JSON-Datei, weil Browser beim Öffnen per Doppelklick keine JSON-Dateien nachladen dürfen.
 
-## Was die Seite zeigt (V1.1)
+## Was die Seite zeigt (V1.3)
 
-- Ganze Seite englisch. Tage nur als Wort (Today, Tomorrow, Wochentag), der aktive mit feinem gelben Strich. Vergangene Tage blendet sie aus.
-- Karten nach Bewertung sortiert. Nr. 1 ist blau und zeigt die Detailansicht immer offen. Die anderen klappen beim Antippen auf.
+- Ganze Seite englisch. Tage nur als Wort (Today, Tomorrow, Wochentag), der aktive mit feinem gelben Strich. Vergangene Tage blendet sie aus. Bei kommenden Tagen steht rechts "Snow as of Fri" (Tag des Abrufs), weil Schnee gemeldet und nur das Wetter vorhergesagt ist.
+- Karten nach Bewertung sortiert. Nr. 1 ist blau und zeigt die Detailansicht immer offen. Die anderen klappen beim Antippen auf (kleiner Winkel rechts unten).
 - Druck je Gebiet: Himmel = Wetter zwischen 9 und 16 Uhr (sun, partly, cloud, snow; Regen zeigt den bewölkten Druck plus Warnung; ohne Prognose heller, leerer Himmel). Weiß = Schneelage 3/2/1, ohne bekannten Schnee brauner Boden (Stufe 0). Antippen öffnet die Lieblings-Webcam.
-- Name antippen öffnet die offizielle Website.
+- Name antippen öffnet die offizielle Website, bei den Plätzen 2 bis 5 nur in der offenen Karte.
 - Flocken 0 bis 4 in halben Schritten (`flakes`), Liste hellblau, Nr. 1 creme.
 - Kopf der Karte: Schnee am Berg, Neuschnee (gemeldet plus Prognose bis 9 Uhr des Skitags), Höchsttemperatur, darunter "Preis · Slopes offen/gesamt" und Warnungen in Krapprot (Böen ab 35 km/h, weniger als 60 % der Lifte offen, Regen möglich, veraltete Daten).
-- Detailansicht: Prognose-Satz, Pisten blau/rot/schwarz offen/gesamt mit "open map" (Pistenkarte, nur Link), Raster Snow / Fresh / Conditions / Weather / Ticket / Lifts, Lawinenstufe, Einstiege (Google Maps, nur Ziel), Quellenzeile. Die Linkzeile Webcam / Website / Tickets ist seit 21.12.2026 weg (Wunsch Rouven); Webcam und Website bleiben über Druck und Name erreichbar.
-- Nr. 1 ist so kompakt, dass Kopfbild, Tagauswahl und die ganze Karte auf einen iPhone-14-Bildschirm passen (Safari 390 x 664 px, mit allen fünf Gebieten als Nr. 1 geprüft). Raster dort dreispaltig.
+- Detailansicht: Prognose-Satz, Pisten blau/rot/schwarz offen/gesamt mit "open map" (Pistenkarte, nur Link), Raster Valley snow / Conditions / Half day / Weather / Lifts / Avalanche (dreispaltig in allen Karten, ohne die Werte aus dem Kopf), Einstiege (Google Maps, nur Ziel), Quellenzeile (nennt auch, wie viel vom Neuschnee nur vorhergesagt ist: `fresh_forecast_cm`). Die Linkzeile Webcam / Website / Tickets ist seit 21.12.2026 weg (Wunsch Rouven); Webcam und Website bleiben über Druck und Name erreichbar.
+- Nr. 1 ist so kompakt, dass Kopfbild, Tagauswahl und die ganze Karte auf einen iPhone-14-Bildschirm passen (Safari 390 x 664 px, mit allen fünf Gebieten als Nr. 1 geprüft).
 - Easter Egg (Wunsch Rouven 21.12.2026): 4x schnell aufs Kopfbild tippen (höchstens 0,6 s zwischen zwei Tipps), dann regnen etwa 6 Sekunden lang kleine Herzen in verschiedenen Größen und Farben. Code in `web/app.js` (herzregen), Stil am Ende von `web/stil.css`.
 - Eine offene Seite lädt `daten.js` neu, sobald man zu ihr zurückkehrt, und alle 15 Minuten. Vorher blieb in einem offenen Tab tagelang der alte Stand stehen.
 - Fehlt ein Wert, steht "n/a" oder "–", oder der Bereich fehlt ganz (zum Beispiel kein Prognose-Satz, keine Pistenfarben, kein Link). Nie 0, nie ein Beispielwert.
