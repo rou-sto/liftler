@@ -1,5 +1,5 @@
 {
-  "abgerufen": "2026-12-30T13:57:10+01:00",
+  "abgerufen": "2026-12-30T21:19:10+01:00",
   "zeitzone": "Europe/Vienna",
   "hinweis": "null heißt: nicht vorhanden oder nicht verlässlich. gemeldet=null heißt: die Quelle nennt keine brauchbare Meldezeit. veraltet=true heißt: Quelle ausgefallen, letzter gültiger Wert. tickets ohne Eintrag für einen Tag heißt: kein aktueller Preis.",
   "quellen": [
@@ -8,63 +8,63 @@
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 0.1
+      "dauer_s": 0.5
     },
     {
       "quelle": "Messstationen",
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 5.3
+      "dauer_s": 4.4
     },
     {
       "quelle": "Lawinenwarndienst",
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 3.0
+      "dauer_s": 2.8
     },
     {
       "quelle": "Ski Arlberg Schneebericht",
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 6.8
+      "dauer_s": 6.9
     },
     {
       "quelle": "Ski Arlberg Lifte und Pisten",
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 6.6
+      "dauer_s": 6.9
     },
     {
       "quelle": "Bregenzerwald Schneebericht",
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 5.7
+      "dauer_s": 6.0
     },
     {
       "quelle": "Damüls-Mellau",
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 3.9
+      "dauer_s": 4.1
     },
     {
       "quelle": "Silvretta Montafon",
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 6.1
+      "dauer_s": 6.2
     },
     {
       "quelle": "Golm",
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 4.5
+      "dauer_s": 3.6
     },
     {
       "quelle": "Ticketpreise Warth-Schröcken",
@@ -78,14 +78,14 @@
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 0.8
+      "dauer_s": 1.2
     },
     {
       "quelle": "Ticketpreise Silvretta Montafon",
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 3.1
+      "dauer_s": 3.2
     },
     {
       "quelle": "Ticketpreise Golm",
@@ -99,7 +99,7 @@
       "ok": true,
       "teilweise": false,
       "fehler": [],
-      "dauer_s": 0.8
+      "dauer_s": 0.9
     }
   ],
   "gebiete": [
@@ -116,41 +116,41 @@
         "quelle": "Ski Arlberg",
         "url": "https://www.skiarlberg.at/de/warth-schroecken/live-infos/schnee-lawinenwarnbericht",
         "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "hinweise": []
       },
       "messungen": [
         {
           "station": "Warth",
-          "station_id": "07a036fd-5fa5-4290-a082-f9a08c94931b",
+          "station_id": "91fc6f42-c7a4-4d8b-a101-6f3fa7159183",
           "hoehe_m": 1478,
-          "schnee_cm": 4,
-          "veraenderung_24h_cm": -1,
-          "veraenderung_72h_cm": -44,
-          "temperatur_c": 7.8,
-          "wind_kmh": 2.9,
-          "boeen_kmh": 15.8,
-          "gemessen": "2026-12-30T13:20:00+01:00",
+          "schnee_cm": 36,
+          "veraenderung_24h_cm": 31,
+          "veraenderung_72h_cm": -12,
+          "temperatur_c": 5.4,
+          "wind_kmh": 7.2,
+          "boeen_kmh": 24.5,
+          "gemessen": "2026-12-30T21:00:00+01:00",
           "art": "gemessen",
           "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "hinweise": []
         },
         {
           "station": "Körbersee",
-          "station_id": "9692f2e3-fb56-429d-a352-8365286d01b9",
+          "station_id": "e38024ae-073e-4653-9dbf-6a1b430dda66",
           "hoehe_m": 1676,
           "schnee_cm": null,
           "veraenderung_24h_cm": null,
           "veraenderung_72h_cm": null,
-          "temperatur_c": 5.7,
+          "temperatur_c": 4.7,
           "wind_kmh": null,
           "boeen_kmh": null,
-          "gemessen": "2026-12-30T13:20:00+01:00",
+          "gemessen": "2026-12-30T21:00:00+01:00",
           "art": "gemessen",
           "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "hinweise": []
         }
       ],
@@ -160,39 +160,26 @@
           "stunden": "09-16",
           "stunden_mit_daten": 8,
           "temp_min_c": -0.6,
-          "temp_max_c": 5.4,
-          "sonne_h": 3.0,
+          "temp_max_c": 4.6,
+          "sonne_h": 2.9,
           "schneefall_tag_cm": 0.0,
           "niederschlag_tag_mm": 0.0,
           "neuschnee_bis_9uhr_cm": 0.0,
-          "wind_max_kmh": 11.2,
-          "boeen_max_kmh": 24.5,
+          "wind_max_kmh": 13.3,
+          "boeen_max_kmh": 29.2,
           "symbol": "teils sonnig",
-          "prognose_text": "Cloudy all day.",
-          "prognose_von": "2026-12-30T13:00:00+01:00",
-          "prognose_bis": "2026-12-30T16:00:00+01:00",
+          "prognose_text": null,
+          "prognose_von": null,
+          "prognose_bis": null,
           "sonnenuntergang": "2026-12-30T16:37:00+01:00",
           "liftbeginn": "08:30",
           "liftbeginn_offiziell": false,
-          "verlauf": [
-            {
-              "stunde": 13,
-              "art": "cloud"
-            },
-            {
-              "stunde": 14,
-              "art": "cloud"
-            },
-            {
-              "stunde": 15,
-              "art": "cloud"
-            }
-          ],
+          "verlauf": [],
           "wetter_code": 3,
           "wetter_codes": [
             1,
             3,
-            2,
+            3,
             3,
             3,
             3,
@@ -201,23 +188,23 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2026-12-31",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -3.7,
-          "temp_max_c": -1.2,
+          "temp_min_c": -4.2,
+          "temp_max_c": -1.4,
           "sonne_h": 0.0,
-          "schneefall_tag_cm": 7.6,
-          "niederschlag_tag_mm": 22.6,
-          "neuschnee_bis_9uhr_cm": 1.0,
-          "wind_max_kmh": 17.3,
-          "boeen_max_kmh": 50.0,
+          "schneefall_tag_cm": 7.4,
+          "niederschlag_tag_mm": 18.2,
+          "neuschnee_bis_9uhr_cm": 0.7,
+          "wind_max_kmh": 22.7,
+          "boeen_max_kmh": 59.0,
           "symbol": "Schneefall",
-          "prognose_text": "2 cm overnight. Snow (6 cm) until 2 pm, then cloudy. Gusts 50 km/h.",
+          "prognose_text": "2 cm overnight. Snow (6 cm) all day. Gusts 59 km/h.",
           "prognose_von": "2026-12-31T09:00:00+01:00",
           "prognose_bis": "2026-12-31T16:00:00+01:00",
           "sonnenuntergang": "2026-12-31T16:38:00+01:00",
@@ -246,7 +233,7 @@
             },
             {
               "stunde": 14,
-              "art": "cloud"
+              "art": "snow"
             },
             {
               "stunde": 15,
@@ -259,30 +246,30 @@
             73,
             73,
             73,
-            75,
             73,
-            3,
+            73,
+            71,
             3
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2027-01-01",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -6.8,
-          "temp_max_c": -1.0,
-          "sonne_h": 3.1,
-          "schneefall_tag_cm": 0.2,
-          "niederschlag_tag_mm": 0.4,
-          "neuschnee_bis_9uhr_cm": 10.5,
-          "wind_max_kmh": 27.4,
-          "boeen_max_kmh": 53.3,
-          "symbol": "teils sonnig",
-          "prognose_text": "2 cm overnight. Cloudy until 11 am, sunny until 2 pm, then cloudy.",
+          "temp_min_c": -7.3,
+          "temp_max_c": -0.6,
+          "sonne_h": 1.9,
+          "schneefall_tag_cm": 0.1,
+          "niederschlag_tag_mm": 0.1,
+          "neuschnee_bis_9uhr_cm": 10.2,
+          "wind_max_kmh": 34.2,
+          "boeen_max_kmh": 70.6,
+          "symbol": "bewölkt",
+          "prognose_text": "2 cm overnight. Partly cloudy until 1 pm, then cloudy. Gusts 71 km/h.",
           "prognose_von": "2027-01-01T09:00:00+01:00",
           "prognose_bis": "2027-01-01T16:00:00+01:00",
           "sonnenuntergang": "2027-01-01T16:39:00+01:00",
@@ -295,19 +282,19 @@
             },
             {
               "stunde": 10,
-              "art": "cloud"
+              "art": "partly"
             },
             {
               "stunde": 11,
-              "art": "sun"
+              "art": "partly"
             },
             {
               "stunde": 12,
-              "art": "sun"
+              "art": "partly"
             },
             {
               "stunde": 13,
-              "art": "sun"
+              "art": "cloud"
             },
             {
               "stunde": 14,
@@ -322,32 +309,32 @@
           "wetter_codes": [
             71,
             3,
-            1,
-            0,
             2,
             2,
+            3,
+            3,
             3,
             3
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2027-01-02",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -6.5,
-          "temp_max_c": -5.4,
+          "temp_min_c": -7.1,
+          "temp_max_c": -5.7,
           "sonne_h": 0.0,
           "schneefall_tag_cm": 3.9,
           "niederschlag_tag_mm": 5.5,
-          "neuschnee_bis_9uhr_cm": 18.2,
-          "wind_max_kmh": 4.2,
-          "boeen_max_kmh": 13.3,
+          "neuschnee_bis_9uhr_cm": 19.3,
+          "wind_max_kmh": 2.5,
+          "boeen_max_kmh": 13.0,
           "symbol": "Schneefall",
-          "prognose_text": "8 cm overnight. Snow (4 cm) all day.",
+          "prognose_text": "10 cm overnight. Snow (3 cm) until 2 pm, then cloudy till sunset.",
           "prognose_von": "2027-01-02T09:00:00+01:00",
           "prognose_bis": "2027-01-02T16:00:00+01:00",
           "sonnenuntergang": "2027-01-02T16:40:00+01:00",
@@ -376,11 +363,11 @@
             },
             {
               "stunde": 14,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 15,
-              "art": "snow"
+              "art": "cloud"
             }
           ],
           "wetter_code": 73,
@@ -396,21 +383,25 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         }
       ],
       "lawine": {
         "stufen": [
           {
+            "stufe": 1,
+            "bereich": "unter treeline m"
+          },
+          {
             "stufe": 2,
-            "bereich": "alle Höhen"
+            "bereich": "über treeline m"
           }
         ],
-        "gueltig_von": "2026-12-29T17:00:00+01:00",
-        "gueltig_bis": "2026-12-30T17:00:00+01:00",
+        "gueltig_von": "2026-12-30T17:00:00+01:00",
+        "gueltig_bis": "2026-12-31T17:00:00+01:00",
         "quelle": "Lawinenwarndienst Vorarlberg",
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false
       },
       "lifte": {
@@ -418,8 +409,8 @@
         "gesamt": 15,
         "quelle": "Ski Arlberg",
         "url": "https://www.skiarlberg.at/en/_affiliates-en/affiliate-cable-cars-lifts-skiarlberg-warth-schroecken",
-        "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "gemeldet": "2026-12-30T16:15:00+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false
       },
       "pisten": {
@@ -427,8 +418,8 @@
         "gesamt": 37,
         "quelle": "Ski Arlberg",
         "url": "https://www.skiarlberg.at/en/_affiliates-en/affiliate-ski-runs-skiarlberg-lechzuers",
-        "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "gemeldet": "2026-12-30T16:30:00+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "farben": {
           "blau": {
@@ -457,7 +448,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Warth-Schröcken",
           "url": "https://www.warth-schroecken.at/de/winter/preise-tarife/tickets-warth-schroecken.html",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2026-12-31",
@@ -469,7 +460,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Warth-Schröcken",
           "url": "https://www.warth-schroecken.at/de/winter/preise-tarife/tickets-warth-schroecken.html",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2027-01-01",
@@ -481,7 +472,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Warth-Schröcken",
           "url": "https://www.warth-schroecken.at/de/winter/preise-tarife/tickets-warth-schroecken.html",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2027-01-02",
@@ -493,7 +484,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Warth-Schröcken",
           "url": "https://www.warth-schroecken.at/de/winter/preise-tarife/tickets-warth-schroecken.html",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         }
       ]
     },
@@ -509,42 +500,42 @@
         "art": "vom Skigebiet gemeldet",
         "quelle": "Bregenzerwald Tourismus",
         "url": "https://www.bregenzerwald.at/berichte/schneebericht/",
-        "gemeldet": "2026-12-30T09:45:00+01:00",
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "gemeldet": "2026-12-30T17:01:00+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "hinweise": []
       },
       "messungen": [
         {
           "station": "Damüls Hertehof",
-          "station_id": "31c6505b-2c31-4705-8a66-a03b6cfb3c18",
+          "station_id": "52264a81-14df-415d-84b8-73209b086d3f",
           "hoehe_m": 1573,
-          "schnee_cm": 88,
-          "veraenderung_24h_cm": -2,
-          "veraenderung_72h_cm": -4,
-          "temperatur_c": 6.9,
+          "schnee_cm": 89,
+          "veraenderung_24h_cm": -1,
+          "veraenderung_72h_cm": -2,
+          "temperatur_c": 5.1,
           "wind_kmh": 7.6,
-          "boeen_kmh": 14.8,
-          "gemessen": "2026-12-30T13:20:00+01:00",
+          "boeen_kmh": 44.6,
+          "gemessen": "2026-12-30T21:00:00+01:00",
           "art": "gemessen",
           "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "hinweise": []
         },
         {
           "station": "Faschina",
-          "station_id": "6045b421-57cd-49d2-a753-5ecc5c6cc5dd",
+          "station_id": "3d45b309-9a2b-4aad-9def-0508d351cbf1",
           "hoehe_m": 1487,
-          "schnee_cm": 65,
-          "veraenderung_24h_cm": -1,
-          "veraenderung_72h_cm": 0,
-          "temperatur_c": 7.7,
+          "schnee_cm": 67,
+          "veraenderung_24h_cm": 2,
+          "veraenderung_72h_cm": 1,
+          "temperatur_c": 6.1,
           "wind_kmh": null,
           "boeen_kmh": null,
-          "gemessen": "2026-12-30T13:20:00+01:00",
+          "gemessen": "2026-12-30T21:00:00+01:00",
           "art": "gemessen",
           "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "hinweise": []
         }
       ],
@@ -554,39 +545,26 @@
           "stunden": "09-16",
           "stunden_mit_daten": 8,
           "temp_min_c": 1.4,
-          "temp_max_c": 4.1,
-          "sonne_h": 1.8,
+          "temp_max_c": 3.8,
+          "sonne_h": 1.7,
           "schneefall_tag_cm": 0.0,
           "niederschlag_tag_mm": 0.0,
           "neuschnee_bis_9uhr_cm": 0.0,
-          "wind_max_kmh": 12.2,
-          "boeen_max_kmh": 24.5,
+          "wind_max_kmh": 13.3,
+          "boeen_max_kmh": 28.4,
           "symbol": "bewölkt",
-          "prognose_text": "Cloudy all day.",
-          "prognose_von": "2026-12-30T13:00:00+01:00",
-          "prognose_bis": "2026-12-30T16:00:00+01:00",
+          "prognose_text": null,
+          "prognose_von": null,
+          "prognose_bis": null,
           "sonnenuntergang": "2026-12-30T16:38:00+01:00",
           "liftbeginn": "09:00",
           "liftbeginn_offiziell": true,
-          "verlauf": [
-            {
-              "stunde": 13,
-              "art": "cloud"
-            },
-            {
-              "stunde": 14,
-              "art": "cloud"
-            },
-            {
-              "stunde": 15,
-              "art": "cloud"
-            }
-          ],
+          "verlauf": [],
           "wetter_code": 3,
           "wetter_codes": [
             3,
             3,
-            2,
+            3,
             3,
             3,
             3,
@@ -595,23 +573,23 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2026-12-31",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -4.5,
-          "temp_max_c": -2.1,
-          "sonne_h": 0.4,
-          "schneefall_tag_cm": 4.7,
-          "niederschlag_tag_mm": 9.2,
+          "temp_min_c": -4.7,
+          "temp_max_c": -2.3,
+          "sonne_h": 0.0,
+          "schneefall_tag_cm": 5.8,
+          "niederschlag_tag_mm": 13.1,
           "neuschnee_bis_9uhr_cm": 2.0,
-          "wind_max_kmh": 23.8,
-          "boeen_max_kmh": 68.0,
+          "wind_max_kmh": 22.0,
+          "boeen_max_kmh": 76.3,
           "symbol": "Schneefall",
-          "prognose_text": "3 cm overnight. Snow (3 cm) all day. Gusts 68 km/h.",
+          "prognose_text": "3 cm overnight. Snow (4 cm) until 2 pm, then cloudy. Gusts 76 km/h.",
           "prognose_von": "2026-12-31T09:00:00+01:00",
           "prognose_bis": "2026-12-31T16:00:00+01:00",
           "sonnenuntergang": "2026-12-31T16:39:00+01:00",
@@ -628,7 +606,7 @@
             },
             {
               "stunde": 11,
-              "art": "cloud"
+              "art": "snow"
             },
             {
               "stunde": 12,
@@ -644,7 +622,7 @@
             },
             {
               "stunde": 15,
-              "art": "partly"
+              "art": "cloud"
             }
           ],
           "wetter_code": 73,
@@ -652,31 +630,31 @@
             73,
             73,
             73,
-            71,
+            73,
             73,
             73,
             3,
-            0
+            3
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2027-01-01",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -6.6,
-          "temp_max_c": -2.0,
-          "sonne_h": 3.4,
+          "temp_min_c": -6.8,
+          "temp_max_c": -1.5,
+          "sonne_h": 2.7,
           "schneefall_tag_cm": 0.0,
           "niederschlag_tag_mm": 0.0,
-          "neuschnee_bis_9uhr_cm": 7.3,
-          "wind_max_kmh": 34.2,
-          "boeen_max_kmh": 63.7,
+          "neuschnee_bis_9uhr_cm": 9.0,
+          "wind_max_kmh": 40.7,
+          "boeen_max_kmh": 74.9,
           "symbol": "teils sonnig",
-          "prognose_text": "Sunny until 2 pm, then cloudy till sunset. Gusts 64 km/h.",
+          "prognose_text": "1 cm overnight. Partly cloudy until 1 pm, then cloudy. Gusts 75 km/h.",
           "prognose_von": "2027-01-01T09:00:00+01:00",
           "prognose_bis": "2027-01-01T16:00:00+01:00",
           "sonnenuntergang": "2027-01-01T16:40:00+01:00",
@@ -685,23 +663,23 @@
           "verlauf": [
             {
               "stunde": 9,
-              "art": "cloud"
+              "art": "partly"
             },
             {
               "stunde": 10,
-              "art": "partly"
+              "art": "sun"
             },
             {
               "stunde": 11,
-              "art": "sun"
+              "art": "partly"
             },
             {
               "stunde": 12,
-              "art": "sun"
+              "art": "partly"
             },
             {
               "stunde": 13,
-              "art": "partly"
+              "art": "cloud"
             },
             {
               "stunde": 14,
@@ -715,33 +693,33 @@
           "wetter_code": 3,
           "wetter_codes": [
             3,
-            3,
             1,
-            0,
-            3,
             2,
+            3,
+            3,
+            3,
             3,
             3
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2027-01-02",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -6.7,
-          "temp_max_c": -5.7,
+          "temp_min_c": -6.6,
+          "temp_max_c": -6.1,
           "sonne_h": 0.0,
-          "schneefall_tag_cm": 3.5,
-          "niederschlag_tag_mm": 5.0,
-          "neuschnee_bis_9uhr_cm": 16.9,
-          "wind_max_kmh": 4.8,
-          "boeen_max_kmh": 15.1,
+          "schneefall_tag_cm": 4.6,
+          "niederschlag_tag_mm": 6.6,
+          "neuschnee_bis_9uhr_cm": 16.8,
+          "wind_max_kmh": 4.1,
+          "boeen_max_kmh": 16.2,
           "symbol": "Schneefall",
-          "prognose_text": "10 cm overnight. Snow (3 cm) all day.",
+          "prognose_text": "9 cm overnight. Snow (3 cm) until 2 pm, then cloudy till sunset.",
           "prognose_von": "2027-01-02T09:00:00+01:00",
           "prognose_bis": "2027-01-02T16:00:00+01:00",
           "sonnenuntergang": "2027-01-02T16:41:00+01:00",
@@ -770,17 +748,17 @@
             },
             {
               "stunde": 14,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 15,
-              "art": "snow"
+              "art": "cloud"
             }
           ],
           "wetter_code": 73,
           "wetter_codes": [
-            73,
-            73,
+            75,
+            75,
             73,
             73,
             73,
@@ -790,21 +768,25 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         }
       ],
       "lawine": {
         "stufen": [
           {
+            "stufe": 1,
+            "bereich": "unter treeline m"
+          },
+          {
             "stufe": 2,
-            "bereich": "alle Höhen"
+            "bereich": "über treeline m"
           }
         ],
-        "gueltig_von": "2026-12-29T17:00:00+01:00",
-        "gueltig_bis": "2026-12-30T17:00:00+01:00",
+        "gueltig_von": "2026-12-30T17:00:00+01:00",
+        "gueltig_bis": "2026-12-31T17:00:00+01:00",
         "quelle": "Lawinenwarndienst Vorarlberg",
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false
       },
       "lifte": {
@@ -812,8 +794,8 @@
         "gesamt": 21,
         "quelle": "Damüls-Mellau",
         "url": "https://www.damuels-mellau.at/SkigebieteManager/Micado.SkigebieteManager.Plugin.PropertyApi/ListProperties.api?client=http://ski.damuels-mellau.at&region=damuels-mellau&lang=de",
-        "gemeldet": "2026-12-30T09:45:20+01:00",
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "gemeldet": "2026-12-30T17:00:23+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "hinweis": "ohne Faschina"
       },
@@ -822,8 +804,8 @@
         "gesamt": 43,
         "quelle": "Damüls-Mellau",
         "url": "https://www.damuels-mellau.at/SkigebieteManager/Micado.SkigebieteManager.Plugin.PropertyApi/ListProperties.api?client=http://ski.damuels-mellau.at&region=damuels-mellau&lang=de",
-        "gemeldet": "2026-12-30T09:45:20+01:00",
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "gemeldet": "2026-12-30T17:00:23+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "offen_km": 86,
         "gesamt_km": 98,
@@ -855,7 +837,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Damüls-Mellau",
           "url": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2026-12-31",
@@ -867,7 +849,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Damüls-Mellau",
           "url": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2027-01-01",
@@ -879,7 +861,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Damüls-Mellau",
           "url": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2027-01-02",
@@ -891,7 +873,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Damüls-Mellau",
           "url": "https://www.damuels-mellau.at/de/skipass-bis-2-5-tage.html",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         }
       ]
     },
@@ -908,7 +890,7 @@
         "quelle": "Silvretta Montafon",
         "url": "https://www.silvretta-montafon.at/api/vue/liveinfo/de/content_area",
         "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "hinweise": [
           "Quelle nennt keinen Neuschnee, keinen Schneezustand und keine Meldezeit"
@@ -917,18 +899,18 @@
       "messungen": [
         {
           "station": "Silvretta Nova",
-          "station_id": "96e41da0-225d-492a-beaf-a38c29c08711",
+          "station_id": "ea5fcb6f-65af-436d-be34-74649a093488",
           "hoehe_m": 1960,
           "schnee_cm": 104,
           "veraenderung_24h_cm": -2,
-          "veraenderung_72h_cm": -6,
-          "temperatur_c": 8.0,
-          "wind_kmh": 6.5,
-          "boeen_kmh": 32.4,
-          "gemessen": "2026-12-30T13:20:00+01:00",
+          "veraenderung_72h_cm": -5,
+          "temperatur_c": 3.8,
+          "wind_kmh": 13.0,
+          "boeen_kmh": 37.1,
+          "gemessen": "2026-12-30T21:00:00+01:00",
           "art": "gemessen",
           "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "hinweise": []
         }
       ],
@@ -937,35 +919,22 @@
           "datum": "2026-12-30",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": 3.4,
-          "temp_max_c": 4.6,
-          "sonne_h": 0.5,
+          "temp_min_c": 3.3,
+          "temp_max_c": 4.1,
+          "sonne_h": 0.0,
           "schneefall_tag_cm": 0.0,
           "niederschlag_tag_mm": 0.0,
           "neuschnee_bis_9uhr_cm": 0.0,
-          "wind_max_kmh": 18.0,
-          "boeen_max_kmh": 38.5,
+          "wind_max_kmh": 22.0,
+          "boeen_max_kmh": 48.2,
           "symbol": "bewölkt",
-          "prognose_text": "Cloudy all day. Gusts 38 km/h.",
-          "prognose_von": "2026-12-30T13:00:00+01:00",
-          "prognose_bis": "2026-12-30T16:00:00+01:00",
+          "prognose_text": null,
+          "prognose_von": null,
+          "prognose_bis": null,
           "sonnenuntergang": "2026-12-30T16:39:00+01:00",
           "liftbeginn": "08:30",
           "liftbeginn_offiziell": true,
-          "verlauf": [
-            {
-              "stunde": 13,
-              "art": "cloud"
-            },
-            {
-              "stunde": 14,
-              "art": "cloud"
-            },
-            {
-              "stunde": 15,
-              "art": "cloud"
-            }
-          ],
+          "verlauf": [],
           "wetter_code": 3,
           "wetter_codes": [
             3,
@@ -979,23 +948,23 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2026-12-31",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -5.1,
-          "temp_max_c": -0.2,
+          "temp_min_c": -4.5,
+          "temp_max_c": -0.8,
           "sonne_h": 0.0,
           "schneefall_tag_cm": 3.1,
-          "niederschlag_tag_mm": 7.2,
+          "niederschlag_tag_mm": 8.3,
           "neuschnee_bis_9uhr_cm": 0.1,
-          "wind_max_kmh": 17.6,
-          "boeen_max_kmh": 46.8,
+          "wind_max_kmh": 15.8,
+          "boeen_max_kmh": 37.4,
           "symbol": "Schneefall",
-          "prognose_text": "Cloudy until 11 am, then snow (3 cm) till sunset. Gusts 47 km/h.",
+          "prognose_text": "Cloudy until 1 pm, snow (3 cm) until 3 pm, then cloudy. Gusts 37 km/h.",
           "prognose_von": "2026-12-31T09:00:00+01:00",
           "prognose_bis": "2026-12-31T16:00:00+01:00",
           "sonnenuntergang": "2026-12-31T16:40:00+01:00",
@@ -1012,11 +981,11 @@
             },
             {
               "stunde": 11,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 12,
-              "art": "snow"
+              "art": "rain"
             },
             {
               "stunde": 13,
@@ -1024,27 +993,27 @@
             },
             {
               "stunde": 14,
-              "art": "rain"
+              "art": "snow"
             },
             {
               "stunde": 15,
               "art": "cloud"
             }
           ],
-          "wetter_code": 71,
+          "wetter_code": 3,
           "wetter_codes": [
             71,
             3,
-            71,
-            71,
+            3,
+            3,
             71,
             73,
-            71,
+            73,
             3
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
@@ -1052,15 +1021,15 @@
           "stunden": "09-16",
           "stunden_mit_daten": 8,
           "temp_min_c": -7.1,
-          "temp_max_c": -2.4,
-          "sonne_h": 3.7,
+          "temp_max_c": -2.0,
+          "sonne_h": 1.7,
           "schneefall_tag_cm": 0.0,
           "niederschlag_tag_mm": 0.0,
-          "neuschnee_bis_9uhr_cm": 3.2,
-          "wind_max_kmh": 40.0,
-          "boeen_max_kmh": 79.9,
-          "symbol": "teils sonnig",
-          "prognose_text": "Sunny until 1 pm, then cloudy till sunset. Gusts 80 km/h.",
+          "neuschnee_bis_9uhr_cm": 3.6,
+          "wind_max_kmh": 43.6,
+          "boeen_max_kmh": 88.2,
+          "symbol": "bewölkt",
+          "prognose_text": "Sunny until 1 pm, then cloudy till sunset. Gusts 88 km/h.",
           "prognose_von": "2027-01-01T09:00:00+01:00",
           "prognose_bis": "2027-01-01T16:00:00+01:00",
           "sonnenuntergang": "2027-01-01T16:41:00+01:00",
@@ -1073,15 +1042,15 @@
             },
             {
               "stunde": 10,
-              "art": "sun"
+              "art": "partly"
             },
             {
               "stunde": 11,
-              "art": "sun"
+              "art": "cloud"
             },
             {
               "stunde": 12,
-              "art": "sun"
+              "art": "partly"
             },
             {
               "stunde": 13,
@@ -1098,10 +1067,10 @@
           ],
           "wetter_code": 3,
           "wetter_codes": [
-            1,
-            1,
-            2,
-            1,
+            0,
+            3,
+            3,
+            3,
             3,
             3,
             3,
@@ -1109,23 +1078,23 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2027-01-02",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -9.9,
-          "temp_max_c": -5.5,
+          "temp_min_c": -8.9,
+          "temp_max_c": -6.3,
           "sonne_h": 0.0,
-          "schneefall_tag_cm": 2.2,
-          "niederschlag_tag_mm": 3.2,
-          "neuschnee_bis_9uhr_cm": 8.7,
-          "wind_max_kmh": 5.5,
-          "boeen_max_kmh": 20.9,
+          "schneefall_tag_cm": 2.0,
+          "niederschlag_tag_mm": 2.8,
+          "neuschnee_bis_9uhr_cm": 10.7,
+          "wind_max_kmh": 5.6,
+          "boeen_max_kmh": 20.2,
           "symbol": "Schneefall",
-          "prognose_text": "6 cm overnight. Cloudy until 1 pm, then snow (1 cm) till sunset.",
+          "prognose_text": "7 cm overnight. Cloudy all day.",
           "prognose_von": "2027-01-02T09:00:00+01:00",
           "prognose_bis": "2027-01-02T16:00:00+01:00",
           "sonnenuntergang": "2027-01-02T16:42:00+01:00",
@@ -1138,7 +1107,7 @@
             },
             {
               "stunde": 10,
-              "art": "cloud"
+              "art": "snow"
             },
             {
               "stunde": 11,
@@ -1150,45 +1119,49 @@
             },
             {
               "stunde": 13,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 14,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 15,
-              "art": "snow"
+              "art": "cloud"
             }
           ],
           "wetter_code": 73,
           "wetter_codes": [
+            73,
+            73,
+            73,
+            73,
+            73,
+            73,
             71,
-            71,
-            71,
-            73,
-            73,
-            73,
-            73,
-            73
+            71
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         }
       ],
       "lawine": {
         "stufen": [
           {
+            "stufe": 1,
+            "bereich": "unter treeline m"
+          },
+          {
             "stufe": 2,
-            "bereich": "alle Höhen"
+            "bereich": "über treeline m"
           }
         ],
-        "gueltig_von": "2026-12-29T17:00:00+01:00",
-        "gueltig_bis": "2026-12-30T17:00:00+01:00",
+        "gueltig_von": "2026-12-30T17:00:00+01:00",
+        "gueltig_bis": "2026-12-31T17:00:00+01:00",
         "quelle": "Lawinenwarndienst Vorarlberg",
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false
       },
       "lifte": {
@@ -1197,7 +1170,7 @@
         "quelle": "Silvretta Montafon",
         "url": "https://www.silvretta-montafon.at/api/vue/liveinfo/de/content_area",
         "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "hinweis": "Gesamtzahl nicht in der Quelle"
       },
@@ -1207,7 +1180,7 @@
         "quelle": "Silvretta Montafon",
         "url": "https://www.silvretta-montafon.at/de/info-service/lift-info",
         "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "offen_km": 116,
         "gesamt_km": null,
@@ -1230,18 +1203,6 @@
       },
       "tickets": [
         {
-          "datum": "2026-12-30",
-          "waehrung": "EUR",
-          "person": "Erwachsene",
-          "art": "dynamisch",
-          "tag": 89.5,
-          "halbtag": 60.0,
-          "halbtag_ab": "12:30",
-          "quelle": "Silvretta Montafon",
-          "url": "https://www.silvretta-montafon.at/de/shop/1-tag-silvretta-montafon_t_633722",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
-        },
-        {
           "datum": "2026-12-31",
           "waehrung": "EUR",
           "person": "Erwachsene",
@@ -1251,7 +1212,7 @@
           "halbtag_ab": "12:30",
           "quelle": "Silvretta Montafon",
           "url": "https://www.silvretta-montafon.at/de/shop/1-tag-silvretta-montafon_t_633722",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2027-01-01",
@@ -1263,7 +1224,7 @@
           "halbtag_ab": "12:30",
           "quelle": "Silvretta Montafon",
           "url": "https://www.silvretta-montafon.at/de/shop/1-tag-silvretta-montafon_t_633722",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2027-01-02",
@@ -1275,7 +1236,7 @@
           "halbtag_ab": "12:30",
           "quelle": "Silvretta Montafon",
           "url": "https://www.silvretta-montafon.at/de/shop/1-tag-silvretta-montafon_t_633722",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         }
       ]
     },
@@ -1292,25 +1253,25 @@
         "quelle": "Golm",
         "url": "https://www.golm.at/de/aktuelles",
         "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "hinweise": []
       },
       "messungen": [
         {
           "station": "Golm Grüneck",
-          "station_id": "7075480b-31e4-4668-ae45-dc531eba7803",
+          "station_id": "71bcc715-31f2-47f0-87b9-e70418f0e7e3",
           "hoehe_m": 1919,
-          "schnee_cm": 70,
-          "veraenderung_24h_cm": 0,
-          "veraenderung_72h_cm": -4,
-          "temperatur_c": 4.7,
-          "wind_kmh": 4.3,
-          "boeen_kmh": 21.6,
-          "gemessen": "2026-12-30T13:20:00+01:00",
+          "schnee_cm": 69,
+          "veraenderung_24h_cm": -3,
+          "veraenderung_72h_cm": -5,
+          "temperatur_c": 1.2,
+          "wind_kmh": 23.4,
+          "boeen_kmh": 85.7,
+          "gemessen": "2026-12-30T21:00:00+01:00",
           "art": "gemessen",
           "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "hinweise": []
         }
       ],
@@ -1319,40 +1280,27 @@
           "datum": "2026-12-30",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": 1.8,
-          "temp_max_c": 3.1,
-          "sonne_h": 1.8,
+          "temp_min_c": 0.6,
+          "temp_max_c": 2.6,
+          "sonne_h": 0.7,
           "schneefall_tag_cm": 0.0,
           "niederschlag_tag_mm": 0.0,
           "neuschnee_bis_9uhr_cm": 0.0,
-          "wind_max_kmh": 37.1,
-          "boeen_max_kmh": 65.9,
+          "wind_max_kmh": 36.4,
+          "boeen_max_kmh": 74.5,
           "symbol": "bewölkt",
-          "prognose_text": "Cloudy all day. Gusts 66 km/h.",
-          "prognose_von": "2026-12-30T13:00:00+01:00",
-          "prognose_bis": "2026-12-30T16:00:00+01:00",
+          "prognose_text": null,
+          "prognose_von": null,
+          "prognose_bis": null,
           "sonnenuntergang": "2026-12-30T16:39:00+01:00",
           "liftbeginn": "08:15",
           "liftbeginn_offiziell": true,
-          "verlauf": [
-            {
-              "stunde": 13,
-              "art": "cloud"
-            },
-            {
-              "stunde": 14,
-              "art": "cloud"
-            },
-            {
-              "stunde": 15,
-              "art": "cloud"
-            }
-          ],
+          "verlauf": [],
           "wetter_code": 3,
           "wetter_codes": [
             3,
             3,
-            2,
+            3,
             3,
             3,
             3,
@@ -1361,23 +1309,23 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2026-12-31",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -4.6,
-          "temp_max_c": -2.2,
+          "temp_min_c": -4.4,
+          "temp_max_c": -2.0,
           "sonne_h": 0.0,
-          "schneefall_tag_cm": 4.1,
-          "niederschlag_tag_mm": 8.9,
-          "neuschnee_bis_9uhr_cm": 1.1,
-          "wind_max_kmh": 16.2,
-          "boeen_max_kmh": 55.1,
+          "schneefall_tag_cm": 3.0,
+          "niederschlag_tag_mm": 7.1,
+          "neuschnee_bis_9uhr_cm": 1.0,
+          "wind_max_kmh": 13.0,
+          "boeen_max_kmh": 41.8,
           "symbol": "Schneefall",
-          "prognose_text": "1 cm overnight. Snow (4 cm) until 2 pm, then cloudy. Gusts 55 km/h.",
+          "prognose_text": "1 cm overnight. Snow (2 cm) until 2 pm, then cloudy. Gusts 42 km/h.",
           "prognose_von": "2026-12-31T09:00:00+01:00",
           "prognose_bis": "2026-12-31T16:00:00+01:00",
           "sonnenuntergang": "2026-12-31T16:40:00+01:00",
@@ -1386,7 +1334,7 @@
           "verlauf": [
             {
               "stunde": 9,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 10,
@@ -1413,36 +1361,36 @@
               "art": "cloud"
             }
           ],
-          "wetter_code": 73,
+          "wetter_code": 71,
           "wetter_codes": [
             71,
             71,
+            71,
             73,
             71,
             73,
-            73,
-            3,
-            1
+            71,
+            3
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2027-01-01",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -8.3,
-          "temp_max_c": -3.8,
-          "sonne_h": 3.1,
+          "temp_min_c": -8.2,
+          "temp_max_c": -3.6,
+          "sonne_h": 1.4,
           "schneefall_tag_cm": 0.0,
           "niederschlag_tag_mm": 0.0,
-          "neuschnee_bis_9uhr_cm": 5.8,
-          "wind_max_kmh": 51.1,
-          "boeen_max_kmh": 98.3,
-          "symbol": "teils sonnig",
-          "prognose_text": "Sunny until 1 pm, then cloudy till sunset. Gusts 98 km/h.",
+          "neuschnee_bis_9uhr_cm": 5.3,
+          "wind_max_kmh": 58.0,
+          "boeen_max_kmh": 110.5,
+          "symbol": "bewölkt",
+          "prognose_text": "1 cm overnight. Cloudy all day. Gusts 110 km/h.",
           "prognose_von": "2027-01-01T09:00:00+01:00",
           "prognose_bis": "2027-01-01T16:00:00+01:00",
           "sonnenuntergang": "2027-01-01T16:41:00+01:00",
@@ -1451,15 +1399,15 @@
           "verlauf": [
             {
               "stunde": 9,
-              "art": "sun"
+              "art": "partly"
             },
             {
               "stunde": 10,
-              "art": "sun"
+              "art": "cloud"
             },
             {
               "stunde": 11,
-              "art": "sun"
+              "art": "cloud"
             },
             {
               "stunde": 12,
@@ -1480,10 +1428,10 @@
           ],
           "wetter_code": 3,
           "wetter_codes": [
-            2,
             1,
-            2,
-            2,
+            3,
+            3,
+            3,
             3,
             3,
             3,
@@ -1491,23 +1439,23 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2027-01-02",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -11.2,
-          "temp_max_c": -7.5,
+          "temp_min_c": -9.6,
+          "temp_max_c": -7.4,
           "sonne_h": 0.0,
-          "schneefall_tag_cm": 3.5,
-          "niederschlag_tag_mm": 5.0,
-          "neuschnee_bis_9uhr_cm": 14.6,
-          "wind_max_kmh": 5.9,
-          "boeen_max_kmh": 21.6,
+          "schneefall_tag_cm": 3.7,
+          "niederschlag_tag_mm": 5.3,
+          "neuschnee_bis_9uhr_cm": 15.9,
+          "wind_max_kmh": 5.2,
+          "boeen_max_kmh": 18.7,
           "symbol": "Schneefall",
-          "prognose_text": "9 cm overnight. Snow (3 cm) all day.",
+          "prognose_text": "11 cm overnight. Snow (2 cm) until 1 pm, then cloudy till sunset.",
           "prognose_von": "2027-01-02T09:00:00+01:00",
           "prognose_bis": "2027-01-02T16:00:00+01:00",
           "sonnenuntergang": "2027-01-02T16:42:00+01:00",
@@ -1532,15 +1480,15 @@
             },
             {
               "stunde": 13,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 14,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 15,
-              "art": "snow"
+              "art": "cloud"
             }
           ],
           "wetter_code": 73,
@@ -1556,21 +1504,25 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         }
       ],
       "lawine": {
         "stufen": [
           {
+            "stufe": 1,
+            "bereich": "unter treeline m"
+          },
+          {
             "stufe": 2,
-            "bereich": "alle Höhen"
+            "bereich": "über treeline m"
           }
         ],
-        "gueltig_von": "2026-12-29T17:00:00+01:00",
-        "gueltig_bis": "2026-12-30T17:00:00+01:00",
+        "gueltig_von": "2026-12-30T17:00:00+01:00",
+        "gueltig_bis": "2026-12-31T17:00:00+01:00",
         "quelle": "Lawinenwarndienst Vorarlberg",
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false
       },
       "lifte": {
@@ -1579,7 +1531,7 @@
         "quelle": "Golm",
         "url": "https://www.golm.at/de/aktuelles",
         "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false
       },
       "pisten": {
@@ -1588,7 +1540,7 @@
         "quelle": "Golm",
         "url": "https://www.golm.at/de/aktuelles",
         "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "hinweis": "ohne Skirouten, Übungshänge als blau",
         "farben": {
@@ -1614,12 +1566,12 @@
           "waehrung": "EUR",
           "person": "Erwachsene",
           "art": "dynamisch",
-          "tag": 79.5,
+          "tag": null,
           "halbtag": 70.0,
           "halbtag_ab": "11:30",
           "quelle": "Golm",
           "url": "https://shop.gsl-tourismus.at/products/ski-online",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2026-12-31",
@@ -1631,7 +1583,7 @@
           "halbtag_ab": "11:30",
           "quelle": "Golm",
           "url": "https://shop.gsl-tourismus.at/products/ski-online",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         }
       ]
     },
@@ -1648,41 +1600,41 @@
         "quelle": "Ski Arlberg",
         "url": "https://www.skiarlberg.at/de/lech-zuers/live-infos/schnee-lawinenwarnbericht",
         "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "hinweise": []
       },
       "messungen": [
         {
           "station": "Zürs Hexenboden",
-          "station_id": "c2f216b1-243d-4a22-9173-84502e589c60",
+          "station_id": "cba9609a-03eb-4a44-953a-fd371114f8c3",
           "hoehe_m": 1920,
           "schnee_cm": 84,
-          "veraenderung_24h_cm": -1,
+          "veraenderung_24h_cm": -2,
           "veraenderung_72h_cm": -6,
-          "temperatur_c": 6.7,
-          "wind_kmh": 29.5,
-          "boeen_kmh": 48.2,
-          "gemessen": "2026-12-30T13:20:00+01:00",
+          "temperatur_c": 2.7,
+          "wind_kmh": 34.9,
+          "boeen_kmh": 53.6,
+          "gemessen": "2026-12-30T21:00:00+01:00",
           "art": "gemessen",
           "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "hinweise": []
         },
         {
           "station": "Lech/Arlberg",
-          "station_id": "c955c252-2d7c-4d88-b605-3c0049ba23d5",
+          "station_id": "76d718e8-e669-4a0d-8554-6b148d16954b",
           "hoehe_m": 1442,
-          "schnee_cm": 57,
+          "schnee_cm": 56,
           "veraenderung_24h_cm": -1,
-          "veraenderung_72h_cm": -4,
-          "temperatur_c": 0.7,
-          "wind_kmh": 1.4,
-          "boeen_kmh": 7.6,
-          "gemessen": "2026-12-30T13:20:00+01:00",
+          "veraenderung_72h_cm": -5,
+          "temperatur_c": 5.9,
+          "wind_kmh": 9.7,
+          "boeen_kmh": 34.9,
+          "gemessen": "2026-12-30T21:00:00+01:00",
           "art": "gemessen",
           "quelle": "avalanche.report, Lawinenwarndienste (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "hinweise": []
         }
       ],
@@ -1692,39 +1644,26 @@
           "stunden": "09-16",
           "stunden_mit_daten": 8,
           "temp_min_c": -0.9,
-          "temp_max_c": 2.9,
-          "sonne_h": 2.2,
+          "temp_max_c": 2.8,
+          "sonne_h": 2.8,
           "schneefall_tag_cm": 0.0,
           "niederschlag_tag_mm": 0.0,
           "neuschnee_bis_9uhr_cm": 0.0,
-          "wind_max_kmh": 10.8,
-          "boeen_max_kmh": 20.2,
+          "wind_max_kmh": 15.1,
+          "boeen_max_kmh": 25.9,
           "symbol": "teils sonnig",
-          "prognose_text": "Cloudy all day.",
-          "prognose_von": "2026-12-30T13:00:00+01:00",
-          "prognose_bis": "2026-12-30T16:00:00+01:00",
+          "prognose_text": null,
+          "prognose_von": null,
+          "prognose_bis": null,
           "sonnenuntergang": "2026-12-30T16:37:00+01:00",
           "liftbeginn": "08:30",
           "liftbeginn_offiziell": false,
-          "verlauf": [
-            {
-              "stunde": 13,
-              "art": "cloud"
-            },
-            {
-              "stunde": 14,
-              "art": "cloud"
-            },
-            {
-              "stunde": 15,
-              "art": "cloud"
-            }
-          ],
+          "verlauf": [],
           "wetter_code": 3,
           "wetter_codes": [
             2,
             2,
-            2,
+            3,
             3,
             3,
             3,
@@ -1733,23 +1672,23 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2026-12-31",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -5.2,
-          "temp_max_c": -2.1,
+          "temp_min_c": -4.6,
+          "temp_max_c": -2.3,
           "sonne_h": 0.0,
-          "schneefall_tag_cm": 5.7,
-          "niederschlag_tag_mm": 12.6,
+          "schneefall_tag_cm": 4.1,
+          "niederschlag_tag_mm": 8.1,
           "neuschnee_bis_9uhr_cm": 0.8,
-          "wind_max_kmh": 29.5,
-          "boeen_max_kmh": 71.3,
+          "wind_max_kmh": 30.2,
+          "boeen_max_kmh": 79.6,
           "symbol": "Schneefall",
-          "prognose_text": "1 cm overnight. Snow (5 cm) until 2 pm, then cloudy. Gusts 71 km/h.",
+          "prognose_text": "1 cm overnight. Cloudy until 11 am, then snow (3 cm). Gusts 80 km/h.",
           "prognose_von": "2026-12-31T09:00:00+01:00",
           "prognose_bis": "2026-12-31T16:00:00+01:00",
           "sonnenuntergang": "2026-12-31T16:38:00+01:00",
@@ -1758,11 +1697,11 @@
           "verlauf": [
             {
               "stunde": 9,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 10,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 11,
@@ -1778,19 +1717,19 @@
             },
             {
               "stunde": 14,
-              "art": "cloud"
+              "art": "snow"
             },
             {
               "stunde": 15,
               "art": "cloud"
             }
           ],
-          "wetter_code": 73,
+          "wetter_code": 71,
           "wetter_codes": [
             71,
-            73,
-            73,
-            73,
+            71,
+            71,
+            71,
             73,
             73,
             71,
@@ -1798,23 +1737,23 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2027-01-01",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -8.0,
-          "temp_max_c": -1.6,
-          "sonne_h": 3.8,
+          "temp_min_c": -7.9,
+          "temp_max_c": -1.5,
+          "sonne_h": 3.0,
           "schneefall_tag_cm": 0.1,
           "niederschlag_tag_mm": 0.2,
-          "neuschnee_bis_9uhr_cm": 9.6,
-          "wind_max_kmh": 17.3,
-          "boeen_max_kmh": 43.6,
+          "neuschnee_bis_9uhr_cm": 7.8,
+          "wind_max_kmh": 22.0,
+          "boeen_max_kmh": 53.3,
           "symbol": "teils sonnig",
-          "prognose_text": "3 cm overnight. Sunny until 2 pm, then cloudy. Gusts 44 km/h.",
+          "prognose_text": "3 cm overnight. Sunny until 1 pm, then cloudy. Gusts 53 km/h.",
           "prognose_von": "2027-01-01T09:00:00+01:00",
           "prognose_bis": "2027-01-01T16:00:00+01:00",
           "sonnenuntergang": "2027-01-01T16:39:00+01:00",
@@ -1827,7 +1766,7 @@
             },
             {
               "stunde": 10,
-              "art": "partly"
+              "art": "sun"
             },
             {
               "stunde": 11,
@@ -1839,7 +1778,7 @@
             },
             {
               "stunde": 13,
-              "art": "sun"
+              "art": "cloud"
             },
             {
               "stunde": 14,
@@ -1853,33 +1792,33 @@
           "wetter_code": 3,
           "wetter_codes": [
             71,
-            3,
-            0,
-            0,
+            1,
             1,
             0,
+            1,
+            3,
             3,
             3
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         },
         {
           "datum": "2027-01-02",
           "stunden": "09-16",
           "stunden_mit_daten": 8,
-          "temp_min_c": -7.9,
-          "temp_max_c": -5.9,
+          "temp_min_c": -8.1,
+          "temp_max_c": -6.4,
           "sonne_h": 0.0,
-          "schneefall_tag_cm": 2.9,
-          "niederschlag_tag_mm": 4.2,
-          "neuschnee_bis_9uhr_cm": 17.0,
-          "wind_max_kmh": 3.2,
-          "boeen_max_kmh": 14.4,
+          "schneefall_tag_cm": 3.2,
+          "niederschlag_tag_mm": 4.6,
+          "neuschnee_bis_9uhr_cm": 18.0,
+          "wind_max_kmh": 5.3,
+          "boeen_max_kmh": 11.9,
           "symbol": "Schneefall",
-          "prognose_text": "7 cm overnight. Snow (3 cm) all day.",
+          "prognose_text": "11 cm overnight. Snow (2 cm) until 2 pm, then cloudy till sunset.",
           "prognose_von": "2027-01-02T09:00:00+01:00",
           "prognose_bis": "2027-01-02T16:00:00+01:00",
           "sonnenuntergang": "2027-01-02T16:40:00+01:00",
@@ -1908,7 +1847,7 @@
             },
             {
               "stunde": 14,
-              "art": "snow"
+              "art": "cloud"
             },
             {
               "stunde": 15,
@@ -1928,39 +1867,43 @@
           ],
           "art": "Prognose",
           "quelle": "Open-Meteo, GeoSphere Austria (CC BY 4.0)",
-          "abgerufen": "2026-12-30T13:57:10+01:00",
+          "abgerufen": "2026-12-30T21:19:10+01:00",
           "veraltet": false
         }
       ],
       "lawine": {
         "stufen": [
           {
+            "stufe": 1,
+            "bereich": "unter treeline m"
+          },
+          {
             "stufe": 2,
-            "bereich": "alle Höhen"
+            "bereich": "über treeline m"
           }
         ],
-        "gueltig_von": "2026-12-29T17:00:00+01:00",
-        "gueltig_bis": "2026-12-30T17:00:00+01:00",
+        "gueltig_von": "2026-12-30T17:00:00+01:00",
+        "gueltig_bis": "2026-12-31T17:00:00+01:00",
         "quelle": "Lawinenwarndienst Vorarlberg",
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false
       },
       "lifte": {
-        "offen": 28,
+        "offen": 32,
         "gesamt": 32,
         "quelle": "Ski Arlberg",
         "url": "https://www.skiarlberg.at/en/_affiliates-en/affiliate-cable-cars-lifts-skiarlberg-warth-schroecken",
-        "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "gemeldet": "2026-12-30T16:15:00+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false
       },
       "pisten": {
-        "offen": 42,
+        "offen": 41,
         "gesamt": 52,
         "quelle": "Ski Arlberg",
         "url": "https://www.skiarlberg.at/en/_affiliates-en/affiliate-ski-runs-skiarlberg-lechzuers",
-        "gemeldet": null,
-        "abgerufen": "2026-12-30T13:57:10+01:00",
+        "gemeldet": "2026-12-30T16:30:00+01:00",
+        "abgerufen": "2026-12-30T21:19:10+01:00",
         "veraltet": false,
         "farben": {
           "blau": {
@@ -1968,7 +1911,7 @@
             "gesamt": 25
           },
           "rot": {
-            "offen": 18,
+            "offen": 17,
             "gesamt": 26
           },
           "schwarz": {
@@ -1989,7 +1932,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Ski Arlberg",
           "url": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2026-12-31",
@@ -2001,7 +1944,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Ski Arlberg",
           "url": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2027-01-01",
@@ -2013,7 +1956,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Ski Arlberg",
           "url": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         },
         {
           "datum": "2027-01-02",
@@ -2025,7 +1968,7 @@
           "halbtag_ab": "12:00",
           "quelle": "Ski Arlberg",
           "url": "https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter",
-          "abgerufen": "2026-12-30T13:57:10+01:00"
+          "abgerufen": "2026-12-30T21:19:10+01:00"
         }
       ]
     }
@@ -2048,8 +1991,8 @@
           {
             "id": "lech-zuers",
             "name": "Lech-Zürs",
-            "punkte": 58,
-            "kurz": "150 cm am Berg, kein frischer Neuschnee, 2.2 h Sonne",
+            "punkte": 59,
+            "kurz": "150 cm am Berg, kein frischer Neuschnee, 2.8 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2067,24 +2010,24 @@
               },
               {
                 "teil": "sonne",
-                "wert": 2.2,
-                "punkte": 5.5,
+                "wert": 2.8,
+                "punkte": 7.0,
                 "max": 20,
-                "text": "2.2 h Sonne"
+                "text": "2.8 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 20.2,
+                "wert": 25.9,
                 "punkte": 10,
                 "max": 10,
                 "text": "wenig Wind"
               },
               {
                 "teil": "pisten",
-                "wert": 0.81,
-                "punkte": 12.1,
+                "wert": 0.79,
+                "punkte": 11.8,
                 "max": 15,
-                "text": "42 von 52 Pisten offen (letzter Stand)"
+                "text": "41 von 52 Pisten offen (letzter Stand)"
               }
             ],
             "platz": 1
@@ -2093,7 +2036,7 @@
             "id": "warth-schroecken",
             "name": "Warth-Schröcken",
             "punkte": 53,
-            "kurz": "120 cm am Berg, kein frischer Neuschnee, 3.0 h Sonne",
+            "kurz": "120 cm am Berg, kein frischer Neuschnee, 2.9 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2111,14 +2054,14 @@
               },
               {
                 "teil": "sonne",
-                "wert": 3.0,
-                "punkte": 7.5,
+                "wert": 2.9,
+                "punkte": 7.2,
                 "max": 20,
-                "text": "3.0 h Sonne"
+                "text": "2.9 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 24.5,
+                "wert": 29.2,
                 "punkte": 10,
                 "max": 10,
                 "text": "wenig Wind"
@@ -2137,7 +2080,7 @@
             "id": "damuels-mellau-faschina",
             "name": "Damüls-Mellau-Faschina",
             "punkte": 48,
-            "kurz": "100 cm am Berg, kein frischer Neuschnee, 1.8 h Sonne",
+            "kurz": "100 cm am Berg, kein frischer Neuschnee, 1.7 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2155,14 +2098,14 @@
               },
               {
                 "teil": "sonne",
-                "wert": 1.8,
-                "punkte": 4.5,
+                "wert": 1.7,
+                "punkte": 4.2,
                 "max": 20,
-                "text": "1.8 h Sonne"
+                "text": "1.7 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 24.5,
+                "wert": 28.4,
                 "punkte": 10,
                 "max": 10,
                 "text": "wenig Wind"
@@ -2180,8 +2123,8 @@
           {
             "id": "silvretta-montafon",
             "name": "Silvretta Montafon",
-            "punkte": 46,
-            "kurz": "110 cm am Berg, kein frischer Neuschnee, 0.5 h Sonne",
+            "punkte": 40,
+            "kurz": "110 cm am Berg, kein frischer Neuschnee, 0.0 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2199,17 +2142,17 @@
               },
               {
                 "teil": "sonne",
-                "wert": 0.5,
-                "punkte": 1.2,
+                "wert": 0.0,
+                "punkte": 0.0,
                 "max": 20,
-                "text": "0.5 h Sonne"
+                "text": "0.0 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 38.5,
-                "punkte": 10,
+                "wert": 48.2,
+                "punkte": 5.0,
                 "max": 10,
-                "text": "wenig Wind"
+                "text": "Böen bis 48 km/h"
               },
               {
                 "teil": "pisten",
@@ -2224,8 +2167,8 @@
           {
             "id": "golm",
             "name": "Golm",
-            "punkte": 33,
-            "kurz": "85 cm am Berg, kein frischer Neuschnee, 1.8 h Sonne",
+            "punkte": 30,
+            "kurz": "85 cm am Berg, kein frischer Neuschnee, 0.7 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2243,17 +2186,17 @@
               },
               {
                 "teil": "sonne",
-                "wert": 1.8,
-                "punkte": 4.5,
+                "wert": 0.7,
+                "punkte": 1.8,
                 "max": 20,
-                "text": "1.8 h Sonne"
+                "text": "0.7 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 65.9,
+                "wert": 74.5,
                 "punkte": 0,
                 "max": 10,
-                "text": "starke Böen bis 66 km/h"
+                "text": "starke Böen bis 74 km/h"
               },
               {
                 "teil": "pisten",
@@ -2270,9 +2213,53 @@
       {
         "datum": "2026-12-31",
         "art": "Vorschlag, berechnet",
-        "beste": "Lech-Zürs",
+        "beste": "Silvretta Montafon",
         "knapp": true,
         "rangliste": [
+          {
+            "id": "silvretta-montafon",
+            "name": "Silvretta Montafon",
+            "punkte": 45,
+            "kurz": "110 cm am Berg, kein frischer Neuschnee, 0.0 h Sonne",
+            "teile": [
+              {
+                "teil": "schnee_berg",
+                "wert": 110,
+                "punkte": 22.0,
+                "max": 30,
+                "text": "110 cm am Berg"
+              },
+              {
+                "teil": "neuschnee",
+                "wert": 0.1,
+                "punkte": 0.1,
+                "max": 25,
+                "text": "kein frischer Neuschnee"
+              },
+              {
+                "teil": "sonne",
+                "wert": 0.0,
+                "punkte": 0.0,
+                "max": 20,
+                "text": "0.0 h Sonne"
+              },
+              {
+                "teil": "wind",
+                "wert": 37.4,
+                "punkte": 10,
+                "max": 10,
+                "text": "wenig Wind"
+              },
+              {
+                "teil": "pisten",
+                "wert": 0.87,
+                "punkte": 13.1,
+                "max": 15,
+                "text": "61 von 70 Pisten offen (letzter Stand)"
+              }
+            ],
+            "platz": 1
+          },
           {
             "id": "lech-zuers",
             "name": "Lech-Zürs",
@@ -2302,20 +2289,20 @@
               },
               {
                 "teil": "wind",
-                "wert": 71.3,
+                "wert": 79.6,
                 "punkte": 0,
                 "max": 10,
-                "text": "starke Böen bis 71 km/h"
+                "text": "starke Böen bis 80 km/h"
               },
               {
                 "teil": "pisten",
-                "wert": 0.81,
-                "punkte": 12.1,
+                "wert": 0.79,
+                "punkte": 11.8,
                 "max": 15,
-                "text": "42 von 52 Pisten offen (letzter Stand)"
+                "text": "41 von 52 Pisten offen (letzter Stand)"
               }
             ],
-            "platz": 1
+            "platz": 2
           },
           {
             "id": "warth-schroecken",
@@ -2332,8 +2319,8 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 1.0,
-                "punkte": 1.2,
+                "wert": 0.7,
+                "punkte": 0.9,
                 "max": 25,
                 "text": "1 cm bis 9 Uhr vorhergesagt"
               },
@@ -2346,10 +2333,10 @@
               },
               {
                 "teil": "wind",
-                "wert": 50.0,
+                "wert": 59.0,
                 "punkte": 5.0,
                 "max": 10,
-                "text": "Böen bis 50 km/h"
+                "text": "Böen bis 59 km/h"
               },
               {
                 "teil": "pisten",
@@ -2359,57 +2346,13 @@
                 "text": "29 von 37 Pisten offen (letzter Stand)"
               }
             ],
-            "platz": 2
-          },
-          {
-            "id": "silvretta-montafon",
-            "name": "Silvretta Montafon",
-            "punkte": 40,
-            "kurz": "110 cm am Berg, kein frischer Neuschnee, 0.0 h Sonne",
-            "teile": [
-              {
-                "teil": "schnee_berg",
-                "wert": 110,
-                "punkte": 22.0,
-                "max": 30,
-                "text": "110 cm am Berg"
-              },
-              {
-                "teil": "neuschnee",
-                "wert": 0.1,
-                "punkte": 0.1,
-                "max": 25,
-                "text": "kein frischer Neuschnee"
-              },
-              {
-                "teil": "sonne",
-                "wert": 0.0,
-                "punkte": 0.0,
-                "max": 20,
-                "text": "0.0 h Sonne"
-              },
-              {
-                "teil": "wind",
-                "wert": 46.8,
-                "punkte": 5.0,
-                "max": 10,
-                "text": "Böen bis 47 km/h"
-              },
-              {
-                "teil": "pisten",
-                "wert": 0.87,
-                "punkte": 13.1,
-                "max": 15,
-                "text": "61 von 70 Pisten offen (letzter Stand)"
-              }
-            ],
             "platz": 3
           },
           {
             "id": "damuels-mellau-faschina",
             "name": "Damüls-Mellau-Faschina",
-            "punkte": 37,
-            "kurz": "100 cm am Berg, 2 cm bis 9 Uhr vorhergesagt, 0.4 h Sonne",
+            "punkte": 36,
+            "kurz": "100 cm am Berg, 2 cm bis 9 Uhr vorhergesagt, 0.0 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2427,17 +2370,17 @@
               },
               {
                 "teil": "sonne",
-                "wert": 0.4,
-                "punkte": 1.0,
+                "wert": 0.0,
+                "punkte": 0.0,
                 "max": 20,
-                "text": "0.4 h Sonne"
+                "text": "0.0 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 68.0,
+                "wert": 76.3,
                 "punkte": 0,
                 "max": 10,
-                "text": "starke Böen bis 68 km/h"
+                "text": "starke Böen bis 76 km/h"
               },
               {
                 "teil": "pisten",
@@ -2452,7 +2395,7 @@
           {
             "id": "golm",
             "name": "Golm",
-            "punkte": 35,
+            "punkte": 34,
             "kurz": "85 cm am Berg, 1 cm bis 9 Uhr vorhergesagt, 0.0 h Sonne",
             "teile": [
               {
@@ -2464,8 +2407,8 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 1.1,
-                "punkte": 1.4,
+                "wert": 1.0,
+                "punkte": 1.2,
                 "max": 25,
                 "text": "1 cm bis 9 Uhr vorhergesagt"
               },
@@ -2478,10 +2421,10 @@
               },
               {
                 "teil": "wind",
-                "wert": 55.1,
+                "wert": 41.8,
                 "punkte": 5.0,
                 "max": 10,
-                "text": "Böen bis 55 km/h"
+                "text": "Böen bis 42 km/h"
               },
               {
                 "teil": "pisten",
@@ -2504,8 +2447,8 @@
           {
             "id": "lech-zuers",
             "name": "Lech-Zürs",
-            "punkte": 69,
-            "kurz": "150 cm am Berg, 10 cm bis 9 Uhr vorhergesagt, 3.8 h Sonne",
+            "punkte": 64,
+            "kurz": "150 cm am Berg, 8 cm bis 9 Uhr vorhergesagt, 3.0 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2516,31 +2459,31 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 9.6,
-                "punkte": 12.0,
+                "wert": 7.8,
+                "punkte": 9.8,
                 "max": 25,
-                "text": "10 cm bis 9 Uhr vorhergesagt"
+                "text": "8 cm bis 9 Uhr vorhergesagt"
               },
               {
                 "teil": "sonne",
-                "wert": 3.8,
-                "punkte": 9.5,
+                "wert": 3.0,
+                "punkte": 7.5,
                 "max": 20,
-                "text": "3.8 h Sonne"
+                "text": "3.0 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 43.6,
+                "wert": 53.3,
                 "punkte": 5.0,
                 "max": 10,
-                "text": "Böen bis 44 km/h"
+                "text": "Böen bis 53 km/h"
               },
               {
                 "teil": "pisten",
-                "wert": 0.81,
-                "punkte": 12.1,
+                "wert": 0.79,
+                "punkte": 11.8,
                 "max": 15,
-                "text": "42 von 52 Pisten offen (letzter Stand)"
+                "text": "41 von 52 Pisten offen (letzter Stand)"
               }
             ],
             "platz": 1
@@ -2548,8 +2491,8 @@
           {
             "id": "warth-schroecken",
             "name": "Warth-Schröcken",
-            "punkte": 62,
-            "kurz": "120 cm am Berg, 10 cm bis 9 Uhr vorhergesagt, 3.1 h Sonne",
+            "punkte": 53,
+            "kurz": "120 cm am Berg, 10 cm bis 9 Uhr vorhergesagt, 1.9 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2560,24 +2503,24 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 10.5,
-                "punkte": 13.1,
+                "wert": 10.2,
+                "punkte": 12.8,
                 "max": 25,
                 "text": "10 cm bis 9 Uhr vorhergesagt"
               },
               {
                 "teil": "sonne",
-                "wert": 3.1,
-                "punkte": 7.8,
+                "wert": 1.9,
+                "punkte": 4.8,
                 "max": 20,
-                "text": "3.1 h Sonne"
+                "text": "1.9 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 53.3,
-                "punkte": 5.0,
+                "wert": 70.6,
+                "punkte": 0,
                 "max": 10,
-                "text": "Böen bis 53 km/h"
+                "text": "starke Böen bis 71 km/h"
               },
               {
                 "teil": "pisten",
@@ -2593,7 +2536,7 @@
             "id": "damuels-mellau-faschina",
             "name": "Damüls-Mellau-Faschina",
             "punkte": 51,
-            "kurz": "100 cm am Berg, 7 cm bis 9 Uhr vorhergesagt, 3.4 h Sonne",
+            "kurz": "100 cm am Berg, 9 cm bis 9 Uhr vorhergesagt, 2.7 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2604,24 +2547,24 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 7.3,
-                "punkte": 9.1,
+                "wert": 9.0,
+                "punkte": 11.2,
                 "max": 25,
-                "text": "7 cm bis 9 Uhr vorhergesagt"
+                "text": "9 cm bis 9 Uhr vorhergesagt"
               },
               {
                 "teil": "sonne",
-                "wert": 3.4,
-                "punkte": 8.5,
+                "wert": 2.7,
+                "punkte": 6.8,
                 "max": 20,
-                "text": "3.4 h Sonne"
+                "text": "2.7 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 63.7,
+                "wert": 74.9,
                 "punkte": 0,
                 "max": 10,
-                "text": "starke Böen bis 64 km/h"
+                "text": "starke Böen bis 75 km/h"
               },
               {
                 "teil": "pisten",
@@ -2636,8 +2579,8 @@
           {
             "id": "silvretta-montafon",
             "name": "Silvretta Montafon",
-            "punkte": 48,
-            "kurz": "110 cm am Berg, 3 cm bis 9 Uhr vorhergesagt, 3.7 h Sonne",
+            "punkte": 44,
+            "kurz": "110 cm am Berg, 4 cm bis 9 Uhr vorhergesagt, 1.7 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2648,24 +2591,24 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 3.2,
-                "punkte": 4.0,
+                "wert": 3.6,
+                "punkte": 4.5,
                 "max": 25,
-                "text": "3 cm bis 9 Uhr vorhergesagt"
+                "text": "4 cm bis 9 Uhr vorhergesagt"
               },
               {
                 "teil": "sonne",
-                "wert": 3.7,
-                "punkte": 9.2,
+                "wert": 1.7,
+                "punkte": 4.2,
                 "max": 20,
-                "text": "3.7 h Sonne"
+                "text": "1.7 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 79.9,
+                "wert": 88.2,
                 "punkte": 0,
                 "max": 10,
-                "text": "starke Böen bis 80 km/h"
+                "text": "starke Böen bis 88 km/h"
               },
               {
                 "teil": "pisten",
@@ -2680,8 +2623,8 @@
           {
             "id": "golm",
             "name": "Golm",
-            "punkte": 43,
-            "kurz": "85 cm am Berg, 6 cm bis 9 Uhr vorhergesagt, 3.1 h Sonne",
+            "punkte": 38,
+            "kurz": "85 cm am Berg, 5 cm bis 9 Uhr vorhergesagt, 1.4 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2692,24 +2635,24 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 5.8,
-                "punkte": 7.2,
+                "wert": 5.3,
+                "punkte": 6.6,
                 "max": 25,
-                "text": "6 cm bis 9 Uhr vorhergesagt"
+                "text": "5 cm bis 9 Uhr vorhergesagt"
               },
               {
                 "teil": "sonne",
-                "wert": 3.1,
-                "punkte": 7.8,
+                "wert": 1.4,
+                "punkte": 3.5,
                 "max": 20,
-                "text": "3.1 h Sonne"
+                "text": "1.4 h Sonne"
               },
               {
                 "teil": "wind",
-                "wert": 98.3,
+                "wert": 110.5,
                 "punkte": 0,
                 "max": 10,
-                "text": "starke Böen bis 98 km/h"
+                "text": "starke Böen bis 110 km/h"
               },
               {
                 "teil": "pisten",
@@ -2732,8 +2675,8 @@
           {
             "id": "lech-zuers",
             "name": "Lech-Zürs",
-            "punkte": 73,
-            "kurz": "150 cm am Berg, 17 cm bis 9 Uhr vorhergesagt, 0.0 h Sonne",
+            "punkte": 74,
+            "kurz": "150 cm am Berg, 18 cm bis 9 Uhr vorhergesagt, 0.0 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2744,52 +2687,8 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 17.0,
-                "punkte": 21.2,
-                "max": 25,
-                "text": "17 cm bis 9 Uhr vorhergesagt"
-              },
-              {
-                "teil": "sonne",
-                "wert": 0.0,
-                "punkte": 0.0,
-                "max": 20,
-                "text": "0.0 h Sonne"
-              },
-              {
-                "teil": "wind",
-                "wert": 14.4,
-                "punkte": 10,
-                "max": 10,
-                "text": "wenig Wind"
-              },
-              {
-                "teil": "pisten",
-                "wert": 0.81,
-                "punkte": 12.1,
-                "max": 15,
-                "text": "42 von 52 Pisten offen (letzter Stand)"
-              }
-            ],
-            "platz": 1
-          },
-          {
-            "id": "warth-schroecken",
-            "name": "Warth-Schröcken",
-            "punkte": 68,
-            "kurz": "120 cm am Berg, 18 cm bis 9 Uhr vorhergesagt, 0.0 h Sonne",
-            "teile": [
-              {
-                "teil": "schnee_berg",
-                "wert": 120,
-                "punkte": 24.0,
-                "max": 30,
-                "text": "120 cm am Berg"
-              },
-              {
-                "teil": "neuschnee",
-                "wert": 18.2,
-                "punkte": 22.7,
+                "wert": 18.0,
+                "punkte": 22.5,
                 "max": 25,
                 "text": "18 cm bis 9 Uhr vorhergesagt"
               },
@@ -2802,7 +2701,51 @@
               },
               {
                 "teil": "wind",
-                "wert": 13.3,
+                "wert": 11.9,
+                "punkte": 10,
+                "max": 10,
+                "text": "wenig Wind"
+              },
+              {
+                "teil": "pisten",
+                "wert": 0.79,
+                "punkte": 11.8,
+                "max": 15,
+                "text": "41 von 52 Pisten offen (letzter Stand)"
+              }
+            ],
+            "platz": 1
+          },
+          {
+            "id": "warth-schroecken",
+            "name": "Warth-Schröcken",
+            "punkte": 70,
+            "kurz": "120 cm am Berg, 19 cm bis 9 Uhr vorhergesagt, 0.0 h Sonne",
+            "teile": [
+              {
+                "teil": "schnee_berg",
+                "wert": 120,
+                "punkte": 24.0,
+                "max": 30,
+                "text": "120 cm am Berg"
+              },
+              {
+                "teil": "neuschnee",
+                "wert": 19.3,
+                "punkte": 24.1,
+                "max": 25,
+                "text": "19 cm bis 9 Uhr vorhergesagt"
+              },
+              {
+                "teil": "sonne",
+                "wert": 0.0,
+                "punkte": 0.0,
+                "max": 20,
+                "text": "0.0 h Sonne"
+              },
+              {
+                "teil": "wind",
+                "wert": 13.0,
                 "punkte": 10,
                 "max": 10,
                 "text": "wenig Wind"
@@ -2832,8 +2775,8 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 16.9,
-                "punkte": 21.1,
+                "wert": 16.8,
+                "punkte": 21.0,
                 "max": 25,
                 "text": "17 cm bis 9 Uhr vorhergesagt"
               },
@@ -2846,7 +2789,7 @@
               },
               {
                 "teil": "wind",
-                "wert": 15.1,
+                "wert": 16.2,
                 "punkte": 10,
                 "max": 10,
                 "text": "wenig Wind"
@@ -2864,8 +2807,8 @@
           {
             "id": "silvretta-montafon",
             "name": "Silvretta Montafon",
-            "punkte": 56,
-            "kurz": "110 cm am Berg, 9 cm bis 9 Uhr vorhergesagt, 0.0 h Sonne",
+            "punkte": 58,
+            "kurz": "110 cm am Berg, 11 cm bis 9 Uhr vorhergesagt, 0.0 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2876,10 +2819,10 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 8.7,
-                "punkte": 10.9,
+                "wert": 10.7,
+                "punkte": 13.4,
                 "max": 25,
-                "text": "9 cm bis 9 Uhr vorhergesagt"
+                "text": "11 cm bis 9 Uhr vorhergesagt"
               },
               {
                 "teil": "sonne",
@@ -2890,7 +2833,7 @@
               },
               {
                 "teil": "wind",
-                "wert": 20.9,
+                "wert": 20.2,
                 "punkte": 10,
                 "max": 10,
                 "text": "wenig Wind"
@@ -2908,8 +2851,8 @@
           {
             "id": "golm",
             "name": "Golm",
-            "punkte": 56,
-            "kurz": "85 cm am Berg, 15 cm bis 9 Uhr vorhergesagt, 0.0 h Sonne",
+            "punkte": 58,
+            "kurz": "85 cm am Berg, 16 cm bis 9 Uhr vorhergesagt, 0.0 h Sonne",
             "teile": [
               {
                 "teil": "schnee_berg",
@@ -2920,10 +2863,10 @@
               },
               {
                 "teil": "neuschnee",
-                "wert": 14.6,
-                "punkte": 18.2,
+                "wert": 15.9,
+                "punkte": 19.9,
                 "max": 25,
-                "text": "15 cm bis 9 Uhr vorhergesagt"
+                "text": "16 cm bis 9 Uhr vorhergesagt"
               },
               {
                 "teil": "sonne",
@@ -2934,7 +2877,7 @@
               },
               {
                 "teil": "wind",
-                "wert": 21.6,
+                "wert": 18.7,
                 "punkte": 10,
                 "max": 10,
                 "text": "wenig Wind"
